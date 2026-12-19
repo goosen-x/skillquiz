@@ -41,12 +41,12 @@ export const metadata: Metadata = {
 	},
 	icons: {
 		icon: [
-			{ url: '/favicon.ico', sizes: 'any' },
-			{ url: '/favicon.svg', type: 'image/svg+xml' },
-			{ url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-			{ url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' }
+			{ url: '/favicon.ico?v=spiral', sizes: 'any' },
+			{ url: '/favicon.svg?v=spiral', type: 'image/svg+xml' },
+			{ url: '/favicon-32x32.png?v=spiral', sizes: '32x32', type: 'image/png' },
+			{ url: '/favicon-192x192.png?v=spiral', sizes: '192x192', type: 'image/png' }
 		],
-		apple: [{ url: '/favicon-180x180.png', sizes: '180x180' }]
+		apple: [{ url: '/favicon-180x180.png?v=spiral', sizes: '180x180' }]
 	},
 	alternates: {
 		canonical: '/',
