@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { getAllQuizzes } from '@/lib/quiz/catalog'
 import { testsLabel } from '@/lib/utils/pluralize'
 import { cn } from '@/lib/utils'
-import { FlipFadeText } from '@/components/ui/flip-fade-text'
+import { TextMorph } from '@/components/gooseui/text-morph'
 import Image from 'next/image'
 import { HeroPattern } from '@/components/global/HeroPattern'
 import { Button } from '@/components/gooseui/button'
@@ -56,7 +56,7 @@ export function HeroSection() {
 								className={cn(HEADING, 'text-neutral-950 dark:text-white')}
 							>
 								<div>Тест на</div>
-								<FlipFadeText
+								<TextMorph
 									words={[
 										'тип личности',
 										'темперамент',
@@ -64,9 +64,9 @@ export function HeroSection() {
 										'привязанность',
 										'хронотип'
 									]}
-									interval={5000}
-									className='justify-start'
-									textClassName='text-outlined'
+									interval={4400}
+									duration={600}
+									className='text-outlined'
 								/>
 								<div className='whitespace-nowrap'>и понятный разбор</div>
 							</div>

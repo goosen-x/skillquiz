@@ -113,7 +113,7 @@ test('каталог: подсветка переходит между ряда�
 	const links = nav.getByRole('link')
 	await expect(links).toHaveCount(8)
 	await page.evaluate(() => document.fonts.ready)
-	const positions = () => links.evaluateAll(items => items.map(el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]))
+	const positions = () => links.evaluateAll(items => (items as HTMLElement[]).map(el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]))
 	const before = await positions()
 	await press(info, nav.getByRole('link', { name: /Привычки/ }))
 	await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href', '/tests/category/productivity')
