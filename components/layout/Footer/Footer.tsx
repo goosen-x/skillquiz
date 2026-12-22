@@ -15,7 +15,7 @@ export function Footer() {
 			<div className='container py-12'>
 				<div className='grid grid-cols-1 gap-10 md:grid-cols-12'>
 					<div className='md:col-span-4'>
-						<Link href='/' className='inline-flex items-center gap-2.5 font-heading text-xl font-bold'>
+						<Link href='/' className='inline-flex items-center gap-2.5 font-wordmark text-xl'>
 							<Logo size={32} />
 							<span>
 								Skill<span className='text-ink'>Quiz</span>

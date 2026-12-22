@@ -10,6 +10,7 @@ export const interFont = localFont({
 		{ path: './files/Inter-Variable.woff2', weight: '100 900', style: 'normal' }
 	],
 	variable: '--font-inter',
+	preload: false,
 	display: 'swap'
 })
 
@@ -19,5 +20,19 @@ export const onestFont = localFont({
 		{ path: './files/Onest-Variable.woff2', weight: '100 900', style: 'normal' }
 	],
 	variable: '--font-onest',
+	display: 'swap'
+})
+
+export const montserrat = localFont({
+	src: './files/Montserrat-Variable.woff2',
+	weight: '100 900',
+	variable: '--font-montserrat',
+	display: 'swap'
+})
+
+export const montserratAlternates = localFont({
+	src: './files/MontserratAlternates-SemiBold.woff2',
+	weight: '600',
+	variable: '--font-montserrat-alt',
 	display: 'swap'
 })
