@@ -2,6 +2,7 @@ import { AlertTriangle, CheckCircle2, CircleX, Info, Sparkles, Sprout, Target } 
 import type { BlockOf, ResultBlock } from '@/lib/quiz/blocks'
 import type { CategoryId } from '@/lib/quiz/categories'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
+import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
 import { CardPattern } from '@/components/ui/card-pattern'
 import { cn } from '@/lib/utils'
 import { Bars, Gauge, Radar } from './charts'
@@ -31,22 +32,23 @@ function Section({
 	)
 }
 
-function Hero({ data, category }: { data: BlockOf<'hero'>['data']; category: CategoryId }) {
+function Hero({ data, category, slug }: { data: BlockOf<'hero'>['data']; category: CategoryId; slug: string }) {
 	const ui = CATEGORY_UI[category]
+	const Icon = QUIZ_ICONS[slug] ?? ui.icon
 	return (
 		<section
-			className='relative overflow-hidden rounded-3xl border bg-primary p-6 text-primary-foreground sm:p-9'
+			className='relative overflow-hidden rounded-3xl border bg-primary p-6 text-primary-foreground sm:p-9 dark:bg-card dark:text-foreground'
 			data-testid='result-hero'
 		>
 			<div aria-hidden='true' className='pointer-events-none absolute inset-0 opacity-[0.1]'>
 				<CardPattern variant={ui.pattern} uid='result-hero' />
 			</div>
-			<span className='absolute top-6 right-6 grid h-14 w-14 place-items-center rounded-2xl border border-neutral-950 bg-white [corner-shape:squircle] sm:top-8 sm:right-8'>
-				<ui.icon className='h-7 w-7' aria-hidden='true' />
+			<span className='absolute top-6 right-6 grid h-14 w-14 place-items-center rounded-2xl border border-neutral-950 bg-white text-neutral-950 dark:bg-primary [corner-shape:squircle] sm:top-8 sm:right-8'>
+				<Icon className='h-7 w-7' aria-hidden='true' />
 			</span>
 			<p className='relative pr-20 text-sm font-semibold tracking-wide uppercase'>{data.eyebrow}</p>
 			<div className='relative mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:pr-20 sm:justify-between'>
-				<p className='font-heading text-3xl leading-tight font-bold sm:text-5xl'>{data.title}</p>
+				<p className='font-heading text-3xl leading-tight font-bold sm:text-5xl dark:text-primary'>{data.title}</p>
 				{data.value && (
 					<p className='shrink-0 font-heading text-4xl font-bold tabular-nums sm:text-5xl' data-testid='result-value'>
 						{data.value}
@@ -158,15 +160,17 @@ function Disclaimer({ data }: { data: BlockOf<'disclaimer'>['data'] }) {
 export function ResultBlockView({
 	block,
 	quizCode,
-	category
+	category,
+	slug
 }: {
 	block: ResultBlock
 	quizCode: string
 	category: CategoryId
+	slug: string
 }) {
 	switch (block.type) {
 		case 'hero':
-			return <Hero data={block.data} category={category} />
+			return <Hero data={block.data} category={category} slug={slug} />
 		case 'gauge':
 			return (
 				<Section title={block.data.label}>
@@ -281,12 +285,22 @@ export function ResultBlockView({
 	}
 }
 
-export function ResultBlocks({ blocks, code, category }: { blocks: ResultBlock[]; code: string; category: CategoryId }) {
+export function ResultBlocks({
+	blocks,
+	code,
+	category,
+	slug
+}: {
+	blocks: ResultBlock[]
+	code: string
+	category: CategoryId
+	slug: string
+}) {
 	return (
 		<div className='space-y-4 sm:space-y-5' data-testid='result-blocks'>
 			{blocks.map((block, i) => (
 				<div key={`${block.type}-${i}`} data-block={block.type}>
-					<ResultBlockView block={block} quizCode={code} category={category} />
+					<ResultBlockView block={block} quizCode={code} category={category} slug={slug} />
 				</div>
 			))}
 		</div>

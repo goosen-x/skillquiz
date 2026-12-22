@@ -83,7 +83,7 @@ export default async function ResultPage({ params }: Props) {
 				<h1 className='mt-2 text-3xl leading-tight sm:text-4xl'>Ваш результат</h1>
 
 				<div className='mt-6'>
-					<ResultBlocks blocks={result.blocks} code={code} category={quiz.category} />
+					<ResultBlocks blocks={result.blocks} code={code} category={quiz.category} slug={quiz.slug} />
 				</div>
 
 				<div className='mt-5'>

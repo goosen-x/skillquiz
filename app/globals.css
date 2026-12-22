@@ -206,27 +206,27 @@ a:focus-visible {
 	}
 
 	.dark {
-		--background: 45 12% 7%;
-		--foreground: 48 40% 92%;
-		--card: 45 10% 12%;
-		--card-foreground: 48 40% 92%;
-		--popover: 45 10% 12%;
-		--popover-foreground: 48 40% 92%;
+		--background: 0 0% 5%;
+		--foreground: 0 0% 96%;
+		--card: 0 0% 10%;
+		--card-foreground: 0 0% 96%;
+		--popover: 0 0% 10%;
+		--popover-foreground: 0 0% 96%;
 		--primary: 45 100% 50%;
 		--primary-foreground: 0 0% 7%;
 		--ink: 45 100% 50%;
-		--secondary: 45 10% 18%;
-		--secondary-foreground: 48 40% 92%;
-		--muted: 45 10% 17%;
-		--muted-foreground: 45 12% 72%;
+		--secondary: 0 0% 16%;
+		--secondary-foreground: 0 0% 96%;
+		--muted: 0 0% 15%;
+		--muted-foreground: 0 0% 66%;
 		--accent: 45 100% 50%;
 		--accent-foreground: 0 0% 7%;
 		--success: 152 55% 50%;
 		--warning: 24 95% 58%;
 		--destructive: 0 70% 55%;
 		--destructive-foreground: 0 0% 98%;
-		--border: 48 25% 78%;
-		--input: 48 25% 78%;
+		--border: 0 0% 20%;
+		--input: 0 0% 28%;
 		--ring: 45 100% 50%;
 	}
 }
@@ -462,4 +462,9 @@ body[data-quiz-active] [data-quiz-extra] {
 	color: #fff;
 	-webkit-text-stroke: 0.1em #111;
 	paint-order: stroke fill;
+}
+
+.dark .text-outlined {
+	color: hsl(var(--primary));
+	-webkit-text-stroke: 0;
 }

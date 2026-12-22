@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { CornerBadge } from '@/components/ui/corner-badge'
 import type { RunnerQuiz } from '@/lib/quiz/catalog'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
+import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
 import { encodeAnswers } from '@/lib/quiz/codec'
 import { reachGoal } from '@/lib/analytics/goals'
 import { questionsLabel, minutesLabel } from '@/lib/utils/pluralize'
@@ -219,7 +220,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 				className='relative overflow-hidden rounded-3xl border bg-card p-6 sm:p-10'
 				data-testid='quiz-start'
 			>
-				<CornerBadge icon={ui.icon} />
+				<CornerBadge icon={QUIZ_ICONS[quiz.slug] ?? ui.icon} />
 				<p className='flex pr-14 flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold tracking-wide text-ink uppercase'>
 					<span>Тест</span>
 					<span aria-hidden='true'>·</span>

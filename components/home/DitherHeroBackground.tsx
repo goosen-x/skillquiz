@@ -1,5 +1,6 @@
 'use client'
 
+import { useTheme } from 'next-themes'
 import { useEffect, useRef, useState } from 'react'
 import { DitherShader } from '@/components/motion/dither-shader'
 
@@ -9,6 +10,7 @@ import { DitherShader } from '@/components/motion/dither-shader'
 // 2) IntersectionObserver размонтирует канвас, когда герой ушёл за пределы
 //    экрана — GPU не крутит шейдер впустую при скролле вниз.
 export function DitherHeroBackground() {
+	const dark = useTheme().resolvedTheme === 'dark'
 	const ref = useRef<HTMLDivElement>(null)
 	const [inView, setInView] = useState(true)
 
@@ -24,11 +26,11 @@ export function DitherHeroBackground() {
 	}, [])
 
 	return (
-		<div ref={ref} className='absolute inset-0 bg-[#FFBE00]' aria-hidden>
+		<div ref={ref} className='absolute inset-0' aria-hidden>
 			{inView && (
 				<DitherShader
-					colorBack='#FFBE00'
-					colorFront='#FFA900'
+					colorBack={dark ? '#161616' : '#FFBE00'}
+					colorFront={dark ? '#4A3900' : '#FFA900'}
 					shape='simplex'
 					type='4x4'
 					size={3}

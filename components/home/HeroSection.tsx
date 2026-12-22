@@ -32,7 +32,7 @@ export function HeroSection() {
 	return (
 		<section className='p-4 sm:p-6 lg:px-8'>
 			<div
-				className='relative flex min-h-[580px] flex-col overflow-hidden bg-[#FFBE00] [clip-path:inset(0_round_0_1.5rem_1.5rem_1.5rem)] md:[clip-path:inset(0_round_0_0_1.5rem_1.5rem)] md:min-h-[calc(100dvh-var(--chrome-h,4rem)-3rem)]'
+				className='relative flex min-h-[580px] flex-col overflow-hidden bg-[#FFBE00] dark:bg-[#161616] [clip-path:inset(0_round_0_1.5rem_1.5rem_1.5rem)] md:[clip-path:inset(0_round_0_0_1.5rem_1.5rem)] md:min-h-[calc(100dvh-var(--chrome-h,4rem)-3rem)]'
 			>
 				<DitherHeroBackground />
 				<Spiral className='right-6 w-28 md:hidden' />
@@ -72,7 +72,7 @@ export function HeroSection() {
 					<div className='relative top-10 w-fit max-w-3xl md:top-16'>
 						<div className='relative z-10'>
 							<h1 className='sr-only'>Психологические тесты онлайн с подробным разбором результата</h1>
-							<div aria-hidden='true' className={cn(HEADING, 'text-neutral-950')}>
+							<div aria-hidden='true' className={cn(HEADING, 'text-neutral-950 dark:text-white')}>
 								<div>Тест на</div>
 								<FlipFadeText
 									words={['тип личности', 'темперамент', 'стресс', 'привязанность', 'хронотип']}
@@ -82,21 +82,21 @@ export function HeroSection() {
 								/>
 								<div className='whitespace-nowrap'>и понятный разбор</div>
 							</div>
-							<p className='mt-5 max-w-xl text-lg leading-relaxed font-medium text-neutral-950 sm:text-xl'>
+							<p className='mt-5 max-w-xl text-lg leading-relaxed font-medium text-neutral-950 sm:text-xl dark:text-white/80'>
 								Личность, эмоции, отношения, карьера и деньги. Результат по шкалам, советы и PDF. Бесплатно и без
 								регистрации.
 							</p>
 							<div className='mt-8 flex flex-col gap-3 sm:flex-row'>
 								<Link
 									href='/tests'
-									className='group inline-flex items-center justify-center gap-2 rounded-full border border-neutral-950 bg-neutral-950 px-7 py-3 font-medium text-white transition-colors [corner-shape:squircle] hover:bg-neutral-800'
+									className='group inline-flex items-center justify-center gap-2 rounded-full border border-neutral-950 bg-neutral-950 px-7 py-3 font-medium text-white transition-colors [corner-shape:squircle] hover:bg-neutral-800 dark:bg-primary dark:text-neutral-950 dark:hover:bg-primary/85'
 								>
 									Все тесты
 									<ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-1' aria-hidden='true' />
 								</Link>
 								<RandomQuizButton
 									slugs={quizzes.map(q => q.slug)}
-									className='inline-flex items-center justify-center rounded-full border border-neutral-950 bg-white px-7 py-3 font-medium text-neutral-950 transition-colors hover:bg-neutral-200'
+									className='inline-flex items-center justify-center rounded-full border border-neutral-950 bg-white px-7 py-3 font-medium text-neutral-950 transition-colors hover:bg-neutral-200 dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:bg-white/20'
 								/>
 							</div>
 						</div>

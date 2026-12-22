@@ -144,7 +144,7 @@ export default function HomePage() {
 			</section>
 
 			<section
-				className='border-y bg-primary/25 py-12 sm:py-20'
+				className='border-y bg-primary/25 dark:bg-card/50 py-12 sm:py-20'
 				aria-labelledby='how-title'
 			>
 				<div className='container'>

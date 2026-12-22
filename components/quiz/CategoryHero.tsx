@@ -27,13 +27,14 @@ export function CategoryHero({ heading, description, category }: Props) {
 		}))
 	]
 	return (
-		<section className='relative isolate overflow-hidden rounded-3xl border bg-primary px-5 py-8 text-neutral-950 sm:px-10 sm:py-14'>
-			<div aria-hidden='true' className='pointer-events-none absolute inset-0 -z-10 opacity-[0.12]'>
+		<section className='relative isolate overflow-hidden rounded-3xl border bg-primary px-5 py-8 text-neutral-950 sm:px-10 sm:py-14 dark:bg-card dark:text-foreground'>
+			<div aria-hidden='true' className='absolute inset-y-0 right-0 -z-20 hidden w-[32%] bg-primary dark:lg:block' />
+			<div aria-hidden='true' className='pointer-events-none absolute inset-0 -z-10 hidden text-neutral-950 opacity-[0.12] [mask-image:linear-gradient(to_left,black_18%,transparent_31%)] lg:block dark:[mask-image:none] [&_svg]:w-[calc(32%+2.5rem)]'>
 				<CardPattern variant={ui?.pattern ?? 3} uid={`hero-${category ?? 'all'}`} />
 			</div>
 			<div className='max-w-2xl lg:max-w-[62%]'>
 				<h1 className='text-3xl leading-tight text-balance sm:text-4xl lg:text-5xl'>{heading}</h1>
-				<p className='mt-4 text-base leading-relaxed sm:text-lg'>{description}</p>
+				<p className='mt-4 text-base leading-relaxed sm:text-lg dark:text-muted-foreground'>{description}</p>
 				<nav aria-label='Разделы тестов' className='mt-7'>
 					<ul className='flex flex-wrap gap-2'>
 						{chips.map(c => (
@@ -43,7 +44,9 @@ export function CategoryHero({ heading, description, category }: Props) {
 									aria-current={c.active ? 'page' : undefined}
 									className={cn(
 										'inline-flex items-center gap-1.5 rounded-full border border-neutral-950 px-3 py-1.5 text-sm font-medium transition-colors',
-										c.active ? 'bg-neutral-950 text-white' : 'bg-white hover:bg-neutral-200'
+										c.active
+											? 'bg-neutral-950 text-white dark:border-primary dark:bg-primary dark:text-primary-foreground'
+											: 'bg-white hover:bg-neutral-200 dark:border-transparent dark:bg-foreground/10 dark:hover:bg-foreground/20'
 									)}
 								>
 									{c.title}
@@ -55,13 +58,13 @@ export function CategoryHero({ heading, description, category }: Props) {
 				</nav>
 			</div>
 			{Icon ? (
-				<div aria-hidden='true' className='absolute top-1/2 right-14 hidden -translate-y-1/2 lg:block'>
-					<div className='animate-levitate grid h-44 w-44 place-items-center rounded-[2.75rem] border-4 border-neutral-950 bg-white [corner-shape:squircle]'>
+				<div aria-hidden='true' className='absolute inset-y-0 right-0 hidden w-[32%] place-items-center lg:grid'>
+					<div className='animate-levitate grid h-44 w-44 place-items-center rounded-[2.75rem] border-4 border-neutral-950 bg-white text-neutral-950 [corner-shape:squircle]'>
 						<Icon className='h-20 w-20' strokeWidth={1.75} />
 					</div>
 				</div>
 			) : (
-				<Spiral className='right-10 hidden h-[94%] lg:block' />
+				<Spiral className='right-[3%] hidden h-[94%] lg:block' />
 			)}
 		</section>
 	)
