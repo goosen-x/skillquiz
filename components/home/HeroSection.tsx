@@ -32,11 +32,11 @@ export function HeroSection() {
 	return (
 		<section className='p-4 sm:p-6 lg:px-8'>
 			<div
-				className='relative flex min-h-[580px] flex-col overflow-hidden bg-[#FFBE00] dark:bg-[#161616] [clip-path:inset(0_round_0_1.5rem_1.5rem_1.5rem)] md:[clip-path:inset(0_round_0_0_1.5rem_1.5rem)] md:min-h-[calc(100dvh-var(--chrome-h,4rem)-3rem)]'
+				className='relative flex min-h-[580px] flex-col overflow-hidden bg-[#FFBE00] dark:bg-[#161616] [clip-path:inset(0_round_0_1.5rem_1.5rem_1.5rem)] md:[clip-path:inset(0_round_0_0_1.5rem_1.5rem)] md:min-h-[620px]'
 			>
 				<DitherHeroBackground />
 				<Spiral className='right-6 w-28 md:hidden' />
-				<Spiral className='right-[5%] hidden w-[min(40vw,600px)] xl:block' />
+				<Spiral className='right-[5%] hidden h-[94%] xl:block' />
 
 				<div className='absolute top-0 left-0 z-20 flex min-h-20 items-center rounded-br-3xl bg-background px-6 py-4'>
 					<Notch focal='bottom right' className='bottom-0 left-0' transform='translateY(100%)' />
