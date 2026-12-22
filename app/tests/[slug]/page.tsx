@@ -62,6 +62,7 @@ export default async function QuizPage({ params }: Props) {
 						description: quiz.seo.description,
 						inLanguage: 'ru',
 						datePublished: quiz.published,
+						dateModified: quiz.updated ?? quiz.published,
 						isPartOf: { '@id': `${SITE.url}#website` },
 						publisher: { '@id': `${SITE.url}#organization` },
 						about: { '@type': 'Thing', name: category.title },

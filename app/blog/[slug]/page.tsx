@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getAllPosts, getPostBySlug } from '@/lib/api'
 import markdownToHtml from '@/lib/helpers/markdownToHtml'
+import { PostCover } from '@/components/blog/PostCover'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { QuizCard } from '@/components/quiz/QuizCard'
@@ -90,6 +91,7 @@ export default async function PostPage({ params }: Props) {
 					</div>
 					<p className='mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl'>{post.excerpt}</p>
 				</header>
+				<PostCover post={post} className='mt-8 h-56 rounded-3xl border sm:h-72' />
 				<div className={`${styles.markdown} mt-8`} dangerouslySetInnerHTML={{ __html: html }} />
 				<AdSection />
 			</article>

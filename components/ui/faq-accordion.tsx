@@ -10,7 +10,7 @@ interface FaqItem {
 }
 
 interface Props {
-	items: FaqItem[]
+	items: readonly FaqItem[]
 }
 
 /**

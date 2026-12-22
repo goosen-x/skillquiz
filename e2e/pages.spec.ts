@@ -28,6 +28,8 @@ for (const [name, path] of PAGES) {
 		const title = await page.title()
 		expect(title.length).toBeGreaterThan(10)
 		expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toContain('https://skillquiz.ru')
+		// Картинка для соцсетей должна быть у каждой страницы: openGraph страницы легко затирает общую
+		await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', /opengraph-image/)
 		await expectNoBadText(page)
 		await expectNoHorizontalScroll(page)
 		await page.screenshot({ path: shot(info, name) })

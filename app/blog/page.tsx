@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getAllPosts } from '@/lib/api'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { PostCover } from '@/components/blog/PostCover'
 import { SITE } from '@/lib/site'
 import { formatDate } from '@/lib/utils'
 import { readingMinutes } from '@/lib/utils/reading'
@@ -59,8 +60,10 @@ export default function BlogPage() {
 							<Link
 								key={p.slug}
 								href={`/blog/${p.slug}`}
-								className='group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all [corner-shape:squircle] hover:-translate-y-0.5 hover:bg-primary/20 hover:shadow-lg'
+								className='group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all [corner-shape:squircle] hover:-translate-y-0.5 hover:bg-primary/20 hover:shadow-lg'
 							>
+								<PostCover post={p} className='h-44 border-b' />
+								<div className='flex flex-1 flex-col p-6'>
 								<div className='flex items-center gap-2 text-xs text-muted-foreground'>
 									<time dateTime={p.date}>{formatDate(p.date, 'ru-RU')}</time>
 									<span aria-hidden='true'>·</span>
@@ -69,6 +72,7 @@ export default function BlogPage() {
 								<h2 className='mt-3 text-xl leading-snug group-hover:underline group-hover:decoration-primary group-hover:decoration-[3px] group-hover:underline-offset-4'>{p.title}</h2>
 								<p className='mt-3 text-sm leading-relaxed text-muted-foreground'>{p.excerpt}</p>
 								<span className='mt-auto pt-5 text-sm font-semibold text-ink'>Читать</span>
+								</div>
 							</Link>
 						))}
 					</div>

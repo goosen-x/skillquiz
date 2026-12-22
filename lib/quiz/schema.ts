@@ -79,7 +79,8 @@ const meta = {
 	method: text,
 	faq: z.array(z.object({ q: text, a: text }).strict()).min(3),
 	related: z.array(slug).min(2),
-	published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
+	published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+	updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional()
 }
 
 function templateSchema(omittable: [string, ...string[]], slots: readonly string[]) {

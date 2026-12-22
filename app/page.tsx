@@ -6,6 +6,7 @@ import { PopularQuizzes } from '@/components/home/PopularQuizzes'
 import { CardPattern } from '@/components/ui/card-pattern'
 import { CornerBadge } from '@/components/ui/corner-badge'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
+import { PostCover } from '@/components/blog/PostCover'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getCategoriesWithCounts, getFeaturedCards } from '@/lib/quiz/catalog'
 import { getAllPosts } from '@/lib/api'
@@ -186,13 +187,16 @@ export default function HomePage() {
 							<Link
 								key={p.slug}
 								href={`/blog/${p.slug}`}
-								className='group flex flex-col rounded-3xl border bg-card p-6 transition-colors hover:bg-primary/20'
+								className='group flex flex-col overflow-hidden rounded-3xl border bg-card transition-colors hover:bg-primary/20'
 							>
+								<PostCover post={p} className='h-44 border-b' />
+								<div className='p-6'>
 								<time className='text-xs text-muted-foreground' dateTime={p.date}>
 									{formatDate(p.date, 'ru-RU')}
 								</time>
 								<h3 className='mt-2 text-xl leading-snug text-balance group-hover:underline group-hover:decoration-primary group-hover:decoration-[3px] group-hover:underline-offset-4'>{p.title}</h3>
 								<p className='mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground'>{p.excerpt}</p>
+								</div>
 							</Link>
 						))}
 					</div>

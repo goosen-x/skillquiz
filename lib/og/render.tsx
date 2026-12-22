@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { readFile } from 'fs/promises'
 import { join } from 'path'
+import type { LucideIcon } from 'lucide-react'
 
 export const OG_SIZE = { width: 1200, height: 630 }
 
@@ -19,6 +20,8 @@ export interface OgContent {
 	subtitle?: string
 	/** Крупная плашка справа: «72%», «18 из 20» */
 	badge?: string | null
+	/** Иконка теста или раздела: белая плитка поверх спирали. Без неё и без badge справа только спираль */
+	icon?: LucideIcon
 	/** Подпись в футере */
 	footer?: string
 }
@@ -27,10 +30,16 @@ const markPromise = readFile(join(process.cwd(), 'public/favicon-192x192.png')).
 	b => `data:image/png;base64,${b.toString('base64')}`
 )
 
+const spiralPromise = readFile(join(process.cwd(), 'public/images/spiral.svg')).then(
+	b => `data:image/svg+xml;base64,${b.toString('base64')}`
+)
+
 export async function renderOg(content: OgContent): Promise<ImageResponse> {
 	const [regular, semibold, heading] = await fontsPromise
 	const mark = await markPromise
-	const titleSize = content.title.length > 60 ? 52 : content.title.length > 36 ? 62 : 76
+	const spiral = await spiralPromise
+	const Icon = content.icon
+	const titleSize = content.title.length > 60 ? 50 : content.title.length > 36 ? 58 : 70
 	return new ImageResponse(
 		(
 			<div
@@ -45,6 +54,29 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 					color: '#111'
 				}}
 			>
+				{content.badge ? null : (
+					// eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+					<img src={spiral} width={491} height={595} style={{ position: 'absolute', top: 0, right: -40 }} />
+				)}
+				{Icon && !content.badge ? (
+					<div
+						style={{
+							position: 'absolute',
+							right: 84,
+							top: 330,
+							display: 'flex',
+							alignItems: 'center',
+							justifyContent: 'center',
+							width: 200,
+							height: 200,
+							borderRadius: 52,
+							background: '#FFBE00',
+							border: '7px solid #111'
+						}}
+					>
+						<Icon size={108} color='#111' strokeWidth={1.9} />
+					</div>
+				) : null}
 				<div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
 					{/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
 					<img src={mark} width={64} height={64} style={{ border: '3px solid #111', borderRadius: 14 }} />
@@ -53,7 +85,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 					</div>
 				</div>
 				<div style={{ display: 'flex', flex: 1, alignItems: 'center', gap: 40 }}>
-					<div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+					<div style={{ display: 'flex', flexDirection: 'column', flex: 1, maxWidth: content.badge ? '100%' : 690 }}>
 						<div
 							style={{
 								display: 'flex',
@@ -106,7 +138,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 				</div>
 				<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#2b2410' }}>
 					<span>{content.footer ?? 'Психологические тесты с подробным разбором'}</span>
-					<span>skillquiz.ru</span>
+					{content.badge ? <span>skillquiz.ru</span> : null}
 				</div>
 			</div>
 		),

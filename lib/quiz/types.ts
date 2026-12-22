@@ -69,6 +69,8 @@ export interface QuizMeta {
 	related: string[]
 	/** Дата публикации, YYYY-MM-DD */
 	published: string
+	/** Дата последней заметной правки текстов, YYYY-MM-DD: идёт в lastmod карты сайта */
+	updated?: string
 }
 
 /* ------------------------------------------------------------------ */

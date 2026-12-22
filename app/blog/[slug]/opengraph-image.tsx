@@ -1,5 +1,6 @@
 import { OG_SIZE, renderOg } from '@/lib/og/render'
 import { getAllPosts, getPostBySlug } from '@/lib/api'
+import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
 
 export const alt = 'Статья блога SkillQuiz'
 export const size = OG_SIZE
@@ -12,5 +13,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
 	const { slug } = await params
 	const post = getPostBySlug(slug)
-	return renderOg({ eyebrow: 'Блог', title: post?.title ?? 'Блог SkillQuiz', footer: 'Статьи о психологии и самопознании' })
+	return renderOg({ eyebrow: 'Блог', title: post?.title ?? 'Блог SkillQuiz', footer: 'Статьи о психологии и самопознании', icon: QUIZ_ICONS[post?.tests[0] ?? ''] })
 }

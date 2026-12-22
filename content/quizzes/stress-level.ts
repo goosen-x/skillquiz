@@ -8,7 +8,7 @@ export default defineLevelQuiz({
 	summary:
 		'25 вопросов о сне, теле, настроении и концентрации. Покажет, где вы на шкале от спокойствия до перегрузки и что с этим делать.',
 	seo: {
-		title: 'Тест на уровень стресса онлайн: 25 вопросов с расшифровкой',
+		title: 'Тест на уровень стресса онлайн бесплатно с расшифровкой',
 		description:
 			'Бесплатный тест на стресс: 25 вопросов о сне, теле и настроении. Узнайте свой уровень стресса, что он значит и какие шаги помогут снизить нагрузку.'
 	},
@@ -48,6 +48,7 @@ export default defineLevelQuiz({
 	related: ['anxiety-level', 'emotional-stability', 'mental-resilience', 'work-life-balance'],
 	disclaimer: 'psychology',
 	published: '2026-11-21',
+	updated: '2026-12-22',
 	scale: {
 		label: 'Уровень стресса',
 		lowLabel: 'Спокойствие',

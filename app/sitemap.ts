@@ -5,15 +5,19 @@ import { SITE } from '@/lib/site'
 
 /**
  * Даты lastmod стабильные: меняются только вместе с содержимым, иначе
- * поисковики перестают им доверять. Для тестов — published, для статей —
- * updated или date, для статики — дата последней правки текстов.
+ * поисковики перестают им доверять. Для тестов и статей
+ * это updated или дата публикации, для разделов и статики дата правки текстов.
  */
 const STATIC_UPDATED = '2026-11-21'
+/** Правка текстов главной, каталога и разделов */
+const CATALOG_UPDATED = '2026-12-22'
+
+const quizDate = (q: { published: string; updated?: string }) => q.updated ?? q.published
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	const quizzes = getAllQuizzes()
 	const posts = getAllPosts()
-	const latestQuiz = quizzes.map(q => q.published).sort().at(-1) ?? STATIC_UPDATED
+	const latestQuiz = [CATALOG_UPDATED, ...quizzes.map(quizDate)].sort().at(-1)!
 	const latestPost = posts.map(p => p.updated ?? p.date).sort().at(-1) ?? STATIC_UPDATED
 	const url = (path: string) => `${SITE.url}${path}`
 
@@ -22,13 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		{ url: url('/tests'), lastModified: latestQuiz, changeFrequency: 'weekly', priority: 0.9 },
 		...getCategoriesWithCounts().map(c => ({
 			url: url(`/tests/category/${c.id}`),
-			lastModified: quizzes.filter(q => q.category === c.id).map(q => q.published).sort().at(-1),
+			lastModified: [CATALOG_UPDATED, ...quizzes.filter(q => q.category === c.id).map(quizDate)].sort().at(-1),
 			changeFrequency: 'weekly' as const,
 			priority: 0.8
 		})),
 		...quizzes.map(q => ({
 			url: url(`/tests/${q.slug}`),
-			lastModified: q.published,
+			lastModified: quizDate(q),
 			changeFrequency: 'monthly' as const,
 			priority: 0.8
 		})),

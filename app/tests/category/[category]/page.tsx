@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { CategoryHero } from '@/components/quiz/CategoryHero'
+import { CatalogText, faqJsonLd } from '@/components/quiz/CatalogText'
 import { Catalog } from '@/components/quiz/Catalog'
 import { getCardsByCategory, getCategoriesWithCounts } from '@/lib/quiz/catalog'
 import { CATEGORIES, isCategoryId } from '@/lib/quiz/categories'
@@ -37,24 +38,27 @@ export default async function CategoryPage({ params }: Props) {
 	return (
 		<main>
 			<JsonLd
-				data={{
-					'@context': 'https://schema.org',
-					'@type': 'CollectionPage',
-					name: c.title,
-					description: c.seoDescription,
-					url,
-					isPartOf: { '@id': `${SITE.url}#website` },
-					mainEntity: {
-						'@type': 'ItemList',
-						numberOfItems: cards.length,
-						itemListElement: cards.map((q, i) => ({
-							'@type': 'ListItem',
-							position: i + 1,
-							url: `${SITE.url}/tests/${q.slug}`,
-							name: q.title
-						}))
-					}
-				}}
+				data={[
+					{
+						'@context': 'https://schema.org',
+						'@type': 'CollectionPage',
+						name: c.title,
+						description: c.seoDescription,
+						url,
+						isPartOf: { '@id': `${SITE.url}#website` },
+						mainEntity: {
+							'@type': 'ItemList',
+							numberOfItems: cards.length,
+							itemListElement: cards.map((q, i) => ({
+								'@type': 'ListItem',
+								position: i + 1,
+								url: `${SITE.url}/tests/${q.slug}`,
+								name: q.title
+							}))
+						}
+					},
+					faqJsonLd(c.faq)
+				]}
 			/>
 			<Breadcrumbs
 				items={[
@@ -68,6 +72,7 @@ export default async function CategoryPage({ params }: Props) {
 				<div className='mt-8'>
 					<Catalog cards={cards} />
 				</div>
+				<CatalogText heading='С какого теста начать' paragraphs={c.about} faq={c.faq} slugs={cards.map(q => q.slug)} />
 			</div>
 		</main>
 	)
