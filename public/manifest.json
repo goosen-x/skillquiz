@@ -8,8 +8,8 @@
 	"theme_color": "#FFBE00",
 	"lang": "ru",
 	"icons": [
-		{ "src": "/favicon-192x192.png?v=spiral", "sizes": "192x192", "type": "image/png" },
-		{ "src": "/favicon-512x512.png?v=spiral", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-		{ "src": "/favicon.svg?v=spiral", "sizes": "any", "type": "image/svg+xml" }
+		{ "src": "/favicon-192x192.png?v=spiral2", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/favicon-512x512.png?v=spiral2", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+		{ "src": "/favicon.svg?v=spiral2", "sizes": "any", "type": "image/svg+xml" }
 	]
 }

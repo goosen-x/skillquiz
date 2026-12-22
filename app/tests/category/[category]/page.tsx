@@ -68,7 +68,7 @@ export default async function CategoryPage({ params }: Props) {
 				]}
 			/>
 			<div className='container pb-12'>
-				<CategoryHero heading={`${c.title}: тесты онлайн`} description={c.description} category={category} />
+				<CategoryHero heading={c.heading} description={c.description} category={category} />
 				<div className='mt-8'>
 					<Catalog cards={cards} />
 				</div>
