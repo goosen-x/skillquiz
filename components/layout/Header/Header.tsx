@@ -11,8 +11,13 @@ export default function Header() {
 	return (
 		<header
 			data-site-header
-			className='sticky top-0 z-50 w-full border-b border-border bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75'
+			className='sticky top-0 z-50 w-full'
 		>
+			{/* Вместо линии снизу фон шапки плавно растворяется: содержимое уходит под неё без резкого края */}
+			<div
+				aria-hidden='true'
+				className='pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+1.5rem)] bg-background/90 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_70%,transparent)]'
+			/>
 			<div className='container flex h-16 items-center justify-between gap-1 sm:gap-3'>
 				<Link
 					href='/'
