@@ -46,6 +46,15 @@ test('сайдбары: разделы у теста, тесты у статьи
 		return
 	}
 	await expect(nav.locator('[aria-current="page"]')).toHaveText('Уровень стресса')
+	// Меню на месте и на вопросах, и в результате, в одной и той же точке
+	const x = (await nav.boundingBox())?.x
+	await page.getByRole('button', { name: 'Начать тест' }).click()
+	await expect(page.getByTestId('quiz-question')).toBeVisible()
+	await expect(nav).toBeVisible()
+	expect((await nav.boundingBox())?.x).toBe(x)
+	await page.goto('/tests/stress-level/result/a' + '2'.repeat(25))
+	await expect(nav).toBeVisible()
+	expect((await nav.boundingBox())?.x).toBe(x)
 	await nav.getByText('Отношения', { exact: true }).click()
 	await nav.getByRole('link', { name: 'Язык любви' }).click()
 	await expect(page).toHaveURL(/\/tests\/love-language$/)

@@ -7,6 +7,7 @@ import { QuizCard } from '@/components/quiz/QuizCard'
 import { ResultBlocks } from '@/components/quiz/result/ResultBlocks'
 import { ResultActions } from '@/components/quiz/result/ResultActions'
 import { AdSection } from '@/components/ads'
+import { QuizShell } from '@/components/layout/QuizShell'
 import { getQuiz, getRelatedCards } from '@/lib/quiz/catalog'
 import { CATEGORIES } from '@/lib/quiz/categories'
 import { decodeAnswers } from '@/lib/quiz/codec'
@@ -72,7 +73,7 @@ export default async function ResultPage({ params }: Props) {
 					{ name: 'Результат', url: `/tests/${quiz.slug}/result/${code}` }
 				]}
 			/>
-			<div className='container max-w-3xl'>
+			<QuizShell category={quiz.category} slug={quiz.slug}>
 				<Link
 					href={`/tests/${quiz.slug}`}
 					className='inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground'
@@ -95,7 +96,7 @@ export default async function ResultPage({ params }: Props) {
 					/>
 				</div>
 
-				<AdSection />
+				<AdSection place='content-mobile' />
 
 				{posts.length > 0 && (
 					<section className='mt-10' aria-labelledby='res-articles'>
@@ -113,7 +114,7 @@ export default async function ResultPage({ params }: Props) {
 						</ul>
 					</section>
 				)}
-			</div>
+			</QuizShell>
 
 			{related.length > 0 && (
 				<section className='container pt-10 pb-6' aria-labelledby='res-related'>
