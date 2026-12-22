@@ -544,3 +544,35 @@ body[data-quiz-active] [data-quiz-extra] {
 		animation: none;
 	}
 }
+
+/* The moving mask reveals the selected colours without moving the labels. */
+.catalog-highlight {
+	display: none;
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	grid-template-columns: inherit;
+	gap: inherit;
+	background: var(--color-neutral-950);
+	color: white;
+}
+
+.catalog-categories[data-sliding] .catalog-highlight {
+	display: grid;
+}
+
+.catalog-categories[data-sliding] a[aria-current] {
+	background: white;
+	color: var(--color-neutral-950);
+}
+
+.dark .catalog-highlight {
+	background: var(--cat);
+	color: var(--color-neutral-950);
+}
+
+.dark .catalog-categories[data-sliding] a[aria-current] {
+	border-color: transparent;
+	background: hsl(var(--foreground) / 0.1);
+	color: hsl(var(--foreground));
+}

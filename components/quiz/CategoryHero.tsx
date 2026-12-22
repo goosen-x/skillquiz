@@ -1,4 +1,5 @@
 import { ViewTransition } from 'react'
+import { CategoryHighlight } from './CategoryHighlight'
 import { CategoryBackdrop, CategoryImage } from './CategoryArt'
 import Link from 'next/link'
 import { getAllQuizzes, getCategoriesWithCounts } from '@/lib/quiz/catalog'
@@ -76,14 +77,14 @@ export function CategoryHero({ heading, description, category }: Props) {
 					</p>
 				</ViewTransition>
 				<nav aria-label='Разделы тестов' className='mt-7'>
-					<ul className='grid grid-cols-2 gap-2 min-[28rem]:grid-cols-3 min-[34rem]:grid-cols-4'>
+					<ul className='catalog-categories relative grid grid-cols-2 gap-2 min-[28rem]:grid-cols-3 min-[34rem]:grid-cols-4'>
 						{chips.map(c => (
 							<li key={c.href}>
 								<Button
 									asChild
 									variant='outline'
 									className={cn(
-										'h-auto w-full gap-1.5 rounded-full border border-neutral-950 px-1 py-1.5 text-sm font-medium transition-colors hover:scale-100 active:scale-100',
+										'h-auto w-full gap-1.5 rounded-full border border-neutral-950 px-1 py-1.5 text-sm font-medium transition-none hover:scale-100 active:scale-100',
 										c.active
 											? 'bg-neutral-950 text-white hover:bg-neutral-950 hover:text-white dark:border-(--cat) dark:bg-(--cat) dark:text-neutral-950 dark:hover:bg-(--cat)'
 											: 'bg-white hover:bg-neutral-200 hover:text-neutral-950 dark:hover:text-foreground dark:border-transparent dark:bg-foreground/10 dark:hover:bg-foreground/20'
@@ -100,6 +101,17 @@ export function CategoryHero({ heading, description, category }: Props) {
 								</Button>
 							</li>
 						))}
+						<CategoryHighlight value={category ?? 'all'}>
+							{chips.map(c => (
+								<span
+									key={c.href}
+									className='flex items-center justify-center gap-1.5 border border-transparent px-1 py-1.5 text-sm font-medium whitespace-nowrap'
+								>
+									{c.title}
+									<span className='opacity-70'>{c.count}</span>
+								</span>
+							))}
+						</CategoryHighlight>
 					</ul>
 				</nav>
 			</div>
