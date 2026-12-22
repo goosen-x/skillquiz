@@ -162,13 +162,13 @@ a:focus-visible {
 	--radius-sm: calc(var(--radius) - 4px);
 }
 
-:root:not([data-fonts='skillquiz']) {
+:root {
 	--font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 	--font-heading: var(--font-montserrat-alt), ui-sans-serif, system-ui, sans-serif;
 	--font-weight-bold: 600;
 }
 
-:root:not([data-fonts='skillquiz']) .home-heading {
+:root .home-heading {
 	font-family: var(--font-sans);
 	font-weight: 600;
 	letter-spacing: -0.055em;
@@ -488,14 +488,66 @@ body[data-quiz-active] [data-quiz-extra] {
 	-webkit-text-stroke: 0;
 }
 
-/* Снимки шапки каталога не перекрывают меню и не перехватывают повторный клик. */
-:root:has([data-catalog-hero])::view-transition {
+/* Переходы между страницами. Шапка сайта и меню тестов стоят на месте, клики проходят сквозь снимки. */
+::view-transition {
 	pointer-events: none;
-	clip-path: polygon(0 var(--chrome-h, 4rem), 100vw var(--chrome-h, 4rem), 100vw 100dvh, 0 100dvh);
 }
 
-:root:has([data-catalog-hero])::view-transition-old(root) {
+/* Имя только на время перехода: постоянное сломало бы размытие фона под шапкой. */
+:root:active-view-transition [data-site-header] {
+	view-transition-name: site-header;
+}
+
+/* Плашка cookie и кнопка «наверх» лежат поверх страницы и во время перехода */
+:root:active-view-transition [data-cookie-consent] {
+	view-transition-name: cookie-consent;
+}
+
+:root:active-view-transition [data-scroll-top] {
+	view-transition-name: scroll-top;
+}
+
+::view-transition-group(cookie-consent),
+::view-transition-group(scroll-top),
+::view-transition-group(site-header) {
+	z-index: 100;
+}
+
+::view-transition-group(root),
+::view-transition-new(root),
+::view-transition-group(site-header),
+::view-transition-new(site-header),
+::view-transition-group(cookie-consent),
+::view-transition-new(cookie-consent),
+::view-transition-group(scroll-top),
+::view-transition-new(scroll-top),
+::view-transition-group(.still),
+::view-transition-new(.still) {
+	animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-old(site-header),
+::view-transition-old(cookie-consent),
+::view-transition-old(scroll-top),
+::view-transition-old(.still) {
 	display: none;
+}
+
+@keyframes page-out {
+	to { opacity: 0; }
+}
+
+@keyframes page-in {
+	from { opacity: 0; transform: translateY(0.75rem); }
+}
+
+::view-transition-old(.page) {
+	animation: page-out 0.14s ease-in both;
+}
+
+::view-transition-new(.page) {
+	animation: page-in 0.3s 0.1s cubic-bezier(.22,.8,.24,1) both;
 }
 
 ::view-transition-group(catalog-description),
@@ -530,10 +582,10 @@ body[data-quiz-active] [data-quiz-extra] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	:root:has([data-catalog-hero])::view-transition-group(*),
-	:root:has([data-catalog-hero])::view-transition-old(*),
-	:root:has([data-catalog-hero])::view-transition-new(*) {
-		animation: none;
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
 	}
 }
 

@@ -17,6 +17,7 @@ import {
 	montserrat,
 	montserratAlternates
 } from '@/lib/fonts/fonts'
+import { PageTransition } from '@/components/layout/PageTransition'
 import { ChromeHeightVar } from '@/components/layout/ChromeHeightVar'
 import { SITE } from '@/lib/site'
 
@@ -104,13 +105,6 @@ export default function RootLayout({
 			)}
 			suppressHydrationWarning
 		>
-			<head>
-				<script
-					dangerouslySetInnerHTML={{
-						__html: `try{if(localStorage.getItem('skillquiz-fonts')==='skillquiz')document.documentElement.dataset.fonts='skillquiz'}catch{}`
-					}}
-				/>
-			</head>
 			<body className='flex min-h-dvh flex-col bg-background font-sans antialiased'>
 				<ThemeProvider
 					attribute='class'
@@ -123,7 +117,9 @@ export default function RootLayout({
 					<Header />
 					<ChromeHeightVar />
 					<SiteStructuredData />
-					<div className='flex-1'>{children}</div>
+					<div className='flex-1'>
+						<PageTransition>{children}</PageTransition>
+					</div>
 					<SiteFooter />
 					<ScrollToTop />
 					<Toaster />

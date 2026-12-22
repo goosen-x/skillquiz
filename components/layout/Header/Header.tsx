@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { Logo } from '@/components/global/Logo'
-import { FontToggle } from '@/components/global/FontToggle'
 import ThemeToggle from '@/components/global/ThemeToggle'
 import { Navigation } from './Navigation'
 import { MobileMenu } from './MobileMenu'
@@ -31,7 +30,6 @@ export default function Header() {
 				</Link>
 				<Navigation />
 				<div className='flex items-center gap-2'>
-					<FontToggle />
 					<ThemeToggle />
 					<MobileMenu categories={categories} />
 				</div>

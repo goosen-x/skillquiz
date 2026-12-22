@@ -86,7 +86,7 @@ export function CategoryHero({ heading, description, category }: Props) {
 									className={cn(
 										'h-auto w-full gap-1.5 rounded-full border border-neutral-950 px-1 py-1.5 text-sm font-medium transition-none hover:scale-100 active:scale-100',
 										c.active
-											? 'bg-neutral-950 text-white hover:bg-neutral-950 hover:text-white dark:border-(--cat) dark:bg-(--cat) dark:text-neutral-950 dark:hover:bg-(--cat)'
+											? 'bg-neutral-950 text-white hover:bg-neutral-950 hover:text-white dark:border-(--cat) dark:bg-(--cat) dark:text-neutral-950 dark:hover:bg-(--cat) dark:hover:text-neutral-950'
 											: 'bg-white hover:bg-neutral-200 hover:text-neutral-950 dark:hover:text-foreground dark:border-transparent dark:bg-foreground/10 dark:hover:bg-foreground/20'
 									)}
 								>

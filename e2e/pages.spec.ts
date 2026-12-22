@@ -154,3 +154,29 @@ test('каталог: заголовок перетекает при смене 
 	await expect(page.locator('h1')).toHaveCount(1)
 	expect(errors).toEqual([])
 })
+
+test('переход между страницами: шапка на месте, новая страница открыта сверху', async ({ page }, info) => {
+	const errors = await prepare(page)
+	await page.emulateMedia({ reducedMotion: 'no-preference' })
+	await page.goto('/blog')
+	// Имена анимаций перехода по кадрам: сам переход длится 0,4 с
+	await page.evaluate(() => {
+		const w = window as unknown as { seen: string[] }
+		w.seen = []
+		const tick = () => {
+			for (const a of document.getAnimations()) if (a instanceof CSSAnimation) w.seen.push(a.animationName)
+			requestAnimationFrame(tick)
+		}
+		tick()
+	})
+	await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }))
+	await press(info, page.locator('main a[href^="/blog/"]').first())
+	await expect(page).toHaveURL(/\/blog\/.+/)
+	await expect(page.locator('h1')).toHaveCount(1)
+	await expect.poll(() => page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toContain('page-in')
+	await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+	await expect(page.locator('[data-site-header]')).toBeInViewport()
+	await page.goBack()
+	await expect(page.locator('h1')).toHaveText('Блог')
+	expect(errors).toEqual([])
+})
