@@ -177,10 +177,11 @@ a:focus-visible {
 }
 
 @layer base {
-	/* Стиль знака-спирали: жёлтый, белый и толстый чёрный контур.
+	/* Стиль знака-спирали: нейтральный фон, толстый чёрный контур, жёлтый для главного
+	   и свой цвет у каждого раздела (CATEGORY_UI).
 	   Жёлтым заливаем, а текст и ссылки пишем цветом ink: жёлтый на белом не читается. */
 	:root {
-		--background: 48 100% 98%;
+		--background: 40 20% 98%;
 		--foreground: 0 0% 7%;
 		--card: 0 0% 100%;
 		--card-foreground: 0 0% 7%;
@@ -189,9 +190,9 @@ a:focus-visible {
 		--primary: 45 100% 50%;
 		--primary-foreground: 0 0% 7%;
 		--ink: 0 0% 7%;
-		--secondary: 48 100% 90%;
+		--secondary: 40 15% 92%;
 		--secondary-foreground: 0 0% 7%;
-		--muted: 48 70% 93%;
+		--muted: 40 18% 94%;
 		--muted-foreground: 40 8% 32%;
 		--accent: 45 100% 50%;
 		--accent-foreground: 0 0% 7%;

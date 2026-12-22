@@ -120,7 +120,7 @@ export default function HomePage() {
 				</h2>
 				<ul className='mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
 					{categories.map(c => {
-						const { icon: Icon } = CATEGORY_UI[c.id]
+						const { icon: Icon, color } = CATEGORY_UI[c.id]
 						return (
 							<li key={c.id}>
 								<Link
@@ -129,7 +129,8 @@ export default function HomePage() {
 								>
 									<span
 										aria-hidden='true'
-										className='grid h-12 w-12 shrink-0 place-items-center rounded-xl border bg-primary text-primary-foreground [corner-shape:squircle]'
+										style={{ backgroundColor: color }}
+										className='grid h-12 w-12 shrink-0 place-items-center rounded-xl border text-neutral-950 [corner-shape:squircle]'
 									>
 										<Icon className='h-6 w-6' />
 									</span>
@@ -145,7 +146,7 @@ export default function HomePage() {
 			</section>
 
 			<section
-				className='border-y bg-primary/25 dark:bg-card/50 py-12 sm:py-20'
+				className='border-y bg-muted/60 dark:bg-card/50 py-12 sm:py-20'
 				aria-labelledby='how-title'
 			>
 				<div className='container'>

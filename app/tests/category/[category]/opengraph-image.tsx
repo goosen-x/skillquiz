@@ -19,6 +19,7 @@ export default async function Image({ params }: { params: Promise<{ category: st
 		eyebrow: `${testsLabel(c.count)} · бесплатно`,
 		title: c.title,
 		subtitle: 'Без регистрации, с подробным разбором',
-		icon: CATEGORY_UI[c.id].icon
+		icon: CATEGORY_UI[c.id].icon,
+		color: CATEGORY_UI[c.id].color
 	})
 }

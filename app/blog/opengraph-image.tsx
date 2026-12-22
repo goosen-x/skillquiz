@@ -1,4 +1,5 @@
 import { OG_SIZE, renderOg } from '@/lib/og/render'
+import { PAPER } from '@/lib/quiz/category-ui'
 
 export const alt = 'Блог SkillQuiz'
 export const size = OG_SIZE
@@ -9,6 +10,7 @@ export default function Image() {
 		eyebrow: 'Блог',
 		title: 'Статьи о психологии и самопознании',
 		subtitle: 'Откуда берутся типы и шкалы и что с ними делать',
-		footer: 'Блог SkillQuiz'
+		footer: 'Блог SkillQuiz',
+		color: PAPER
 	})
 }

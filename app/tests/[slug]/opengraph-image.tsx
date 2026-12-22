@@ -20,6 +20,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 		eyebrow: `Тест · ${minutesLabel(quiz.minutes)} · ${questionsLabel(quiz.questions.length)}`,
 		title: quiz.title,
 		subtitle: quiz.question,
-		icon: QUIZ_ICONS[quiz.slug] ?? CATEGORY_UI[quiz.category].icon
+		icon: QUIZ_ICONS[quiz.slug] ?? CATEGORY_UI[quiz.category].icon,
+		color: CATEGORY_UI[quiz.category].color
 	})
 }

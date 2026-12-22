@@ -33,7 +33,7 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 					<CardPattern variant={ui.pattern} uid={quiz.slug} />
 				</span>
 			</span>
-			<CornerBadge icon={QUIZ_ICONS[quiz.slug] ?? ui.icon} small={row} />
+			<CornerBadge icon={QUIZ_ICONS[quiz.slug] ?? ui.icon} small={row} color={ui.color} />
 
 			<span className='relative flex flex-1 flex-col'>
 				<span className='block pr-14 font-heading text-lg leading-snug font-bold tracking-tight text-balance text-foreground'>
@@ -58,7 +58,7 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 					</span>
 				</span>
 				{!row && (
-					<span className='mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg border bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors dark:border-transparent dark:bg-foreground/10 dark:text-foreground dark:group-hover:bg-primary dark:group-hover:text-primary-foreground'>
+					<span className='mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg border bg-card px-4 py-2 text-sm font-medium transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:border-transparent dark:bg-foreground/10 dark:text-foreground dark:group-hover:bg-primary dark:group-hover:text-primary-foreground'>
 						Пройти тест
 						<ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-0.5' aria-hidden='true' />
 					</span>

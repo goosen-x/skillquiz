@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getAllQuizzes, getCategoriesWithCounts } from '@/lib/quiz/catalog'
 import type { CategoryId } from '@/lib/quiz/categories'
-import { CATEGORY_UI } from '@/lib/quiz/category-ui'
+import { BRAND_YELLOW, CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { Spiral } from '@/components/global/Spiral'
 import { CardPattern } from '@/components/ui/card-pattern'
 import { cn } from '@/lib/utils'
@@ -27,8 +27,11 @@ export function CategoryHero({ heading, description, category }: Props) {
 		}))
 	]
 	return (
-		<section className='relative isolate overflow-hidden rounded-3xl border bg-primary px-5 py-8 text-neutral-950 sm:px-10 sm:py-14 dark:bg-card dark:text-foreground'>
-			<div aria-hidden='true' className='absolute inset-y-0 right-0 -z-20 hidden w-[32%] bg-primary dark:lg:block' />
+		<section
+			style={{ '--cat': ui?.color ?? BRAND_YELLOW } as React.CSSProperties}
+			className='relative isolate overflow-hidden rounded-3xl border bg-(--cat) px-5 py-8 text-neutral-950 sm:px-10 sm:py-14 dark:bg-card dark:text-foreground'
+		>
+			<div aria-hidden='true' className='absolute inset-y-0 right-0 -z-20 hidden w-[32%] bg-(--cat) dark:lg:block' />
 			<div aria-hidden='true' className='pointer-events-none absolute inset-0 -z-10 hidden text-neutral-950 opacity-[0.12] [mask-image:linear-gradient(to_left,black_18%,transparent_31%)] lg:block dark:[mask-image:none] [&_svg]:w-[calc(32%+2.5rem)]'>
 				<CardPattern variant={ui?.pattern ?? 3} uid={`hero-${category ?? 'all'}`} />
 			</div>
@@ -45,7 +48,7 @@ export function CategoryHero({ heading, description, category }: Props) {
 									className={cn(
 										'inline-flex items-center gap-1.5 rounded-full border border-neutral-950 px-3 py-1.5 text-sm font-medium transition-colors',
 										c.active
-											? 'bg-neutral-950 text-white dark:border-primary dark:bg-primary dark:text-primary-foreground'
+											? 'bg-neutral-950 text-white dark:border-(--cat) dark:bg-(--cat) dark:text-neutral-950'
 											: 'bg-white hover:bg-neutral-200 dark:border-transparent dark:bg-foreground/10 dark:hover:bg-foreground/20'
 									)}
 								>

@@ -1,5 +1,6 @@
 import { OG_SIZE, renderOg } from '@/lib/og/render'
 import { getQuiz } from '@/lib/quiz/catalog'
+import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { decodeAnswers } from '@/lib/quiz/codec'
 import { buildResult, resultHeadline } from '@/lib/quiz/engine'
 
@@ -18,6 +19,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 		title: h.title,
 		subtitle: `Мой результат в тесте «${quiz.title}»`,
 		badge: h.value,
+		color: CATEGORY_UI[quiz.category].color,
 		footer: 'А какой результат будет у вас?'
 	})
 }

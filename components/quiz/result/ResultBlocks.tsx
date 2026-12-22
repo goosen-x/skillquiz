@@ -37,13 +37,14 @@ function Hero({ data, category, slug }: { data: BlockOf<'hero'>['data']; categor
 	const Icon = QUIZ_ICONS[slug] ?? ui.icon
 	return (
 		<section
-			className='relative overflow-hidden rounded-3xl border bg-primary p-6 text-primary-foreground sm:p-9 dark:bg-card dark:text-foreground'
+			style={{ '--cat': ui.color } as React.CSSProperties}
+			className='relative overflow-hidden rounded-3xl border bg-(--cat) p-6 text-neutral-950 sm:p-9 dark:bg-card dark:text-foreground'
 			data-testid='result-hero'
 		>
 			<div aria-hidden='true' className='pointer-events-none absolute inset-0 opacity-[0.1]'>
 				<CardPattern variant={ui.pattern} uid='result-hero' />
 			</div>
-			<span className='absolute top-6 right-6 grid h-14 w-14 place-items-center rounded-2xl border border-neutral-950 bg-white text-neutral-950 dark:bg-primary [corner-shape:squircle] sm:top-8 sm:right-8'>
+			<span className='absolute top-6 right-6 grid h-14 w-14 place-items-center rounded-2xl border border-neutral-950 bg-white text-neutral-950 dark:bg-(--cat) [corner-shape:squircle] sm:top-8 sm:right-8'>
 				<Icon className='h-7 w-7' aria-hidden='true' />
 			</span>
 			<p className='relative pr-20 text-sm font-semibold tracking-wide uppercase'>{data.eyebrow}</p>

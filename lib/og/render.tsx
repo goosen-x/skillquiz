@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og'
 import { readFile } from 'fs/promises'
 import { join } from 'path'
 import type { LucideIcon } from 'lucide-react'
+import { BRAND_YELLOW } from '@/lib/quiz/category-ui'
 
 export const OG_SIZE = { width: 1200, height: 630 }
 
@@ -22,6 +23,8 @@ export interface OgContent {
 	badge?: string | null
 	/** Иконка теста или раздела: белая плитка поверх спирали. Без неё и без badge справа только спираль */
 	icon?: LucideIcon
+	/** Фон: цвет раздела. По умолчанию жёлтый со знака */
+	color?: string
 	/** Подпись в футере */
 	footer?: string
 }
@@ -39,6 +42,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 	const mark = await markPromise
 	const spiral = await spiralPromise
 	const Icon = content.icon
+	const color = content.color ?? BRAND_YELLOW
 	const titleSize = content.title.length > 60 ? 50 : content.title.length > 36 ? 58 : 70
 	return new ImageResponse(
 		(
@@ -48,7 +52,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 					height: '100%',
 					display: 'flex',
 					flexDirection: 'column',
-					background: '#FFBE00',
+					background: color,
 					padding: '56px 64px',
 					fontFamily: 'Inter',
 					color: '#111'
@@ -70,7 +74,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 							width: 200,
 							height: 200,
 							borderRadius: 52,
-							background: '#FFBE00',
+							background: color,
 							border: '7px solid #111'
 						}}
 					>
@@ -110,7 +114,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 							{content.title}
 						</div>
 						{content.subtitle ? (
-							<div style={{ display: 'flex', marginTop: 22, fontSize: 28, lineHeight: 1.35, color: '#2b2410' }}>
+							<div style={{ display: 'flex', marginTop: 22, fontSize: 28, lineHeight: 1.35, color: '#222' }}>
 								{content.subtitle}
 							</div>
 						) : null}
@@ -136,7 +140,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 						</div>
 					) : null}
 				</div>
-				<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#2b2410' }}>
+				<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#222' }}>
 					<span>{content.footer ?? 'Психологические тесты с подробным разбором'}</span>
 					{content.badge ? <span>skillquiz.ru</span> : null}
 				</div>
