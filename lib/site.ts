@@ -18,9 +18,21 @@ export const SITE = {
 /** Публичный номер счётчика, не секрет: он всё равно виден в HTML */
 export const YANDEX_METRIKA_ID = 114488428
 
-/** Блок РСЯ старого проекта. Включается флагом NEXT_PUBLIC_ADS=on */
-export const YANDEX_AD_BLOCK_ID = 'R-A-17422960-1'
-export const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS === 'on'
+/**
+ * Блок РСЯ для skillquiz.ru. null: сайт ещё не добавлен в кабинет РСЯ, рекламы нет.
+ * Блок с другого сайта сюда ставить нельзя, РСЯ за это блокирует.
+ */
+export const YANDEX_AD_BLOCK_ID: string | null = null
+/**
+ * off: рекламных мест нет. on: показываем объявления (NEXT_PUBLIC_ADS=on и есть блок).
+ * preview: пустая рамка на месте рекламы, чтобы видеть вёрстку (dev или NEXT_PUBLIC_ADS=preview).
+ */
+export const ADS_MODE: 'off' | 'on' | 'preview' =
+	process.env.NEXT_PUBLIC_ADS === 'on' && YANDEX_AD_BLOCK_ID
+		? 'on'
+		: process.env.NEXT_PUBLIC_ADS === 'preview' || process.env.NODE_ENV === 'development'
+			? 'preview'
+			: 'off'
 
 export function absoluteUrl(path = '/'): string {
 	if (path.startsWith('http')) return path

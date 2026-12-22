@@ -63,5 +63,7 @@ curl -s http://127.0.0.1:3020/api/health
 ## Аналитика
 
 Метрика 114488428, цели: `test_start`, `test_complete`, `pdf_download`, `share`
-(`lib/analytics/goals.ts`). РСЯ R-A-17422960-1 выключена, включается
-`NEXT_PUBLIC_ADS=on` на этапе сборки.
+(`lib/analytics/goals.ts`). Реклама РСЯ: сайта пока нет
+в кабинете, `YANDEX_AD_BLOCK_ID` в `lib/site.ts` пустой. Когда блок появится,
+вписать его и собрать с `NEXT_PUBLIC_ADS=on`. Места видны в dev и при
+`NEXT_PUBLIC_ADS=preview`.

@@ -220,7 +220,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 				className='relative overflow-hidden rounded-3xl border bg-card p-6 sm:p-10'
 				data-testid='quiz-start'
 			>
-				<CornerBadge icon={QUIZ_ICONS[quiz.slug] ?? ui.icon} />
+				<CornerBadge icon={QUIZ_ICONS[quiz.slug] ?? ui.icon} color={ui.color} />
 				<p className='flex pr-14 flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold tracking-wide text-ink uppercase'>
 					<span>Тест</span>
 					<span aria-hidden='true'>·</span>

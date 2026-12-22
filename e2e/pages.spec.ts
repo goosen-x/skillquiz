@@ -37,6 +37,22 @@ for (const [name, path] of PAGES) {
 	})
 }
 
+test('сайдбары: разделы у теста, тесты у статьи', async ({ page }, info) => {
+	await prepare(page)
+	await page.goto('/tests/stress-level')
+	const nav = page.getByRole('navigation', { name: 'Все тесты по разделам' })
+	if (info.project.name !== 'desktop') {
+		await expect(nav).toBeHidden()
+		return
+	}
+	await expect(nav.locator('[aria-current="page"]')).toHaveText('Уровень стресса')
+	await nav.getByText('Отношения', { exact: true }).click()
+	await nav.getByRole('link', { name: 'Язык любви' }).click()
+	await expect(page).toHaveURL(/\/tests\/love-language$/)
+	await page.goto(`/blog/${posts[0]}`)
+	await expect(page.getByRole('region', { name: 'Тесты из статьи' })).toBeVisible()
+})
+
 test('404 для несуществующей страницы', async ({ page }, info) => {
 	const errors = await prepare(page)
 	const res = await page.goto('/net-takoy-stranicy')

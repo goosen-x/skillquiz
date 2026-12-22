@@ -7,10 +7,16 @@ import { QuizRunner } from '@/components/quiz/QuizRunner'
 import { QuizCard } from '@/components/quiz/QuizCard'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
 import { AdSection } from '@/components/ads'
-import { getAllQuizzes, getQuiz, getRelatedCards, toRunner } from '@/lib/quiz/catalog'
+import { QuizNavSidebar } from '@/components/layout/QuizNavSidebar'
+import {
+	getAllQuizzes,
+	getQuiz,
+	getRelatedCards,
+	toRunner
+} from '@/lib/quiz/catalog'
 import { CATEGORIES } from '@/lib/quiz/categories'
 import { getAllPosts } from '@/lib/api'
-import { SITE } from '@/lib/site'
+import { ADS_MODE, SITE } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -34,7 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			title: quiz.seo.title,
 			description: quiz.seo.description
 		},
-		twitter: { card: 'summary_large_image', title: quiz.seo.title, description: quiz.seo.description }
+		twitter: {
+			card: 'summary_large_image',
+			title: quiz.seo.title,
+			description: quiz.seo.description
+		}
 	}
 }
 
@@ -66,7 +76,10 @@ export default async function QuizPage({ params }: Props) {
 						isPartOf: { '@id': `${SITE.url}#website` },
 						publisher: { '@id': `${SITE.url}#organization` },
 						about: { '@type': 'Thing', name: category.title },
-						primaryImageOfPage: { '@type': 'ImageObject', url: `${url}/opengraph-image` },
+						primaryImageOfPage: {
+							'@type': 'ImageObject',
+							url: `${url}/opengraph-image`
+						},
 						timeRequired: `PT${quiz.minutes}M`
 					},
 					{
@@ -89,61 +102,98 @@ export default async function QuizPage({ params }: Props) {
 				]}
 			/>
 
-			<div className='container max-w-3xl'>
-				<QuizRunner quiz={toRunner(quiz)} />
-			</div>
+			{/* От lg справа реклама (если включена), от xl слева разделы с тестами.
+			    В разметке тест идёт первым, колонки расставляет order */}
+			<div className='container flex justify-center gap-6 xl:max-w-[1440px] xl:gap-8'>
+				<div className='w-full max-w-3xl min-w-0 xl:order-2'>
+					<QuizRunner quiz={toRunner(quiz)} />
 
-			<div className='container max-w-3xl pb-6' data-quiz-extra>
-				<section className='mt-12' aria-labelledby='about-test'>
-					<h2 id='about-test' className='text-2xl sm:text-3xl'>
-						О тесте
-					</h2>
-					<div className='mt-4 space-y-4 text-[1.0625rem] leading-relaxed'>
-						{quiz.intro.map(p => (
-							<p key={p}>{p}</p>
-						))}
+					<div className='pb-6' data-quiz-extra>
+						<section className='mt-12' aria-labelledby='about-test'>
+							<h2 id='about-test' className='text-2xl sm:text-3xl'>
+								О тесте
+							</h2>
+							<div className='mt-4 space-y-4 text-[1.0625rem] leading-relaxed'>
+								{quiz.intro.map(p => (
+									<p key={p}>{p}</p>
+								))}
+							</div>
+						</section>
+
+						<section
+							className='mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6'
+							aria-labelledby='method'
+						>
+							<h2 id='method' className='text-xl'>
+								Как считается результат
+							</h2>
+							<p className='mt-3 leading-relaxed text-muted-foreground'>
+								{quiz.method}
+							</p>
+						</section>
+
+						<AdSection place='content-mobile' />
+
+						<section className='mt-10' aria-labelledby='faq'>
+							<h2 id='faq' className='text-2xl sm:text-3xl'>
+								Вопросы о тесте
+							</h2>
+							<div className='mt-5'>
+								<FaqAccordion items={quiz.faq} />
+							</div>
+						</section>
+
+						{posts.length > 0 && (
+							<section className='mt-10' aria-labelledby='articles'>
+								<h2 id='articles' className='text-2xl'>
+									Почитать по теме
+								</h2>
+								<ul className='mt-4 space-y-3'>
+									{posts.map(p => (
+										<li key={p.slug}>
+											<Link
+												href={`/blog/${p.slug}`}
+												className='font-semibold text-ink underline decoration-primary decoration-[3px] underline-offset-4 hover:decoration-ink'
+											>
+												{p.title}
+											</Link>
+											<p className='text-sm text-muted-foreground'>
+												{p.excerpt}
+											</p>
+										</li>
+									))}
+								</ul>
+							</section>
+						)}
 					</div>
-				</section>
+				</div>
 
-				<section className='mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6' aria-labelledby='method'>
-					<h2 id='method' className='text-xl'>
-						Как считается результат
-					</h2>
-					<p className='mt-3 leading-relaxed text-muted-foreground'>{quiz.method}</p>
-				</section>
-
-				<AdSection />
-
-				<section className='mt-10' aria-labelledby='faq'>
-					<h2 id='faq' className='text-2xl sm:text-3xl'>
-						Вопросы о тесте
-					</h2>
-					<div className='mt-5'>
-						<FaqAccordion items={quiz.faq} />
+				<aside
+					className='hidden w-64 shrink-0 xl:order-1 xl:block'
+					data-quiz-nav
+				>
+					<div className='sticky top-[calc(var(--chrome-h,4rem)+1rem)] max-h-[calc(100dvh-var(--chrome-h,4rem)-2rem)] overflow-y-auto overscroll-contain rounded-3xl [scrollbar-width:thin]'>
+						<QuizNavSidebar category={quiz.category} slug={quiz.slug} />
 					</div>
-				</section>
-
-				{posts.length > 0 && (
-					<section className='mt-10' aria-labelledby='articles'>
-						<h2 id='articles' className='text-2xl'>
-							Почитать по теме
-						</h2>
-						<ul className='mt-4 space-y-3'>
-							{posts.map(p => (
-								<li key={p.slug}>
-									<Link href={`/blog/${p.slug}`} className='font-semibold text-ink underline decoration-primary decoration-[3px] underline-offset-4 hover:decoration-ink'>
-										{p.title}
-									</Link>
-									<p className='text-sm text-muted-foreground'>{p.excerpt}</p>
-								</li>
-							))}
-						</ul>
-					</section>
+				</aside>
+				{ADS_MODE !== 'off' && (
+					<aside
+						aria-label='Реклама'
+						className='hidden w-[300px] shrink-0 lg:block xl:order-3'
+					>
+						<div className='sticky top-[calc(var(--chrome-h,4rem)+1rem)]'>
+							<AdSection place='sidebar' />
+						</div>
+					</aside>
 				)}
 			</div>
 
 			{related.length > 0 && (
-				<section className='container pt-6 pb-6' aria-labelledby='related' data-quiz-extra>
+				<section
+					className='container pt-6 pb-6'
+					aria-labelledby='related'
+					data-quiz-extra
+				>
 					<h2 id='related' className='text-2xl sm:text-3xl'>
 						Похожие тесты
 					</h2>
@@ -153,7 +203,10 @@ export default async function QuizPage({ params }: Props) {
 						))}
 					</div>
 					<p className='mt-6'>
-						<Link href={`/tests/category/${quiz.category}`} className='font-semibold text-ink underline decoration-primary decoration-[3px] underline-offset-4 hover:decoration-ink'>
+						<Link
+							href={`/tests/category/${quiz.category}`}
+							className='font-semibold text-ink underline decoration-primary decoration-[3px] underline-offset-4 hover:decoration-ink'
+						>
 							Все тесты раздела «{category.title}»
 						</Link>
 					</p>

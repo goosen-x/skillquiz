@@ -41,12 +41,14 @@ declare global {
  * браузеров не засчитывается вовсе — наблюдатель молча никогда не срабатывал,
  * и реклама не грузилась совсем.
  */
-export function useYandexAd(blockId: string, containerId: string): boolean {
+export function useYandexAd(blockId: string, containerId: string, media?: string): boolean {
 	const [filled, setFilled] = useState(false)
 
 	useEffect(() => {
 		// В dev рекламы нет: чужой домен, РСЯ отвечает ошибкой.
 		if (dev) return
+
+		if (media && !window.matchMedia(media).matches) return
 
 		const container = document.getElementById(containerId)
 		if (!container) return
@@ -77,7 +79,7 @@ export function useYandexAd(blockId: string, containerId: string): boolean {
 			observer.disconnect()
 			clearTimeout(timer)
 		}
-	}, [blockId, containerId])
+	}, [blockId, containerId, media])
 
 	return filled
 }
