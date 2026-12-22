@@ -3,9 +3,8 @@ import type { BlockOf, ResultBlock } from '@/lib/quiz/blocks'
 import type { CategoryId } from '@/lib/quiz/categories'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { CardPattern } from '@/components/ui/card-pattern'
-import { CornerBadge } from '@/components/ui/corner-badge'
 import { cn } from '@/lib/utils'
-import { Bars, Gauge, Radar, TONE_TEXT } from './charts'
+import { Bars, Gauge, Radar } from './charts'
 import { Comparison } from './Comparison'
 
 function Section({
@@ -20,7 +19,7 @@ function Section({
 	icon?: React.ReactNode
 }) {
 	return (
-		<section className={cn('rounded-3xl border border-border/70 bg-card p-5 sm:p-7', className)}>
+		<section className={cn('rounded-3xl border border-border bg-card p-5 sm:p-7', className)}>
 			{title && (
 				<h2 className='mb-4 flex items-center gap-2 text-xl sm:text-2xl'>
 					{icon}
@@ -36,16 +35,18 @@ function Hero({ data, category }: { data: BlockOf<'hero'>['data']; category: Cat
 	const ui = CATEGORY_UI[category]
 	return (
 		<section
-			className='relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/15 to-muted p-6 sm:p-9 dark:to-card'
+			className='relative overflow-hidden rounded-3xl border bg-primary p-6 text-primary-foreground sm:p-9'
 			data-testid='result-hero'
 		>
-			<div aria-hidden='true' className='pointer-events-none absolute inset-0 text-primary opacity-[0.08]'>
+			<div aria-hidden='true' className='pointer-events-none absolute inset-0 opacity-[0.1]'>
 				<CardPattern variant={ui.pattern} uid='result-hero' />
 			</div>
-			<CornerBadge icon={ui.icon} gradient={ui.gradient} />
-			<p className='relative pr-14 text-sm font-semibold tracking-wide text-muted-foreground uppercase'>{data.eyebrow}</p>
-			<div className='relative mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
-				<p className={cn('font-heading text-3xl leading-tight font-bold sm:text-5xl', TONE_TEXT[data.tone])}>{data.title}</p>
+			<span className='absolute top-6 right-6 grid h-14 w-14 place-items-center rounded-2xl border border-neutral-950 bg-white [corner-shape:squircle] sm:top-8 sm:right-8'>
+				<ui.icon className='h-7 w-7' aria-hidden='true' />
+			</span>
+			<p className='relative pr-20 text-sm font-semibold tracking-wide uppercase'>{data.eyebrow}</p>
+			<div className='relative mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:pr-20 sm:justify-between'>
+				<p className='font-heading text-3xl leading-tight font-bold sm:text-5xl'>{data.title}</p>
 				{data.value && (
 					<p className='shrink-0 font-heading text-4xl font-bold tabular-nums sm:text-5xl' data-testid='result-value'>
 						{data.value}
@@ -221,7 +222,7 @@ export function ResultBlockView({
 					<ul className='space-y-2.5'>
 						{block.data.items.map(item => (
 							<li key={item} className='flex gap-3 leading-relaxed'>
-								<span className='mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary' aria-hidden='true' />
+								<span className='mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground' aria-hidden='true' />
 								<span>{item}</span>
 							</li>
 						))}
@@ -232,7 +233,7 @@ export function ResultBlockView({
 			return <Strengths data={block.data} />
 		case 'recommendations':
 			return (
-				<Section title={block.data.title} className='border-primary/25'>
+				<Section title={block.data.title} className='border-border'>
 					<ol className='space-y-3'>
 						{block.data.items.map((item, i) => (
 							<li key={item} className='flex gap-3 leading-relaxed'>

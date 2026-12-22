@@ -51,7 +51,6 @@ const FAQ = [
 const FEATURES = [
 	{
 		icon: Smartphone,
-		gradient: 'from-neutral-900 to-neutral-700',
 		pattern: 0,
 		title: 'Один вопрос на экран',
 		text: 'Крупные варианты, удобно отвечать с телефона. Прогресс сохраняется, даже если закрыть вкладку.',
@@ -59,7 +58,6 @@ const FEATURES = [
 	},
 	{
 		icon: Users,
-		gradient: 'from-neutral-700 to-neutral-500',
 		pattern: 1,
 		title: 'Разбор и сравнение',
 		text: 'Шкалы на диаграмме, сильные стороны, зоны роста и советы. Видно, как результат выглядит на фоне других.',
@@ -67,7 +65,6 @@ const FEATURES = [
 	},
 	{
 		icon: FileDown,
-		gradient: 'from-neutral-600 to-neutral-500',
 		pattern: 4,
 		title: 'Результат остаётся у вас',
 		text: 'Скачайте разбор в PDF или отправьте ссылкой в Telegram, VK и WhatsApp.',
@@ -77,7 +74,7 @@ const FEATURES = [
 
 const H2 = 'text-3xl text-balance sm:text-4xl lg:text-5xl'
 const MORE =
-	'inline-flex items-center gap-2 rounded-xl border-2 border-input bg-background px-5 py-2.5 font-semibold transition-colors [corner-shape:squircle] hover:border-primary hover:text-primary'
+	'inline-flex items-center gap-2 rounded-xl border border-input bg-card px-5 py-2.5 font-semibold transition-colors [corner-shape:squircle] hover:bg-primary/20 hover:underline hover:decoration-primary hover:decoration-[3px] hover:underline-offset-4'
 
 export default function HomePage() {
 	const categories = getCategoriesWithCounts()
@@ -122,21 +119,21 @@ export default function HomePage() {
 				</h2>
 				<ul className='mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
 					{categories.map(c => {
-						const { icon: Icon, gradient } = CATEGORY_UI[c.id]
+						const { icon: Icon } = CATEGORY_UI[c.id]
 						return (
 							<li key={c.id}>
 								<Link
 									href={`/tests/category/${c.id}`}
-									className='group flex h-full items-center gap-4 rounded-2xl border bg-card p-4 transition-colors [corner-shape:squircle] hover:border-primary/50'
+									className='group flex h-full items-center gap-4 rounded-2xl border bg-card p-4 transition-colors [corner-shape:squircle] hover:bg-primary/20'
 								>
 									<span
 										aria-hidden='true'
-										className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white [corner-shape:squircle] ${gradient}`}
+										className='grid h-12 w-12 shrink-0 place-items-center rounded-xl border bg-primary text-primary-foreground [corner-shape:squircle]'
 									>
 										<Icon className='h-6 w-6' />
 									</span>
 									<span>
-										<span className='block font-heading leading-tight font-semibold group-hover:text-primary'>{c.title}</span>
+										<span className='block font-heading leading-tight font-semibold group-hover:underline group-hover:decoration-primary group-hover:decoration-[3px] group-hover:underline-offset-4'>{c.title}</span>
 										<span className='mt-1 block text-xs text-muted-foreground'>{testsLabel(c.count)}</span>
 									</span>
 								</Link>
@@ -147,7 +144,7 @@ export default function HomePage() {
 			</section>
 
 			<section
-				className='bg-gradient-to-b from-transparent via-primary/5 to-transparent py-12 sm:py-20'
+				className='border-y bg-primary/25 py-12 sm:py-20'
 				aria-labelledby='how-title'
 			>
 				<div className='container'>
@@ -156,13 +153,13 @@ export default function HomePage() {
 					</h2>
 					<div className='mt-10 grid gap-6 md:grid-cols-3'>
 						{FEATURES.map(f => (
-							<div key={f.title} className='group relative flex flex-col overflow-hidden rounded-3xl px-6 py-7'>
-								<span className='pointer-events-none absolute inset-0 overflow-hidden rounded-3xl bg-muted dark:bg-card'>
+							<div key={f.title} className='group relative flex flex-col overflow-hidden rounded-3xl border bg-card px-6 py-7'>
+								<span className='pointer-events-none absolute inset-0 overflow-hidden'>
 									<span className='absolute inset-0 text-foreground opacity-[0.03]'>
 										<CardPattern variant={f.pattern} uid={`feature-${f.pattern}`} />
 									</span>
 								</span>
-								<CornerBadge icon={f.icon} gradient={f.gradient} />
+								<CornerBadge icon={f.icon} />
 								<h3 className='relative pr-14 text-xl text-balance'>{f.title}</h3>
 								<p className='relative mt-3 flex-1 leading-relaxed text-muted-foreground'>{f.text}</p>
 								<ul className='relative mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground'>
@@ -189,12 +186,12 @@ export default function HomePage() {
 							<Link
 								key={p.slug}
 								href={`/blog/${p.slug}`}
-								className='group flex flex-col rounded-3xl border bg-card p-6 transition-colors hover:border-primary/50'
+								className='group flex flex-col rounded-3xl border bg-card p-6 transition-colors hover:bg-primary/20'
 							>
 								<time className='text-xs text-muted-foreground' dateTime={p.date}>
 									{formatDate(p.date, 'ru-RU')}
 								</time>
-								<h3 className='mt-2 text-xl leading-snug text-balance group-hover:text-primary'>{p.title}</h3>
+								<h3 className='mt-2 text-xl leading-snug text-balance group-hover:underline group-hover:decoration-primary group-hover:decoration-[3px] group-hover:underline-offset-4'>{p.title}</h3>
 								<p className='mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground'>{p.excerpt}</p>
 							</Link>
 						))}

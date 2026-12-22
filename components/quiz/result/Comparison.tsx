@@ -10,9 +10,9 @@ import { peopleLabel } from '@/lib/utils/pluralize'
 /** Полоса «где вы среди прошедших»: маркер на позиции перцентиля */
 function PercentileBar({ value }: { value: number }) {
 	return (
-		<div className='relative mt-2 h-2.5 rounded-full bg-gradient-to-r from-muted via-primary/30 to-primary/70'>
+		<div className='relative mt-2 h-3.5 rounded-full border bg-gradient-to-r from-card to-primary'>
 			<div
-				className='absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-card bg-primary shadow'
+				className='absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border bg-primary'
 				style={{ left: `${value}%` }}
 				aria-hidden='true'
 			/>
@@ -52,9 +52,9 @@ export function Comparison({ data, code }: { data: ComparisonData; code: string 
 	)
 
 	return (
-		<section className='rounded-3xl border border-border/70 bg-card p-5 sm:p-7' data-testid='result-comparison'>
+		<section className='rounded-3xl border border-border bg-card p-5 sm:p-7' data-testid='result-comparison'>
 			<h2 className='mb-4 flex items-center gap-2 text-xl sm:text-2xl'>
-				<Users className='h-5 w-5 text-primary' aria-hidden='true' />
+				<Users className='h-5 w-5 text-ink' aria-hidden='true' />
 				Сравнение с другими
 			</h2>
 
@@ -64,11 +64,11 @@ export function Comparison({ data, code }: { data: ComparisonData; code: string 
 						Тип «{data.type.title}»{' '}
 						{reliable && stats?.typeShare !== null && stats?.typeShare !== undefined ? (
 							<>
-								у <span className='font-bold text-primary'>{stats.typeShare}%</span> прошедших.
+								у <span className='font-bold text-ink'>{stats.typeShare}%</span> прошедших.
 							</>
 						) : (
 							<>
-								выпадает примерно в <span className='font-bold text-primary'>{data.baselineTypeShare}%</span> случаев
+								выпадает примерно в <span className='font-bold text-ink'>{data.baselineTypeShare}%</span> случаев
 								(ориентир).
 							</>
 						)}
@@ -86,7 +86,7 @@ export function Comparison({ data, code }: { data: ComparisonData; code: string 
 							<li key={m.key}>
 								<p className='leading-snug'>
 									<span className='font-medium'>{m.label}</span>: выше, чем у{' '}
-									<span className='font-bold text-primary' data-testid='comparison-percent'>
+									<span className='font-bold text-ink' data-testid='comparison-percent'>
 										{real === undefined ? '~' : ''}
 										{value}%
 									</span>{' '}

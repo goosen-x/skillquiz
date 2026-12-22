@@ -22,7 +22,7 @@ const ThemeToggle = ({ className }: ComponentPropsWithoutRef<'button'>) => {
 			<button
 				aria-label='Переключить тему'
 				className={cn(
-					'h-10 w-10 rounded-xl bg-background/50 animate-pulse border border-border/50',
+					'h-10 w-10 rounded-xl bg-background/50 animate-pulse border border-border',
 					className
 				)}
 			>
@@ -35,7 +35,7 @@ const ThemeToggle = ({ className }: ComponentPropsWithoutRef<'button'>) => {
 		<button
 			onClick={() => setTheme(isDark ? 'light' : 'dark')}
 			className={cn(
-				'h-10 w-10 rounded-xl border border-border/50 bg-background/50 hover:bg-muted/80 hover:border-border transition-all duration-300 flex items-center justify-center group',
+				'h-10 w-10 rounded-xl border border-border bg-background/50 hover:bg-muted/80 hover:border-border transition-all duration-300 flex items-center justify-center group',
 				className
 			)}
 			aria-label='Переключить тему'

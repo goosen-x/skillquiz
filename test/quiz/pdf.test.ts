@@ -10,6 +10,7 @@ import { buildResultPdf } from '@/lib/quiz/pdf'
 
 const font = (name: string) => readFileSync(join(process.cwd(), 'public/fonts/pdf', name)).toString('base64')
 const fonts = { regular: font('Inter-Regular.ttf'), semibold: font('Inter-SemiBold.ttf'), bold: font('Inter-Bold.ttf') }
+const logo = readFileSync(join(process.cwd(), 'public/favicon-192x192.png')).toString('base64')
 
 describe('PDF результата', () => {
 	for (const quiz of QUIZZES) {
@@ -20,7 +21,8 @@ describe('PDF результата', () => {
 				quizTitle: quiz.title,
 				url: `https://skillquiz.ru/tests/${quiz.slug}`,
 				date: new Date('2026-11-21'),
-				fonts
+				fonts,
+				logo
 			})
 			const buf = Buffer.from(doc.output('arraybuffer'))
 			expect(buf.length).toBeGreaterThan(10 * 1024)

@@ -19,7 +19,7 @@ export function Navigation() {
 						className={cn(
 							'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors [corner-shape:squircle]',
 							active
-								? 'bg-primary/10 text-primary'
+								? 'bg-primary/25 text-ink'
 								: 'text-muted-foreground hover:bg-muted hover:text-foreground'
 						)}
 					>

@@ -9,13 +9,6 @@ export const TONE_BG: Record<Tone, string> = {
 	alert: 'bg-destructive'
 }
 
-export const TONE_TEXT: Record<Tone, string> = {
-	good: 'text-success',
-	neutral: 'text-primary',
-	warn: 'text-warning',
-	alert: 'text-destructive'
-}
-
 /** Шкала из отрезков-уровней с маркером результата */
 export function Gauge({ data }: { data: GaugeData }) {
 	return (
@@ -27,7 +20,7 @@ export function Gauge({ data }: { data: GaugeData }) {
 				>
 					{data.valueLabel}
 				</div>
-				<div className='flex h-4 gap-1 overflow-hidden rounded-full'>
+				<div className='flex h-5 gap-0.5 overflow-hidden rounded-full border bg-card'>
 					{data.segments.map(s => (
 						<div
 							key={s.label}
@@ -69,8 +62,8 @@ export function Bars({ items }: { items: ScaleChartData['items'] }) {
 							{item.percent}% · {item.level}
 						</span>
 					</div>
-					<div className='mt-1.5 h-3 overflow-hidden rounded-full bg-muted'>
-						<div className='h-full rounded-full bg-primary' style={{ width: `${Math.max(2, item.percent)}%` }} />
+					<div className='mt-1.5 h-4 overflow-hidden rounded-full border bg-card'>
+						<div className='h-full border-r bg-primary' style={{ width: `${Math.max(2, item.percent)}%` }} />
 					</div>
 				</li>
 			))}
@@ -130,18 +123,18 @@ export function Radar({ items }: { items: ScaleChartData['items'] }) {
 					key={k}
 					points={items.map((_, i) => point(i, k).join(',')).join(' ')}
 					fill='none'
-					className='stroke-border'
+					className='stroke-foreground/20'
 					strokeWidth='1'
 				/>
 			))}
 			{items.map((_, i) => {
 				const [x, y] = point(i, 1)
-				return <line key={i} x1={c.x} y1={c.y} x2={x} y2={y} className='stroke-border' strokeWidth='1' />
+				return <line key={i} x1={c.x} y1={c.y} x2={x} y2={y} className='stroke-foreground/20' strokeWidth='1' />
 			})}
-			<polygon points={poly} className='fill-primary/25 stroke-primary' strokeWidth='2.5' strokeLinejoin='round' />
+			<polygon points={poly} className='fill-primary/60 stroke-foreground' strokeWidth='2.5' strokeLinejoin='round' />
 			{items.map((it, i) => {
 				const [x, y] = point(i, Math.max(0.03, it.percent / 100))
-				return <circle key={it.id} cx={x} cy={y} r='4' className='fill-primary' />
+				return <circle key={it.id} cx={x} cy={y} r='4' className='fill-foreground' />
 			})}
 			{items.map((it, i) => {
 				const [x, y] = point(i, 1.14)
@@ -156,7 +149,7 @@ export function Radar({ items }: { items: ScaleChartData['items'] }) {
 								{l}
 							</tspan>
 						))}
-						<tspan x={x} dy='15' className='fill-primary font-bold'>
+						<tspan x={x} dy='15' className='fill-foreground font-bold'>
 							{it.percent}%
 						</tspan>
 					</text>

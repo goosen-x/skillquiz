@@ -24,6 +24,8 @@ export interface PdfOptions {
 	quizTitle: string
 	url: string
 	date: Date
+	/** Знак для шапки: PNG в base64 */
+	logo: string
 	fonts: PdfFonts
 	stats?: StatsResponse | null
 }
@@ -31,17 +33,16 @@ export interface PdfOptions {
 type RGB = [number, number, number]
 
 const C = {
-	text: [20, 17, 31] as RGB,
-	muted: [100, 96, 120] as RGB,
-	line: [228, 225, 240] as RGB,
-	soft: [244, 242, 252] as RGB,
-	primary: [109, 74, 255] as RGB,
-	accent: [255, 122, 61] as RGB
+	text: [17, 17, 17] as RGB,
+	muted: [88, 82, 70] as RGB,
+	line: [225, 218, 200] as RGB,
+	soft: [248, 243, 228] as RGB,
+	brand: [255, 190, 0] as RGB
 }
 
 const TONE: Record<Tone, RGB> = {
 	good: [22, 150, 90],
-	neutral: C.primary,
+	neutral: C.text,
 	warn: [217, 140, 10],
 	alert: [220, 50, 50]
 }
@@ -104,7 +105,7 @@ export function buildResultPdf(result: QuizResult, opts: PdfOptions): jsPDF {
 		y += 1.5
 	}
 
-	const bullets = (items: string[], marker: (i: number) => string = () => '•', color: RGB = C.primary) => {
+	const bullets = (items: string[], marker: (i: number) => string = () => '•', color: RGB = C.text) => {
 		for (const [i, item] of items.entries()) {
 			font('normal', 10.5)
 			const lines = doc.splitTextToSize(clean(item), W - 7) as string[]
@@ -122,7 +123,7 @@ export function buildResultPdf(result: QuizResult, opts: PdfOptions): jsPDF {
 		}
 	}
 
-	const bar = (percent: number, color: RGB = C.primary, h = 3.2) => {
+	const bar = (percent: number, color: RGB = C.brand, h = 3.2) => {
 		ensure(h + 2)
 		doc.setFillColor(...C.soft)
 		doc.roundedRect(M, y, W, h, h / 2, h / 2, 'F')
@@ -132,18 +133,11 @@ export function buildResultPdf(result: QuizResult, opts: PdfOptions): jsPDF {
 	}
 
 	// Шапка: знак, название, дата
-	doc.setFillColor(...C.primary)
-	doc.roundedRect(M, y, 11, 11, 2.8, 2.8, 'F')
-	doc.setFillColor(255, 255, 255)
-	doc.roundedRect(M + 2.4, y + 2.4, 6.2, 1.4, 0.7, 0.7, 'F')
-	doc.roundedRect(M + 2.4, y + 4.8, 6.2, 1.4, 0.7, 0.7, 'F')
-	doc.roundedRect(M + 2.4, y + 7.2, 4.5, 1.4, 0.7, 0.7, 'F')
-	doc.setFillColor(...C.accent)
-	doc.circle(M + 7.9, y + 5.5, 1.05, 'F')
+	doc.addImage(opts.logo, 'PNG', M, y, 11, 11)
 	font('bold', 15)
 	doc.text('Skill', M + 14, y + 7.6)
 	const skillW = doc.getTextWidth('Skill')
-	font('bold', 15, C.primary)
+	font('bold', 15)
 	doc.text('Quiz', M + 14 + skillW, y + 7.6)
 	font('normal', 9, C.muted)
 	const date = opts.date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -338,9 +332,9 @@ export function buildResultPdf(result: QuizResult, opts: PdfOptions): jsPDF {
 }
 
 /** Браузер: грузим шрифты и отдаём файл на скачивание */
-export async function downloadResultPdf(result: QuizResult, opts: Omit<PdfOptions, 'fonts'>, fileName: string) {
-	const load = async (name: string) => {
-		const buf = await (await fetch(`/fonts/pdf/${name}`)).arrayBuffer()
+export async function downloadResultPdf(result: QuizResult, opts: Omit<PdfOptions, 'fonts' | 'logo'>, fileName: string) {
+	const load = async (path: string) => {
+		const buf = await (await fetch(path)).arrayBuffer()
 		let binary = ''
 		const bytes = new Uint8Array(buf)
 		for (let i = 0; i < bytes.length; i += 0x8000) {
@@ -348,11 +342,12 @@ export async function downloadResultPdf(result: QuizResult, opts: Omit<PdfOption
 		}
 		return btoa(binary)
 	}
-	const [regular, semibold, bold] = await Promise.all([
-		load('Inter-Regular.ttf'),
-		load('Inter-SemiBold.ttf'),
-		load('Inter-Bold.ttf')
+	const [regular, semibold, bold, logo] = await Promise.all([
+		load('/fonts/pdf/Inter-Regular.ttf'),
+		load('/fonts/pdf/Inter-SemiBold.ttf'),
+		load('/fonts/pdf/Inter-Bold.ttf'),
+		load('/favicon-192x192.png')
 	])
-	const doc = buildResultPdf(result, { ...opts, fonts: { regular, semibold, bold } })
+	const doc = buildResultPdf(result, { ...opts, fonts: { regular, semibold, bold }, logo })
 	doc.save(fileName)
 }

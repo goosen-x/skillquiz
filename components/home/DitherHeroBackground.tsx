@@ -24,11 +24,11 @@ export function DitherHeroBackground() {
 	}, [])
 
 	return (
-		<div ref={ref} className='absolute inset-0 bg-[#0b0716]' aria-hidden>
+		<div ref={ref} className='absolute inset-0 bg-[#FFBE00]' aria-hidden>
 			{inView && (
 				<DitherShader
-					colorBack='#0b0716'
-					colorFront='#6D4AFF'
+					colorBack='#FFBE00'
+					colorFront='#FFA900'
 					shape='simplex'
 					type='4x4'
 					size={3}

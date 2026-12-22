@@ -51,8 +51,8 @@ export function CookieConsent() {
 
 					<div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 sm:pr-10'>
 						<div className='flex-shrink-0 hidden sm:block'>
-							<div className='w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center'>
-								<Cookie className='h-5 w-5 text-primary' />
+							<div className='w-10 h-10 rounded-full bg-primary/25 flex items-center justify-center'>
+								<Cookie className='h-5 w-5 text-ink' />
 							</div>
 						</div>
 

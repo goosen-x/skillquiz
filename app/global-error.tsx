@@ -20,7 +20,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 						<div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 24 }}>
 							<button
 								onClick={reset}
-								style={{ background: '#6D4AFF', color: '#fff', border: 0, borderRadius: 12, padding: '12px 20px', fontSize: 15, cursor: 'pointer' }}
+								style={{ background: '#FFBE00', color: '#111', border: '2px solid #111', borderRadius: 12, padding: '12px 20px', fontSize: 15, cursor: 'pointer' }}
 							>
 								Попробовать снова
 							</button>

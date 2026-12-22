@@ -59,16 +59,16 @@ export default function BlogPage() {
 							<Link
 								key={p.slug}
 								href={`/blog/${p.slug}`}
-								className='group flex flex-col rounded-2xl border border-border/70 bg-card p-6 transition-all [corner-shape:squircle] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg'
+								className='group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all [corner-shape:squircle] hover:-translate-y-0.5 hover:bg-primary/20 hover:shadow-lg'
 							>
 								<div className='flex items-center gap-2 text-xs text-muted-foreground'>
 									<time dateTime={p.date}>{formatDate(p.date, 'ru-RU')}</time>
 									<span aria-hidden='true'>·</span>
 									<span>{readingMinutes(p.content)} мин чтения</span>
 								</div>
-								<h2 className='mt-3 text-xl leading-snug group-hover:text-primary'>{p.title}</h2>
+								<h2 className='mt-3 text-xl leading-snug group-hover:underline group-hover:decoration-primary group-hover:decoration-[3px] group-hover:underline-offset-4'>{p.title}</h2>
 								<p className='mt-3 text-sm leading-relaxed text-muted-foreground'>{p.excerpt}</p>
-								<span className='mt-auto pt-5 text-sm font-semibold text-primary'>Читать</span>
+								<span className='mt-auto pt-5 text-sm font-semibold text-ink'>Читать</span>
 							</Link>
 						))}
 					</div>

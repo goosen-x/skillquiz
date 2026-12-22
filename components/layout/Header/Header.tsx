@@ -10,7 +10,7 @@ export default function Header() {
 	return (
 		<header
 			data-site-header
-			className='sticky top-0 z-50 w-full border-b border-border/60 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75'
+			className='sticky top-0 z-50 w-full border-b border-border bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75'
 		>
 			<div className='container flex h-16 items-center justify-between gap-3'>
 				<Link
@@ -20,7 +20,7 @@ export default function Header() {
 				>
 					<Logo size={32} className='transition-transform group-hover:rotate-[-6deg]' />
 					<span>
-						Skill<span className='text-primary'>Quiz</span>
+						Skill<span className='text-ink'>Quiz</span>
 					</span>
 				</Link>
 				<Navigation />

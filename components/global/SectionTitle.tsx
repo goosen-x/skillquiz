@@ -22,7 +22,7 @@ export const SectionTitle = ({ className, title, tag = 'h2' }: Props) => {
 				}
 			>
 				{title}
-				<span className='text-violet-500'>.</span>
+				<span className='text-ink'>.</span>
 			</Tag>
 			<div className='size-full h-1 bg-card'></div>
 		</div>

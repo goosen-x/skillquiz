@@ -31,7 +31,7 @@ export function Catalog({ cards }: { cards: Card[] }) {
 
 	return (
 		<div>
-			<div className='z-30 flex flex-wrap items-center gap-3 rounded-2xl border border-border/60 bg-background/90 p-3 backdrop-blur-xl sm:sticky sm:top-[calc(var(--chrome-h,4rem)+0.5rem)] sm:p-4'>
+			<div className='z-30 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-background/90 p-3 backdrop-blur-xl sm:sticky sm:top-[calc(var(--chrome-h,4rem)+0.5rem)] sm:p-4'>
 				<span className='order-2 shrink-0 text-sm text-muted-foreground sm:order-none' role='status'>
 					Найдено: {found.length}
 				</span>
@@ -72,7 +72,7 @@ export function Catalog({ cards }: { cards: Card[] }) {
 								'grid h-10 w-10 place-items-center rounded-xl transition-colors',
 								view === id
 									? 'bg-primary text-primary-foreground'
-									: 'text-muted-foreground hover:bg-primary/10 hover:text-primary'
+									: 'text-muted-foreground hover:bg-primary/25 hover:underline hover:decoration-primary hover:decoration-[3px] hover:underline-offset-4'
 							)}
 						>
 							<Icon className='h-4 w-4' />

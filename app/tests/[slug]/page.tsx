@@ -104,7 +104,7 @@ export default async function QuizPage({ params }: Props) {
 					</div>
 				</section>
 
-				<section className='mt-10 rounded-2xl border border-border/70 bg-muted/40 p-5 sm:p-6' aria-labelledby='method'>
+				<section className='mt-10 rounded-2xl border border-border bg-muted/40 p-5 sm:p-6' aria-labelledby='method'>
 					<h2 id='method' className='text-xl'>
 						Как считается результат
 					</h2>
@@ -130,7 +130,7 @@ export default async function QuizPage({ params }: Props) {
 						<ul className='mt-4 space-y-3'>
 							{posts.map(p => (
 								<li key={p.slug}>
-									<Link href={`/blog/${p.slug}`} className='font-semibold text-primary hover:underline'>
+									<Link href={`/blog/${p.slug}`} className='font-semibold text-ink underline decoration-primary decoration-[3px] underline-offset-4 hover:decoration-ink'>
 										{p.title}
 									</Link>
 									<p className='text-sm text-muted-foreground'>{p.excerpt}</p>
@@ -152,7 +152,7 @@ export default async function QuizPage({ params }: Props) {
 						))}
 					</div>
 					<p className='mt-6'>
-						<Link href={`/tests/category/${quiz.category}`} className='font-semibold text-primary hover:underline'>
+						<Link href={`/tests/category/${quiz.category}`} className='font-semibold text-ink underline decoration-primary decoration-[3px] underline-offset-4 hover:decoration-ink'>
 							Все тесты раздела «{category.title}»
 						</Link>
 					</p>

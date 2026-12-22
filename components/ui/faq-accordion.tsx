@@ -82,8 +82,8 @@ export function FaqAccordion({ items }: Props) {
 										className={cn(
 											'ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-xl border transition-all duration-300 [corner-shape:squircle]',
 											open
-												? 'border-primary bg-primary text-primary-foreground'
-												: 'border-border text-muted-foreground group-hover:border-primary/40 group-hover:text-foreground'
+												? 'border-border bg-primary text-primary-foreground'
+												: 'border-border text-muted-foreground group-hover:text-foreground'
 										)}
 									>
 										<ArrowDown

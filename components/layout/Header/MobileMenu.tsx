@@ -23,7 +23,7 @@ export function MobileMenu({ categories }: Props) {
 				<button
 					type='button'
 					aria-label='Открыть меню'
-					className='flex h-10 w-10 items-center justify-center rounded-xl border border-border/60 bg-background/60 transition-colors hover:bg-muted md:hidden'
+					className='flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background/60 transition-colors hover:bg-muted md:hidden'
 				>
 					<Menu className='h-5 w-5 text-muted-foreground' />
 				</button>
@@ -39,7 +39,7 @@ export function MobileMenu({ categories }: Props) {
 							aria-current={match(pathname) ? 'page' : undefined}
 							className={cn(
 								'rounded-xl px-3 py-3 text-base font-semibold transition-colors',
-								match(pathname) ? 'bg-primary/10 text-primary' : 'hover:bg-muted'
+								match(pathname) ? 'bg-primary/25 text-ink' : 'hover:bg-muted'
 							)}
 						>
 							{label}
@@ -55,7 +55,7 @@ export function MobileMenu({ categories }: Props) {
 						onClick={close}
 						className={cn(
 							'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
-							pathname === `/tests/category/${c.id}` ? 'bg-primary/10 text-primary' : 'hover:bg-muted'
+							pathname === `/tests/category/${c.id}` ? 'bg-primary/25 text-ink' : 'hover:bg-muted'
 						)}
 					>
 						<span aria-hidden='true'>{c.emoji}</span>

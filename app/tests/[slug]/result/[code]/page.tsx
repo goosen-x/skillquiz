@@ -105,7 +105,7 @@ export default async function ResultPage({ params }: Props) {
 						<ul className='mt-4 space-y-3'>
 							{posts.map(p => (
 								<li key={p.slug}>
-									<Link href={`/blog/${p.slug}`} className='font-semibold text-primary hover:underline'>
+									<Link href={`/blog/${p.slug}`} className='font-semibold text-ink underline decoration-primary decoration-[3px] underline-offset-4 hover:decoration-ink'>
 										{p.title}
 									</Link>
 								</li>

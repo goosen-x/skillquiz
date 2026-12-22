@@ -11,14 +11,14 @@ export function Footer() {
 	const categories = getCategoriesWithCounts()
 
 	return (
-		<footer className='mt-16 border-t border-border/60 bg-muted/30'>
+		<footer className='mt-16 border-t border-border bg-muted/30'>
 			<div className='container py-12'>
 				<div className='grid grid-cols-1 gap-10 md:grid-cols-12'>
 					<div className='md:col-span-4'>
 						<Link href='/' className='inline-flex items-center gap-2.5 font-heading text-xl font-bold'>
 							<Logo size={32} />
 							<span>
-								Skill<span className='text-primary'>Quiz</span>
+								Skill<span className='text-ink'>Quiz</span>
 							</span>
 						</Link>
 						<p className='mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground'>
@@ -93,7 +93,7 @@ export function Footer() {
 					психотерапевта или врача. Финансовые тесты не дают индивидуальных инвестиционных рекомендаций.
 				</p>
 
-				<div className='mt-8 flex flex-col items-start justify-between gap-4 border-t border-border/60 pt-8 text-sm text-muted-foreground sm:flex-row sm:items-center'>
+				<div className='mt-8 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 text-sm text-muted-foreground sm:flex-row sm:items-center'>
 					<span>
 						© {year} {SITE.name}. {SITE.domain}
 					</span>

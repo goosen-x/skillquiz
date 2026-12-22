@@ -216,11 +216,11 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 		return (
 			<div
 				ref={rootRef}
-				className='relative overflow-hidden rounded-3xl bg-muted p-6 sm:p-10 dark:bg-card'
+				className='relative overflow-hidden rounded-3xl border bg-card p-6 sm:p-10'
 				data-testid='quiz-start'
 			>
-				<CornerBadge icon={ui.icon} gradient={ui.gradient} />
-				<p className='flex pr-14 flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold tracking-wide text-primary uppercase'>
+				<CornerBadge icon={ui.icon} />
+				<p className='flex pr-14 flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold tracking-wide text-ink uppercase'>
 					<span>Тест</span>
 					<span aria-hidden='true'>·</span>
 					<span className='inline-flex items-center gap-1 normal-case'>
@@ -240,7 +240,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 					<ul className='mt-3 space-y-2.5'>
 						{quiz.learn.map(item => (
 							<li key={item} className='flex gap-3 leading-relaxed'>
-								<Check className='mt-1 h-4 w-4 shrink-0 text-primary' aria-hidden='true' />
+								<Check className='mt-1 h-4 w-4 shrink-0 text-ink' aria-hidden='true' />
 								<span>{item}</span>
 							</li>
 						))}
@@ -266,11 +266,11 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 		return (
 			<div
 				ref={rootRef}
-				className='flex min-h-[420px] flex-col items-center justify-center rounded-3xl border border-border/70 bg-card p-10 text-center'
+				className='flex min-h-[420px] flex-col items-center justify-center rounded-3xl border border-border bg-card p-10 text-center'
 				role='status'
 				data-testid='quiz-finishing'
 			>
-				<Loader2 className='h-10 w-10 animate-spin text-primary' aria-hidden='true' />
+				<Loader2 className='h-10 w-10 animate-spin text-ink' aria-hidden='true' />
 				<p className='mt-4 font-heading text-xl font-bold'>Считаем результат</p>
 				<p className='mt-2 text-sm text-muted-foreground'>Пара секунд, и откроется подробный разбор.</p>
 			</div>
@@ -282,7 +282,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 	const progress = Math.round((answeredCount / total) * 100)
 
 	return (
-		<div ref={rootRef} className='rounded-3xl border border-border/70 bg-card p-5 shadow-sm sm:p-8' data-testid='quiz-question'>
+		<div ref={rootRef} className='rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-8' data-testid='quiz-question'>
 			<div className='flex items-center justify-between gap-3 text-sm'>
 				<span className='truncate font-semibold text-muted-foreground'>{quiz.title}</span>
 				<span className='shrink-0 font-semibold tabular-nums' data-testid='quiz-counter'>
@@ -290,7 +290,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 				</span>
 			</div>
 			<div
-				className='mt-3 h-2 overflow-hidden rounded-full bg-muted'
+				className='mt-3 h-3.5 overflow-hidden rounded-full border bg-card'
 				role='progressbar'
 				aria-valuemin={0}
 				aria-valuemax={100}
@@ -301,7 +301,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 			</div>
 
 			{resumed && index > 0 && (
-				<p className='mt-4 rounded-xl bg-primary/5 px-3 py-2 text-sm text-primary'>
+				<p className='mt-4 rounded-xl bg-primary/25 px-3 py-2 text-sm text-ink'>
 					Продолжаем с того места, где вы остановились.{' '}
 					<button type='button' className='font-semibold underline underline-offset-2' onClick={start}>
 						Начать заново
@@ -327,8 +327,8 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 								className={cn(
 									'group flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base leading-snug transition-all [corner-shape:squircle] active:scale-[0.99] sm:px-5',
 									isSelected
-										? 'border-primary bg-primary/8 font-medium'
-										: 'border-border hover:border-primary/50 hover:bg-muted/60'
+										? 'border-border bg-primary/25 font-medium'
+										: 'border-border hover:bg-primary/20 hover:bg-muted/60'
 								)}
 							>
 								<span
@@ -336,8 +336,8 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 									className={cn(
 										'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors',
 										isSelected
-											? 'border-primary bg-primary text-primary-foreground'
-											: 'border-border text-muted-foreground group-hover:border-primary/50'
+											? 'border-border bg-primary text-primary-foreground'
+											: 'border-border text-muted-foreground'
 									)}
 								>
 									{isSelected ? <Check className='h-4 w-4' /> : i + 1}

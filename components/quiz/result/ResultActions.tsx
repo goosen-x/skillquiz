@@ -17,7 +17,7 @@ interface Props {
 }
 
 const iconBtn =
-	'inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-semibold transition-colors hover:border-primary/40 hover:bg-muted'
+	'inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-semibold transition-colors hover:bg-primary/20 hover:bg-muted'
 
 export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 	const [pdfBusy, setPdfBusy] = useState(false)
@@ -78,7 +78,7 @@ export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 	]
 
 	return (
-		<div className='rounded-3xl border border-border/70 bg-card p-5 sm:p-7' data-testid='result-actions' data-no-print>
+		<div className='rounded-3xl border border-border bg-card p-5 sm:p-7' data-testid='result-actions' data-no-print>
 			<div className='flex flex-col gap-3 sm:flex-row'>
 				<Button size='lg' onClick={downloadPdf} disabled={pdfBusy} className='h-12 text-base' data-testid='download-pdf'>
 					{pdfBusy ? <Loader2 className='mr-2 h-5 w-5 animate-spin' /> : <FileDown className='mr-2 h-5 w-5' />}

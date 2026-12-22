@@ -22,21 +22,17 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 			href={`/tests/${quiz.slug}`}
 			prefetch={false}
 			className={cn(
-				'group relative flex h-full flex-col overflow-hidden rounded-3xl px-6',
+				'group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card px-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_6px_0_hsl(var(--border))]',
 				row ? 'py-5' : 'py-7',
 				className
 			)}
 		>
-			<span className='pointer-events-none absolute inset-0 overflow-hidden rounded-3xl bg-muted dark:bg-card'>
+			<span className='pointer-events-none absolute inset-0 overflow-hidden'>
 				<span className='absolute inset-0 text-foreground opacity-[0.03] transition-opacity duration-500 group-hover:opacity-[0.06]'>
 					<CardPattern variant={ui.pattern} uid={quiz.slug} />
 				</span>
 			</span>
-			<CornerBadge
-				icon={ui.icon}
-				gradient={ui.gradient}
-				{...(row ? { size: 44, notchSize: 16, iconClassName: 'h-5 w-5' } : {})}
-			/>
+			<CornerBadge icon={ui.icon} small={row} />
 
 			<span className='relative flex flex-1 flex-col'>
 				<span className='block pr-14 font-heading text-lg leading-snug font-bold tracking-tight text-balance text-foreground'>
@@ -61,7 +57,7 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 					</span>
 				</span>
 				{!row && (
-					<span className='mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors group-hover:bg-primary/90'>
+					<span className='mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg border bg-primary px-4 py-2 text-sm font-medium text-primary-foreground'>
 						Пройти тест
 						<ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-0.5' aria-hidden='true' />
 					</span>

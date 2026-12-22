@@ -23,20 +23,13 @@ export interface OgContent {
 	footer?: string
 }
 
-function Mark() {
-	return (
-		<svg width='56' height='56' viewBox='0 0 64 64'>
-			<rect width='64' height='64' rx='16' fill='#6D4AFF' />
-			<rect x='14' y='14' width='36' height='8' rx='4' fill='#fff' opacity='0.55' />
-			<rect x='14' y='28' width='36' height='8' rx='4' fill='#fff' />
-			<circle cx='46' cy='32' r='6' fill='#FF7A3D' stroke='#fff' strokeWidth='2.5' />
-			<rect x='14' y='42' width='26' height='8' rx='4' fill='#fff' opacity='0.55' />
-		</svg>
-	)
-}
+const markPromise = readFile(join(process.cwd(), 'public/favicon-192x192.png')).then(
+	b => `data:image/png;base64,${b.toString('base64')}`
+)
 
 export async function renderOg(content: OgContent): Promise<ImageResponse> {
 	const [regular, semibold, heading] = await fontsPromise
+	const mark = await markPromise
 	const titleSize = content.title.length > 60 ? 52 : content.title.length > 36 ? 62 : 76
 	return new ImageResponse(
 		(
@@ -46,17 +39,17 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 					height: '100%',
 					display: 'flex',
 					flexDirection: 'column',
-					background: 'linear-gradient(135deg, #f7f4ff 0%, #ffffff 55%, #fff3ec 100%)',
+					background: '#FFBE00',
 					padding: '56px 64px',
 					fontFamily: 'Inter',
-					color: '#14111f'
+					color: '#111'
 				}}
 			>
 				<div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-					<Mark />
+					{/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+					<img src={mark} width={64} height={64} style={{ border: '3px solid #111', borderRadius: 14 }} />
 					<div style={{ display: 'flex', fontFamily: 'Onest', fontSize: 34 }}>
-						<span>Skill</span>
-						<span style={{ color: '#6D4AFF' }}>Quiz</span>
+						<span>SkillQuiz</span>
 					</div>
 				</div>
 				<div style={{ display: 'flex', flex: 1, alignItems: 'center', gap: 40 }}>
@@ -67,7 +60,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 								fontSize: 24,
 								fontWeight: 600,
 								letterSpacing: 2,
-								color: '#6D4AFF',
+								color: '#111',
 								textTransform: 'uppercase'
 							}}
 						>
@@ -85,7 +78,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 							{content.title}
 						</div>
 						{content.subtitle ? (
-							<div style={{ display: 'flex', marginTop: 22, fontSize: 28, lineHeight: 1.35, color: '#4b4760' }}>
+							<div style={{ display: 'flex', marginTop: 22, fontSize: 28, lineHeight: 1.35, color: '#2b2410' }}>
 								{content.subtitle}
 							</div>
 						) : null}
@@ -100,8 +93,9 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 								height: 260,
 								padding: '0 28px',
 								borderRadius: 48,
-								background: '#6D4AFF',
-								color: '#fff',
+								background: '#fff',
+								border: '6px solid #111',
+								color: '#111',
 								fontFamily: 'Onest',
 								fontSize: content.badge.length > 6 ? 64 : 92
 							}}
@@ -110,7 +104,7 @@ export async function renderOg(content: OgContent): Promise<ImageResponse> {
 						</div>
 					) : null}
 				</div>
-				<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#6b6780' }}>
+				<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#2b2410' }}>
 					<span>{content.footer ?? 'Психологические тесты с подробным разбором'}</span>
 					<span>skillquiz.ru</span>
 				</div>

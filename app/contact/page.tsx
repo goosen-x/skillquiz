@@ -16,15 +16,15 @@ export default function ContactPage() {
 				{SITE.email && (
 					<a
 						href={`mailto:${SITE.email}`}
-						className='flex items-start gap-4 rounded-2xl border border-border/70 bg-card p-5 transition-colors hover:border-primary/40'
+						className='flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:bg-primary/20'
 						style={{ textDecoration: 'none' }}
 					>
-						<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary'>
+						<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/25 text-ink'>
 							<Mail className='h-5 w-5' />
 						</span>
 						<span>
 							<span className='block font-semibold text-foreground'>Почта</span>
-							<span className='block text-base text-primary'>{SITE.email}</span>
+							<span className='block text-base text-ink'>{SITE.email}</span>
 						</span>
 					</a>
 				)}
@@ -32,15 +32,15 @@ export default function ContactPage() {
 					href={SITE.telegram}
 					target='_blank'
 					rel='noopener noreferrer'
-					className='flex items-start gap-4 rounded-2xl border border-border/70 bg-card p-5 transition-colors hover:border-primary/40'
+					className='flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:bg-primary/20'
 					style={{ textDecoration: 'none' }}
 				>
-					<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary'>
+					<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/25 text-ink'>
 						<Send className='h-5 w-5' />
 					</span>
 					<span>
 						<span className='block font-semibold text-foreground'>Telegram</span>
-						<span className='block text-base text-primary'>@gooselabs</span>
+						<span className='block text-base text-ink'>@gooselabs</span>
 					</span>
 				</a>
 			</div>
