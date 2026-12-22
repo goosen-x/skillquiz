@@ -12,6 +12,7 @@ import { CookieConsent } from '@/components/global/CookieConsent'
 import { ChunkErrorReload } from '@/components/global/ChunkErrorReload'
 import { SiteStructuredData } from '@/components/seo/SiteStructuredData'
 import { interFont, onestFont } from '@/lib/fonts/fonts'
+import { ChromeHeightVar } from '@/components/layout/ChromeHeightVar'
 import { SITE } from '@/lib/site'
 
 const TITLE = 'SkillQuiz: психологические тесты онлайн с разбором результата'
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
 					<YandexMetrika />
 					<ChunkErrorReload />
 					<Header />
+					<ChromeHeightVar />
 					<SiteStructuredData />
 					<div className='flex-1'>{children}</div>
 					<SiteFooter />

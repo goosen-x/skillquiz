@@ -5,7 +5,9 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Check, Clock, ListChecks, Loader2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { CornerBadge } from '@/components/ui/corner-badge'
 import type { RunnerQuiz } from '@/lib/quiz/catalog'
+import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { encodeAnswers } from '@/lib/quiz/codec'
 import { reachGoal } from '@/lib/analytics/goals'
 import { questionsLabel, minutesLabel } from '@/lib/utils/pluralize'
@@ -210,9 +212,15 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 	const answeredCount = answers.filter(a => a !== null).length
 
 	if (phase === 'start') {
+		const ui = CATEGORY_UI[quiz.category]
 		return (
-			<div ref={rootRef} className='rounded-3xl border border-border/70 bg-card p-6 shadow-sm sm:p-10' data-testid='quiz-start'>
-				<p className='flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold tracking-wide text-primary uppercase'>
+			<div
+				ref={rootRef}
+				className='relative overflow-hidden rounded-3xl bg-muted p-6 sm:p-10 dark:bg-card'
+				data-testid='quiz-start'
+			>
+				<CornerBadge icon={ui.icon} gradient={ui.gradient} />
+				<p className='flex pr-14 flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold tracking-wide text-primary uppercase'>
 					<span>Тест</span>
 					<span aria-hidden='true'>·</span>
 					<span className='inline-flex items-center gap-1 normal-case'>

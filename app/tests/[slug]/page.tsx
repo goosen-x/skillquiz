@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { QuizRunner } from '@/components/quiz/QuizRunner'
 import { QuizCard } from '@/components/quiz/QuizCard'
+import { FaqAccordion } from '@/components/ui/faq-accordion'
 import { AdSection } from '@/components/ads'
 import { getAllQuizzes, getQuiz, getRelatedCards, toRunner } from '@/lib/quiz/catalog'
 import { CATEGORIES } from '@/lib/quiz/categories'
@@ -116,18 +117,8 @@ export default async function QuizPage({ params }: Props) {
 					<h2 id='faq' className='text-2xl sm:text-3xl'>
 						Вопросы о тесте
 					</h2>
-					<div className='mt-5 divide-y divide-border rounded-2xl border border-border/70 bg-card'>
-						{quiz.faq.map(f => (
-							<details key={f.q} className='group px-5 py-4 [&_summary::-webkit-details-marker]:hidden'>
-								<summary className='flex cursor-pointer items-center justify-between gap-4 font-semibold'>
-									<h3 className='font-sans text-base font-semibold tracking-normal'>{f.q}</h3>
-									<span aria-hidden='true' className='text-xl leading-none text-muted-foreground transition-transform group-open:rotate-45'>
-										+
-									</span>
-								</summary>
-								<p className='mt-3 leading-relaxed text-muted-foreground'>{f.a}</p>
-							</details>
-						))}
+					<div className='mt-5'>
+						<FaqAccordion items={quiz.faq} />
 					</div>
 				</section>
 

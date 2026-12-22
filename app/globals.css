@@ -450,3 +450,22 @@ a:focus-visible {
 body[data-quiz-active] [data-quiz-extra] {
 	display: none;
 }
+
+@keyframes levitate {
+	from {
+		transform: translateY(0) rotate(1deg);
+	}
+	to {
+		transform: translateY(-12px) rotate(-1deg);
+	}
+}
+
+.animate-levitate {
+	animation: levitate 2s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-levitate {
+		animation: none;
+	}
+}

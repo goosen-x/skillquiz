@@ -1,5 +1,9 @@
 import { AlertTriangle, CheckCircle2, CircleX, Info, Sparkles, Sprout, Target } from 'lucide-react'
 import type { BlockOf, ResultBlock } from '@/lib/quiz/blocks'
+import type { CategoryId } from '@/lib/quiz/categories'
+import { CATEGORY_UI } from '@/lib/quiz/category-ui'
+import { CardPattern } from '@/components/ui/card-pattern'
+import { CornerBadge } from '@/components/ui/corner-badge'
 import { cn } from '@/lib/utils'
 import { Bars, Gauge, Radar, TONE_TEXT } from './charts'
 import { Comparison } from './Comparison'
@@ -28,14 +32,19 @@ function Section({
 	)
 }
 
-function Hero({ data }: { data: BlockOf<'hero'>['data'] }) {
+function Hero({ data, category }: { data: BlockOf<'hero'>['data']; category: CategoryId }) {
+	const ui = CATEGORY_UI[category]
 	return (
 		<section
-			className='relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-accent/5 p-6 sm:p-9'
+			className='relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/15 to-muted p-6 sm:p-9 dark:to-card'
 			data-testid='result-hero'
 		>
-			<p className='text-sm font-semibold tracking-wide text-muted-foreground uppercase'>{data.eyebrow}</p>
-			<div className='mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+			<div aria-hidden='true' className='pointer-events-none absolute inset-0 text-primary opacity-[0.08]'>
+				<CardPattern variant={ui.pattern} uid='result-hero' />
+			</div>
+			<CornerBadge icon={ui.icon} gradient={ui.gradient} />
+			<p className='relative pr-14 text-sm font-semibold tracking-wide text-muted-foreground uppercase'>{data.eyebrow}</p>
+			<div className='relative mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
 				<p className={cn('font-heading text-3xl leading-tight font-bold sm:text-5xl', TONE_TEXT[data.tone])}>{data.title}</p>
 				{data.value && (
 					<p className='shrink-0 font-heading text-4xl font-bold tabular-nums sm:text-5xl' data-testid='result-value'>
@@ -43,7 +52,7 @@ function Hero({ data }: { data: BlockOf<'hero'>['data'] }) {
 					</p>
 				)}
 			</div>
-			<p className='mt-4 max-w-2xl text-lg leading-relaxed'>{data.summary}</p>
+			<p className='relative mt-4 max-w-2xl text-lg leading-relaxed'>{data.summary}</p>
 		</section>
 	)
 }
@@ -145,10 +154,18 @@ function Disclaimer({ data }: { data: BlockOf<'disclaimer'>['data'] }) {
 }
 
 /** Один блок. switch исчерпывающий: новый тип блока без отрисовки не соберётся */
-export function ResultBlockView({ block, quizCode }: { block: ResultBlock; quizCode: string }) {
+export function ResultBlockView({
+	block,
+	quizCode,
+	category
+}: {
+	block: ResultBlock
+	quizCode: string
+	category: CategoryId
+}) {
 	switch (block.type) {
 		case 'hero':
-			return <Hero data={block.data} />
+			return <Hero data={block.data} category={category} />
 		case 'gauge':
 			return (
 				<Section title={block.data.label}>
@@ -263,12 +280,12 @@ export function ResultBlockView({ block, quizCode }: { block: ResultBlock; quizC
 	}
 }
 
-export function ResultBlocks({ blocks, code }: { blocks: ResultBlock[]; code: string }) {
+export function ResultBlocks({ blocks, code, category }: { blocks: ResultBlock[]; code: string; category: CategoryId }) {
 	return (
 		<div className='space-y-4 sm:space-y-5' data-testid='result-blocks'>
 			{blocks.map((block, i) => (
 				<div key={`${block.type}-${i}`} data-block={block.type}>
-					<ResultBlockView block={block} quizCode={code} />
+					<ResultBlockView block={block} quizCode={code} category={category} />
 				</div>
 			))}
 		</div>

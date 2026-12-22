@@ -108,6 +108,7 @@ export interface RunnerQuiz {
 	question: string
 	minutes: number
 	learn: string[]
+	category: CategoryId
 	kind: QuizKind
 	questions: Array<{ text: string; options: string[] }>
 }
@@ -119,6 +120,7 @@ export function toRunner(q: AnyQuiz): RunnerQuiz {
 		question: q.question,
 		minutes: q.minutes,
 		learn: q.learn,
+		category: q.category,
 		kind: q.kind,
 		questions: q.questions.map(question => ({
 			text: question.text,

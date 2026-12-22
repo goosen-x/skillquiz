@@ -1,45 +1,56 @@
 import Link from 'next/link'
 import { ArrowRight, Clock, ListChecks } from 'lucide-react'
 import type { QuizCard as Card } from '@/lib/quiz/catalog'
-import { CATEGORIES } from '@/lib/quiz/categories'
+import { CATEGORY_UI } from '@/lib/quiz/category-ui'
+import { CardPattern } from '@/components/ui/card-pattern'
+import { CornerBadge } from '@/components/ui/corner-badge'
 import { questionsLabel } from '@/lib/utils/pluralize'
 import { cn } from '@/lib/utils'
 
-/** Цвет полоски категории: мягкие тона, чтобы каталог не рябил */
-export const CATEGORY_TINT: Record<string, string> = {
-	personality: 'from-violet-500/15 to-violet-500/0 text-violet-700 dark:text-violet-300',
-	emotions: 'from-sky-500/15 to-sky-500/0 text-sky-700 dark:text-sky-300',
-	relationships: 'from-rose-500/15 to-rose-500/0 text-rose-700 dark:text-rose-300',
-	career: 'from-amber-500/15 to-amber-500/0 text-amber-700 dark:text-amber-300',
-	thinking: 'from-emerald-500/15 to-emerald-500/0 text-emerald-700 dark:text-emerald-300',
-	productivity: 'from-orange-500/15 to-orange-500/0 text-orange-700 dark:text-orange-300',
-	finance: 'from-teal-500/15 to-teal-500/0 text-teal-700 dark:text-teal-300'
+interface Props {
+	quiz: Card
+	className?: string
+	/** row: строка для вида «списком» */
+	layout?: 'tile' | 'row'
 }
 
-export function QuizCard({ quiz, className }: { quiz: Card; className?: string }) {
-	const cat = CATEGORIES[quiz.category]
+export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
+	const ui = CATEGORY_UI[quiz.category]
+	const row = layout === 'row'
 	return (
 		<Link
 			href={`/tests/${quiz.slug}`}
+			prefetch={false}
 			className={cn(
-				'group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card p-5 transition-all [corner-shape:squircle] hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5',
+				'group relative flex h-full flex-col overflow-hidden rounded-3xl px-6',
+				row ? 'py-5' : 'py-7',
 				className
 			)}
 		>
-			<div
-				aria-hidden='true'
-				className={cn('pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b', CATEGORY_TINT[quiz.category])}
-			/>
-			<div className='relative flex items-center gap-2 text-xs font-semibold'>
-				<span className={cn('inline-flex items-center gap-1.5', CATEGORY_TINT[quiz.category])}>
-					<span aria-hidden='true'>{cat.emoji}</span>
-					{cat.short}
+			<span className='pointer-events-none absolute inset-0 overflow-hidden rounded-3xl bg-muted dark:bg-card'>
+				<span className='absolute inset-0 text-foreground opacity-[0.03] transition-opacity duration-500 group-hover:opacity-[0.06]'>
+					<CardPattern variant={ui.pattern} uid={quiz.slug} />
 				</span>
-			</div>
-			<h3 className='relative mt-3 text-lg leading-snug font-bold text-foreground'>{quiz.title}</h3>
-			<p className='relative mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground'>{quiz.summary}</p>
-			<div className='relative mt-auto flex items-center justify-between gap-2 pt-5 text-xs text-muted-foreground'>
-				<span className='flex flex-wrap items-center gap-x-3 gap-y-1'>
+			</span>
+			<CornerBadge
+				icon={ui.icon}
+				gradient={ui.gradient}
+				{...(row ? { size: 44, notchSize: 16, iconClassName: 'h-5 w-5' } : {})}
+			/>
+
+			<span className='relative flex flex-1 flex-col'>
+				<span className='block pr-14 font-heading text-lg leading-snug font-bold tracking-tight text-balance text-foreground'>
+					{quiz.title}
+				</span>
+				<span
+					className={cn(
+						'mt-2 text-sm leading-relaxed text-muted-foreground',
+						row ? 'line-clamp-2 sm:pr-14' : 'line-clamp-3'
+					)}
+				>
+					{quiz.summary}
+				</span>
+				<span className='mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-xs text-muted-foreground'>
 					<span className='inline-flex items-center gap-1'>
 						<Clock className='h-3.5 w-3.5' aria-hidden='true' />
 						{quiz.minutes} мин
@@ -49,11 +60,13 @@ export function QuizCard({ quiz, className }: { quiz: Card; className?: string }
 						{questionsLabel(quiz.questions)}
 					</span>
 				</span>
-				<ArrowRight
-					className='h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5'
-					aria-hidden='true'
-				/>
-			</div>
+				{!row && (
+					<span className='mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors group-hover:bg-primary/90'>
+						Пройти тест
+						<ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-0.5' aria-hidden='true' />
+					</span>
+				)}
+			</span>
 		</Link>
 	)
 }
