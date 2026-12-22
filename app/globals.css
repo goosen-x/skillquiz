@@ -498,7 +498,6 @@ body[data-quiz-active] [data-quiz-extra] {
 	display: none;
 }
 
-::view-transition-group(catalog-title),
 ::view-transition-group(catalog-description),
 ::view-transition-group(catalog-figure) {
 	pointer-events: none;
@@ -514,12 +513,10 @@ body[data-quiz-active] [data-quiz-extra] {
 	from { opacity: 0; }
 }
 
-::view-transition-old(catalog-title),
 ::view-transition-old(catalog-description) {
 	animation: catalog-out 0.14s ease-in both;
 }
 
-::view-transition-new(catalog-title),
 ::view-transition-new(catalog-description) {
 	animation: catalog-in 0.21s 0.08s ease-out both;
 }

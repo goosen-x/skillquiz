@@ -1,5 +1,6 @@
 import { ViewTransition } from 'react'
 import { CategoryHighlight } from './CategoryHighlight'
+import { CategoryTitle } from './CategoryTitle'
 import { CategoryBackdrop, CategoryImage } from './CategoryArt'
 import Link from 'next/link'
 import { getAllQuizzes, getCategoriesWithCounts } from '@/lib/quiz/catalog'
@@ -44,11 +45,10 @@ export function CategoryHero({ heading, description, category }: Props) {
 			<HeroPattern category={category} />
 			<div className='max-w-2xl lg:max-w-[62%]'>
 				<div className='flex min-h-[clamp(3.5rem,25vw_-_1.5rem,9rem)] items-center justify-between gap-2 lg:min-h-0'>
-					<ViewTransition name='catalog-title' enter='none' exit='none'>
-						<h1 className='flex min-h-[3lh] flex-1 items-center text-[clamp(1.125rem,8vw_-_0.5rem,1.875rem)] leading-tight text-balance sm:text-4xl md:min-h-[2lh] lg:text-[2.5rem] xl:text-5xl'>
-							{heading}
-						</h1>
-					</ViewTransition>
+					<CategoryTitle
+						title={heading}
+						className='min-h-[3lh] text-[clamp(1.125rem,8vw_-_0.5rem,1.875rem)] leading-tight text-balance sm:text-4xl md:min-h-[2lh] lg:text-[2.5rem] xl:text-5xl'
+					/>
 					<ViewTransition name='catalog-figure' enter='none' exit='none'>
 						<picture
 							aria-hidden='true'

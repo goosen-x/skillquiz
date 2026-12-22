@@ -128,3 +128,29 @@ test('каталог: подсветка переходит между ряда�
 	expect(await positions()).toEqual(before)
 	expect(errors).toEqual([])
 })
+
+test('каталог: заголовок перетекает при смене раздела и очищается после', async ({ page }, info) => {
+	const errors = await prepare(page)
+	await page.emulateMedia({ reducedMotion: 'no-preference' })
+	await page.goto('/tests')
+	const title = page.locator('[data-catalog-title]')
+	const ghost = title.locator('> [aria-hidden="true"]').first()
+	await expect(ghost).toHaveText('')
+	// Записываем всё, что появлялось в слое прошлого заголовка: сама анимация длится 0,6 с
+	await page.evaluate(() => {
+		const w = window as unknown as { seen: string[] }
+		w.seen = []
+		new MutationObserver(() => {
+			const text = document.querySelector('[data-catalog-title] > [aria-hidden="true"]')?.textContent
+			if (text) w.seen.push(text)
+		}).observe(document.body, { childList: true, subtree: true, characterData: true })
+	})
+	const nav = page.getByRole('navigation', { name: 'Разделы тестов' })
+	await press(info, nav.getByRole('link', { name: /Привычки/ }))
+	await expect(page.locator('h1')).not.toHaveText('Все тесты')
+	await expect(ghost).toHaveText('')
+	await expect(title).not.toHaveAttribute('style', /filter/)
+	expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toContain('Все тесты')
+	await expect(page.locator('h1')).toHaveCount(1)
+	expect(errors).toEqual([])
+})

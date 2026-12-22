@@ -34,7 +34,7 @@ export function CategoryBackdrop({ color }: { color: string }) {
 		<div
 			ref={ref}
 			aria-hidden='true'
-			className='absolute inset-0 -z-20 dark:left-auto dark:hidden dark:w-[32%] dark:lg:block'
+			className='absolute inset-0 -z-20 dark:left-auto dark:hidden dark:w-[46%] dark:lg:block dark:[mask-image:linear-gradient(to_right,transparent,rgba(0,0,0,0.08)_12%,rgba(0,0,0,0.3)_26%,rgba(0,0,0,0.7)_42%,rgba(0,0,0,0.92)_54%,black_66%)]'
 			style={{ backgroundColor: color }}
 		/>
 	)
