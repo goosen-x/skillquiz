@@ -11,7 +11,12 @@ import { ThemeProvider } from '@/components/providers/theme-provider'
 import { CookieConsent } from '@/components/global/CookieConsent'
 import { ChunkErrorReload } from '@/components/global/ChunkErrorReload'
 import { SiteStructuredData } from '@/components/seo/SiteStructuredData'
-import { interFont, onestFont } from '@/lib/fonts/fonts'
+import {
+	interFont,
+	onestFont,
+	montserrat,
+	montserratAlternates
+} from '@/lib/fonts/fonts'
 import { ChromeHeightVar } from '@/components/layout/ChromeHeightVar'
 import { SITE } from '@/lib/site'
 
@@ -45,7 +50,11 @@ export const metadata: Metadata = {
 			{ url: '/favicon.ico?v=spiral', sizes: 'any' },
 			{ url: '/favicon.svg?v=spiral', type: 'image/svg+xml' },
 			{ url: '/favicon-32x32.png?v=spiral', sizes: '32x32', type: 'image/png' },
-			{ url: '/favicon-192x192.png?v=spiral', sizes: '192x192', type: 'image/png' }
+			{
+				url: '/favicon-192x192.png?v=spiral',
+				sizes: '192x192',
+				type: 'image/png'
+			}
 		],
 		apple: [{ url: '/favicon-180x180.png?v=spiral', sizes: '180x180' }]
 	},
@@ -56,7 +65,12 @@ export const metadata: Metadata = {
 	robots: {
 		index: true,
 		follow: true,
-		googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 }
+		googleBot: {
+			index: true,
+			follow: true,
+			'max-image-preview': 'large',
+			'max-snippet': -1
+		}
 	},
 	manifest: '/manifest.json',
 	formatDetection: { telephone: false },
@@ -74,16 +88,36 @@ export const viewport: Viewport = {
 	]
 }
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({
+	children
+}: Readonly<{ children: ReactNode }>) {
 	return (
 		<html
 			lang='ru'
 			data-scroll-behavior='smooth'
-			className={cn('scroll-smooth scroll-pt-20', interFont.variable, onestFont.variable)}
+			className={cn(
+				'scroll-smooth scroll-pt-20',
+				interFont.variable,
+				onestFont.variable,
+				montserrat.variable,
+				montserratAlternates.variable
+			)}
 			suppressHydrationWarning
 		>
-			<body className={cn('flex min-h-dvh flex-col bg-background font-sans antialiased', interFont.className)}>
-				<ThemeProvider attribute='class' defaultTheme='light' enableSystem disableTransitionOnChange>
+			<head>
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `try{if(localStorage.getItem('skillquiz-fonts')==='skillquiz')document.documentElement.dataset.fonts='skillquiz'}catch{}`
+					}}
+				/>
+			</head>
+			<body className='flex min-h-dvh flex-col bg-background font-sans antialiased'>
+				<ThemeProvider
+					attribute='class'
+					defaultTheme='light'
+					enableSystem
+					disableTransitionOnChange
+				>
 					<YandexMetrika />
 					<ChunkErrorReload />
 					<Header />

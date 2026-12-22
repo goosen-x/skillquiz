@@ -156,9 +156,22 @@ a:focus-visible {
 	--color-success: hsl(var(--success));
 	--color-warning: hsl(var(--warning));
 
+	--radius-xl: calc(var(--radius) - 0.125rem);
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-sm: calc(var(--radius) - 4px);
+}
+
+:root:not([data-fonts='skillquiz']) {
+	--font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+	--font-heading: var(--font-montserrat-alt), ui-sans-serif, system-ui, sans-serif;
+	--font-weight-bold: 600;
+}
+
+:root:not([data-fonts='skillquiz']) .home-heading {
+	font-family: var(--font-sans);
+	font-weight: 600;
+	letter-spacing: -0.055em;
 }
 
 @utility container {
@@ -170,6 +183,11 @@ a:focus-visible {
 	@media (width >= 1280px) {
 		max-width: 1200px;
 	}
+}
+
+@utility font-wordmark {
+	font-family: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+	font-weight: 700;
 }
 
 @utility font-heading {
@@ -473,4 +491,56 @@ body[data-quiz-active] [data-quiz-extra] {
 .dark .text-outlined {
 	color: hsl(var(--primary));
 	-webkit-text-stroke: 0;
+}
+
+/* Снимки шапки каталога не перекрывают меню и не перехватывают повторный клик. */
+:root:has([data-catalog-hero])::view-transition {
+	pointer-events: none;
+	clip-path: polygon(0 var(--chrome-h, 4rem), 100vw var(--chrome-h, 4rem), 100vw 100dvh, 0 100dvh);
+}
+
+:root:has([data-catalog-hero])::view-transition-old(root) {
+	display: none;
+}
+
+::view-transition-group(catalog-title),
+::view-transition-group(catalog-description),
+::view-transition-group(catalog-figure) {
+	pointer-events: none;
+	animation-duration: 0.32s;
+	animation-timing-function: ease-in-out;
+}
+
+@keyframes catalog-out {
+	to { opacity: 0; }
+}
+
+@keyframes catalog-in {
+	from { opacity: 0; }
+}
+
+::view-transition-old(catalog-title),
+::view-transition-old(catalog-description) {
+	animation: catalog-out 0.14s ease-in both;
+}
+
+::view-transition-new(catalog-title),
+::view-transition-new(catalog-description) {
+	animation: catalog-in 0.21s 0.08s ease-out both;
+}
+
+::view-transition-old(catalog-figure) {
+	animation: catalog-out 0.18s ease-in both;
+}
+
+::view-transition-new(catalog-figure) {
+	animation: catalog-in 0.24s 0.07s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root:has([data-catalog-hero])::view-transition-group(*),
+	:root:has([data-catalog-hero])::view-transition-old(*),
+	:root:has([data-catalog-hero])::view-transition-new(*) {
+		animation: none;
+	}
 }
