@@ -19,7 +19,7 @@ export default function ContactPage() {
 						className='flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:bg-primary/20'
 						style={{ textDecoration: 'none' }}
 					>
-						<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/25 text-ink'>
+						<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-neutral-950 bg-primary text-primary-foreground'>
 							<Mail className='h-5 w-5' />
 						</span>
 						<span>
@@ -35,7 +35,7 @@ export default function ContactPage() {
 					className='flex items-start gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:bg-primary/20'
 					style={{ textDecoration: 'none' }}
 				>
-					<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/25 text-ink'>
+					<span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-neutral-950 bg-primary text-primary-foreground'>
 						<Send className='h-5 w-5' />
 					</span>
 					<span>

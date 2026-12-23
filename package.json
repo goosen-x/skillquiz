@@ -41,6 +41,7 @@
 		"embla-carousel-autoplay": "^8",
 		"embla-carousel-react": "^8",
 		"gray-matter": "^4.0.3",
+		"https-proxy-agent": "^9.1.0",
 		"jspdf": "^4.2.1",
 		"lucide-react": "^0.561.0",
 		"motion": "^12.23.26",

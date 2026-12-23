@@ -3,6 +3,8 @@
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { Button } from '@/components/gooseui/button'
+import { ICON_BUTTON, ICON_BUTTON_HOVER } from '@/components/ui/icon-button'
+import { cn } from '@/lib/utils'
 import { startThemeTransition } from '@/components/gooseui/theme-view-transition'
 
 export default function ThemeToggle() {
@@ -13,13 +15,13 @@ export default function ThemeToggle() {
 			variant='ghost'
 			size='icon'
 			aria-label='Переключить тему'
-			className='size-10 border border-border bg-background/50 text-muted-foreground'
+			className={cn(ICON_BUTTON, ICON_BUTTON_HOVER)}
 			onClick={() => startThemeTransition(() => {
 				setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark')
 			})}
 		>
-			<Moon className='size-5 dark:hidden' aria-hidden />
-			<Sun className='hidden size-5 dark:block' aria-hidden />
+			<Moon className='dark:hidden' aria-hidden />
+			<Sun className='hidden dark:block' aria-hidden />
 		</Button>
 	)
 }

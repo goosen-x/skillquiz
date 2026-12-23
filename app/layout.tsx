@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { SiteFooter } from '@/components/layout'
 import Header from '@/components/layout/Header/Header'
+import { AttributionCapture } from '@/components/analytics/AttributionCapture'
 import YandexMetrika from '@/components/analytics/YandexMetrika'
 import { ScrollToTop } from '@/components/global/ScrollToTop'
 import { Toaster } from '@/components/ui/sonner'
@@ -122,6 +123,7 @@ export default function RootLayout({
 					disableTransitionOnChange
 				>
 					<YandexMetrika />
+					<AttributionCapture />
 					<ChunkErrorReload />
 					<Header />
 					<ChromeHeightVar />

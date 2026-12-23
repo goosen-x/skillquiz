@@ -17,11 +17,11 @@ function escapeHtml(s: string) {
 function quizCard(slug: string): string | null {
 	const quiz = getQuiz(slug)
 	if (!quiz) return null
-	return `<div class="not-prose my-8 rounded-2xl border border-primary/25 bg-primary/5 p-5 sm:p-6">
-	<p style="margin:0" class="text-xs font-semibold uppercase tracking-wide text-primary">Тест · ${quiz.minutes} мин · ${questionsLabel(quiz.questions.length)}</p>
+	return `<div class="not-prose my-8 rounded-3xl border bg-card p-5 sm:p-6">
+	<p style="margin:0" class="text-xs font-semibold uppercase tracking-wide text-ink">Тест · ${quiz.minutes} мин · ${questionsLabel(quiz.questions.length)}</p>
 	<p style="margin:0.5rem 0 0" class="font-heading text-xl font-bold leading-snug">${escapeHtml(quiz.title)}</p>
 	<p style="margin:0.5rem 0 0" class="text-base text-muted-foreground">${escapeHtml(formatDescription(quiz.summary))}</p>
-	<a href="/tests/${quiz.slug}" style="text-decoration:none" class="mt-4 inline-flex h-11 cursor-pointer items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Пройти тест</a>
+	<a href="/tests/${quiz.slug}" style="text-decoration:none;color:hsl(var(--primary-foreground))" class="control-hover mt-4 inline-flex h-11 cursor-pointer items-center rounded-[var(--radius)] border bg-primary px-5 text-sm font-semibold text-primary-foreground">Пройти тест</a>
 </div>`
 }
 

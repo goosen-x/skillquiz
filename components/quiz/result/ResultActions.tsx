@@ -2,9 +2,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Check, Copy, FileDown, Loader2, RotateCcw, Share2 } from 'lucide-react'
+import { Check, Copy, Loader2, RotateCcw, Share2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/gooseui/button'
+import { PdfIcon, TelegramIcon, VkIcon, WhatsappIcon } from '@/components/ui/social-icons'
 import type { QuizResult } from '@/lib/quiz/blocks'
 import { reachGoal } from '@/lib/analytics/goals'
 import { getClientStats } from '@/lib/quiz/client-stats'
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const iconBtn =
-	'h-11 border bg-primary/15 px-4 text-sm font-semibold text-ink'
+	'h-11 border bg-card px-4 text-sm font-semibold text-ink'
 
 export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 	const [pdfBusy, setPdfBusy] = useState(false)
@@ -72,16 +73,16 @@ export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 
 	const enc = encodeURIComponent
 	const links = [
-		{ id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${enc(url)}&text=${enc(shareText)}` },
-		{ id: 'vk', label: 'VK', href: `https://vk.com/share.php?url=${enc(url)}&title=${enc(shareText)}` },
-		{ id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/?text=${enc(`${shareText} ${url}`)}` }
+		{ id: 'telegram', label: 'Telegram', Icon: TelegramIcon, href: `https://t.me/share/url?url=${enc(url)}&text=${enc(shareText)}` },
+		{ id: 'vk', label: 'VK', Icon: VkIcon, href: `https://vk.com/share.php?url=${enc(url)}&title=${enc(shareText)}` },
+		{ id: 'whatsapp', label: 'WhatsApp', Icon: WhatsappIcon, href: `https://wa.me/?text=${enc(`${shareText} ${url}`)}` }
 	]
 
 	return (
 		<div className='rounded-3xl border border-border bg-card p-5 sm:p-7' data-testid='result-actions' data-no-print>
 			<div className='flex flex-col gap-3 sm:flex-row'>
 				<Button size='lg' onClick={downloadPdf} disabled={pdfBusy} className='h-12 border text-base font-semibold has-[>svg]:px-8' data-testid='download-pdf'>
-					{pdfBusy ? <Loader2 className='size-5 animate-spin' /> : <FileDown className='size-5' />}
+					{pdfBusy ? <Loader2 className='size-5 animate-spin' /> : <PdfIcon className='size-6' />}
 					Скачать PDF
 				</Button>
 				<Button asChild size='lg' className='h-12 border text-base font-semibold has-[>svg]:px-8'>
@@ -102,6 +103,7 @@ export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 							onClick={() => shared(l.id)}
 							data-testid={`share-${l.id}`}
 						>
+							<l.Icon className='size-4' />
 							{l.label}
 						</a>
 					</Button>

@@ -93,7 +93,7 @@ function AnswerReview({ data }: { data: BlockOf<'answerReview'>['data'] }) {
 		<Section title={`Разбор ответов: ${data.correctCount} из ${data.total} верно`}>
 			<ol className='space-y-4'>
 				{data.items.map(item => (
-					<li key={item.n} className={cn('rounded-2xl border p-4', item.correct ? 'border-success/30 bg-success/5' : 'border-destructive/30 bg-destructive/5')}>
+					<li key={item.n} className={cn('rounded-2xl border p-4', item.correct ? 'bg-success/5' : 'bg-destructive/5')}>
 						<p className='font-semibold leading-snug'>
 							{item.n}. {item.question}
 						</p>
@@ -125,7 +125,7 @@ function Disclaimer({ data }: { data: BlockOf<'disclaimer'>['data'] }) {
 		<aside
 			className={cn(
 				'flex gap-3 rounded-2xl border p-4 text-sm leading-relaxed',
-				data.seekHelp ? 'border-warning/40 bg-warning/10' : 'border-border bg-muted/40 text-muted-foreground'
+				data.seekHelp ? 'bg-warning/10' : 'bg-muted/40 text-muted-foreground'
 			)}
 			data-testid='result-disclaimer'
 		>
@@ -242,7 +242,7 @@ export function ResultBlockView({
 					<ol className='space-y-3'>
 						{block.data.items.map((item, i) => (
 							<li key={item} className='flex gap-3 leading-relaxed'>
-								<span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground'>
+								<span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-950 bg-primary text-xs font-bold text-primary-foreground'>
 									{i + 1}
 								</span>
 								<span>{item}</span>

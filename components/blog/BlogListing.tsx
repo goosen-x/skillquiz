@@ -1,15 +1,14 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { Clock3, Search, X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import { Button } from '@/components/gooseui/button'
 import { MasonryGrid, masonryRef } from '@/components/gooseui/masonry-grid'
 import { Input } from '@/components/gooseui/input'
 import type { CategoryId } from '@/lib/quiz/categories'
 import type { Post } from '@/lib/types/post'
-import { cn, formatDescription } from '@/lib/utils'
-import { PostCover } from './PostCover'
+import { cn } from '@/lib/utils'
+import { ArticleCard } from './ArticleCard'
 import styles from './BlogListing.module.css'
 
 type ListItem = Pick<
@@ -113,8 +112,8 @@ export function BlogListing({
 							type='button'
 							aria-pressed={category === id}
 							onClick={() => selectCategory(id)}
-							style={{ backgroundColor: color }}
-							className='h-10 border border-transparent px-2 text-neutral-950 shadow-none aria-pressed:border-neutral-950 xl:h-12 xl:px-3 dark:aria-pressed:outline-2 dark:aria-pressed:outline-foreground'
+							style={category === id ? undefined : { backgroundColor: color }}
+							className='h-10 border border-neutral-950 px-2 text-neutral-950 shadow-none aria-pressed:bg-neutral-950 aria-pressed:text-white xl:h-12 xl:px-3 dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-neutral-950'
 						>
 							{label}
 							{count > 0 && <span className='text-xs opacity-70'>{count}</span>}
@@ -148,48 +147,18 @@ export function BlogListing({
 					className={cn(styles.feed, 'mt-8')}
 				>
 					{results.map(post => (
-						<PostCard
+						<ArticleCard
 							key={post.slug}
-							post={post}
+							{...post}
+							cover={post.coverImage}
 							category={categories.find(c => c.id === post.category)}
+							sizes='(min-width: 90rem) 27.5rem, (min-width: 64rem) calc((100vw - 7rem) / 3), (min-width: 40rem) calc(50vw - 2.25rem), calc(100vw - 2rem)'
+							coverClassName={styles.cover}
+							excerptClassName={cn(styles.summary, 'line-clamp-2')}
 						/>
 					))}
 				</MasonryGrid>
 			)}
 		</>
-	)
-}
-
-function PostCard({ post, category }: { post: ListItem; category?: Category }) {
-	return (
-		<Link
-			href={`/blog/${post.slug}`}
-			className='group flex cursor-pointer flex-col overflow-hidden rounded-3xl border bg-card transition-colors hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring'
-		>
-			<PostCover
-				src={post.coverImage}
-				date={post.date}
-				category={category}
-				sizes='(min-width: 90rem) 27.5rem, (min-width: 64rem) calc((100vw - 7rem) / 3), (min-width: 40rem) calc(50vw - 2.25rem), calc(100vw - 2rem)'
-				className={cn(styles.cover, 'border-b')}
-			/>
-			<div className='min-w-0 p-4 xl:p-5'>
-				<span className='inline-flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground'>
-					<Clock3 className='size-3.5' aria-hidden='true' />
-					{post.minutes} мин<span className='sr-only'> чтения</span>
-				</span>
-				<h2 className='mt-3 text-lg leading-tight text-balance group-hover:underline group-hover:decoration-primary group-hover:decoration-[0.1875rem] group-hover:underline-offset-4 xl:text-xl'>
-					{post.title}
-				</h2>
-				<p
-					className={cn(
-						styles.summary,
-						'mt-2 line-clamp-2 text-sm leading-normal text-muted-foreground'
-					)}
-				>
-					{formatDescription(post.excerpt)}
-				</p>
-			</div>
-		</Link>
 	)
 }
