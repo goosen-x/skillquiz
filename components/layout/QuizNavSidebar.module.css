@@ -1,0 +1,52 @@
+.group {
+	--duration: 0.3s;
+	interpolate-size: allow-keywords;
+}
+
+/* GooseUI Details Accordion keeps the links visible until the group closes. */
+.group::details-content {
+	block-size: 0;
+	overflow: clip;
+	transition:
+		block-size var(--duration) ease,
+		content-visibility var(--duration) allow-discrete;
+}
+
+.group[open]::details-content {
+	block-size: auto;
+}
+
+@supports not (interpolate-size: allow-keywords) {
+	.group::details-content {
+		display: grid;
+		block-size: auto;
+		grid-template-rows: 0fr;
+		transition:
+			grid-template-rows var(--duration) ease,
+			content-visibility var(--duration) allow-discrete;
+	}
+
+	.group[open]::details-content {
+		grid-template-rows: 1fr;
+	}
+
+	.group > [data-slot='gooseui-sidebar-group-content'] {
+		min-height: 0;
+	}
+}
+
+.group [data-slot='gooseui-sidebar-chevron'] {
+	color: hsl(var(--muted-foreground));
+	rotate: 90deg;
+	transition: rotate var(--duration) ease;
+}
+
+.group[open] [data-slot='gooseui-sidebar-chevron'] {
+	rotate: -90deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.group {
+		--duration: 0s;
+	}
+}

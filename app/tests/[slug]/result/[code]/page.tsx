@@ -63,7 +63,7 @@ export default async function ResultPage({ params }: Props) {
 	const category = CATEGORIES[quiz.category]
 
 	return (
-		<main>
+		<main data-page-accent={quiz.category}>
 			<Breadcrumbs
 				items={[
 					{ name: 'Главная', url: '/' },

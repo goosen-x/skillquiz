@@ -110,3 +110,11 @@
 	margin: 2.5rem 0;
 	border-color: hsl(var(--border));
 }
+
+.markdown > :first-child {
+	margin-top: 0;
+}
+
+.markdown h2[id] {
+	scroll-margin-block-start: 0.5rem;
+}

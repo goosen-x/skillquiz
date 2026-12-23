@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Logo } from '@/components/global/Logo'
+import { Logo, Wordmark } from '@/components/global/Logo'
 import { GooseLabsCredit } from '@/components/layout/GooseLabsCredit'
 import { getCategoriesWithCounts } from '@/lib/quiz/catalog'
 import { SITE } from '@/lib/site'
@@ -15,15 +15,13 @@ export function Footer() {
 			<div className='container py-12'>
 				<div className='grid grid-cols-1 gap-10 md:grid-cols-12'>
 					<div className='md:col-span-4'>
-						<Link href='/' className='inline-flex items-center gap-2.5 font-wordmark text-xl'>
+						<Link href='/' className='inline-flex cursor-pointer items-center gap-2.5 font-wordmark text-xl'>
 							<Logo size={32} />
-							<span>
-								Skill<span className='text-ink'>Quiz</span>
-							</span>
+							<Wordmark />
 						</Link>
 						<p className='mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground'>
 							Психологические и развивающие тесты с честным разбором результата. Бесплатно, без регистрации,
-							с PDF и сравнением с другими прошедшими.
+							с PDF и сравнением с другими прошедшими
 						</p>
 					</div>
 
@@ -61,6 +59,11 @@ export function Footer() {
 								<li>
 									<Link href='/contact' className={linkClass}>
 										Контакты
+									</Link>
+								</li>
+								<li>
+									<Link href='/sitemap' className={linkClass}>
+										Карта сайта
 									</Link>
 								</li>
 								<li>

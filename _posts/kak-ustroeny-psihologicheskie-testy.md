@@ -1,5 +1,6 @@
 ---
 title: 'Как устроены психологические тесты и насколько им можно верить'
+coverImage: '/images/blog/kak-ustroeny-psihologicheskie-testy-collage.webp'
 excerpt: 'Что искажает ответы в опросниках, чем тест для самопознания отличается от клинической методики, почему критикуют MBTI и как правильно читать свой результат.'
 date: '2026-11-21'
 tests: ['personality-type', 'stress-level', 'cognitive-biases', 'anxiety-level', 'self-esteem']

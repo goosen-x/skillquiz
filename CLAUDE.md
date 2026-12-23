@@ -16,6 +16,7 @@ Node и pnpm на Mac mini: `/opt/homebrew/bin` (добавить в PATH).
 - `app/tests/[slug]/result/[code]` — результат по ссылке, код = ответы (`lib/quiz/codec.ts`), noindex
 
 Как добавить тест: `.claude/skills/new-quiz/SKILL.md`.
+Для выпуска статьи используй `.agents/skills/write-blog-post/SKILL.md`.
 
 ## Команды
 
@@ -23,7 +24,7 @@ Node и pnpm на Mac mini: `/opt/homebrew/bin` (добавить в PATH).
 pnpm dev                 # нужен .env.local с DATABASE_URL (локальный Postgres, см. ниже)
 pnpm typecheck && pnpm lint
 pnpm test                # vitest: аудит всех тестов, результаты, PDF
-pnpm build               # сначала validate:quizzes, потом next build
+pnpm build               # validate:quizzes, blog:check, next build
 pnpm test:e2e            # Playwright на системном Chrome, поднимает next start на :3200
 E2E_BASE_URL=https://skillquiz.ru pnpm test:e2e   # e2e по проду (результаты в БД не пишутся: webdriver)
 ```

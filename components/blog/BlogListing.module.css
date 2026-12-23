@@ -1,0 +1,24 @@
+.feed {
+	--feed-min: 100%;
+}
+
+@media (width >= 40rem) {
+	.feed {
+		--feed-min: 44%;
+	}
+	.feed[data-mode='masonry'] > :nth-child(5n + 2) .cover {
+		aspect-ratio: 5 / 4;
+	}
+	.feed[data-mode='masonry'] > :nth-child(5n + 4) .cover {
+		aspect-ratio: 3 / 2;
+	}
+	.feed[data-mode='masonry'] .summary {
+		-webkit-line-clamp: 4;
+	}
+}
+
+@media (width >= 64rem) {
+	.feed {
+		--feed-min: 30%;
+	}
+}

@@ -1,6 +1,7 @@
 export type Post = {
 	slug: string
 	title: string
+	coverImage?: string
 	/** Описание для листинга и meta description */
 	excerpt: string
 	/** YYYY-MM-DD */

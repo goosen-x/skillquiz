@@ -1,12 +1,9 @@
 import type { Metadata } from 'next'
-import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { CategoryHero } from '@/components/quiz/CategoryHero'
 import { CatalogText, faqJsonLd } from '@/components/quiz/CatalogText'
 import { Catalog } from '@/components/quiz/Catalog'
 import { getCards } from '@/lib/quiz/catalog'
 import { SITE } from '@/lib/site'
-import { testsLabel } from '@/lib/utils/pluralize'
 
 const TITLE = 'Все психологические тесты онлайн бесплатно: каталог'
 const DESCRIPTION =
@@ -16,7 +13,12 @@ export const metadata: Metadata = {
 	title: TITLE,
 	description: DESCRIPTION,
 	alternates: { canonical: '/tests' },
-	openGraph: { url: `${SITE.url}/tests`, title: TITLE, description: DESCRIPTION }
+	openGraph: {
+		url: `${SITE.url}/tests`,
+		title: TITLE,
+		description: DESCRIPTION,
+		images: [{ url: '/tests/opengraph-image', alt: TITLE, width: 1200, height: 630 }]
+	}
 }
 
 const ABOUT = [
@@ -47,7 +49,7 @@ const FAQ = [
 export default function TestsPage() {
 	const cards = getCards()
 	return (
-		<main>
+		<>
 			<JsonLd
 				data={[
 					{
@@ -71,22 +73,10 @@ export default function TestsPage() {
 					faqJsonLd(FAQ)
 				]}
 			/>
-			<Breadcrumbs
-				items={[
-					{ name: 'Главная', url: '/' },
-					{ name: 'Тесты', url: '/tests' }
-				]}
-			/>
-			<div className='container pb-12'>
-				<CategoryHero
-					heading='Все тесты'
-					description={`${testsLabel(cards.length)} о личности, эмоциях, отношениях, работе и деньгах. Каждый заканчивается разбором с диаграммой, сильными сторонами и советами.`}
-				/>
-				<div className='mt-8'>
-					<Catalog cards={cards} />
-				</div>
-				<CatalogText heading='Как выбрать тест' paragraphs={ABOUT} faq={FAQ} slugs={cards.map(c => c.slug)} />
+			<div className='mt-8'>
+				<Catalog cards={cards} />
 			</div>
-		</main>
+			<CatalogText heading='Как выбрать тест' paragraphs={ABOUT} faq={FAQ} slugs={cards.map(c => c.slug)} />
+		</>
 	)
 }

@@ -15,6 +15,7 @@ import {
 	toRunner
 } from '@/lib/quiz/catalog'
 import { CATEGORIES } from '@/lib/quiz/categories'
+import { formatDescription } from '@/lib/utils'
 import { getAllPosts } from '@/lib/api'
 import { SITE } from '@/lib/site'
 
@@ -59,7 +60,7 @@ export default async function QuizPage({ params }: Props) {
 	const url = `${SITE.url}/tests/${quiz.slug}`
 
 	return (
-		<main>
+		<main data-page-accent={quiz.category}>
 			<JsonLd
 				data={[
 					{
@@ -154,7 +155,7 @@ export default async function QuizPage({ params }: Props) {
 										>
 											{p.title}
 										</Link>
-										<p className='text-sm text-muted-foreground'>{p.excerpt}</p>
+										<p className='text-sm text-muted-foreground'>{formatDescription(p.excerpt)}</p>
 									</li>
 								))}
 							</ul>

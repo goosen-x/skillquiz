@@ -10,7 +10,7 @@ import { SITE } from '@/lib/site'
  */
 const STATIC_UPDATED = '2026-11-21'
 /** Правка текстов главной, каталога и разделов */
-const CATALOG_UPDATED = '2026-12-22'
+const CATALOG_UPDATED = '2026-12-23'
 
 const quizDate = (q: { published: string; updated?: string }) => q.updated ?? q.published
 
@@ -19,10 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	const posts = getAllPosts()
 	const latestQuiz = [CATALOG_UPDATED, ...quizzes.map(quizDate)].sort().at(-1)!
 	const latestPost = posts.map(p => p.updated ?? p.date).sort().at(-1) ?? STATIC_UPDATED
+	const latestContent = [latestQuiz, latestPost].sort().at(-1)
 	const url = (path: string) => `${SITE.url}${path}`
 
 	return [
-		{ url: url('/'), lastModified: [latestQuiz, latestPost].sort().at(-1), changeFrequency: 'weekly', priority: 1 },
+		{ url: url('/'), lastModified: latestContent, changeFrequency: 'weekly', priority: 1 },
+		{ url: url('/sitemap'), lastModified: latestContent, changeFrequency: 'weekly', priority: 0.3 },
 		{ url: url('/tests'), lastModified: latestQuiz, changeFrequency: 'weekly', priority: 0.9 },
 		...getCategoriesWithCounts().map(c => ({
 			url: url(`/tests/category/${c.id}`),

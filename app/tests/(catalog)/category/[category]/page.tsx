@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { CategoryHero } from '@/components/quiz/CategoryHero'
 import { CatalogText, faqJsonLd } from '@/components/quiz/CatalogText'
 import { Catalog } from '@/components/quiz/Catalog'
 import { getCardsByCategory, getCategoriesWithCounts } from '@/lib/quiz/catalog'
@@ -25,7 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		title: c.seoTitle,
 		description: c.seoDescription,
 		alternates: { canonical: `/tests/category/${category}` },
-		openGraph: { url: `${SITE.url}/tests/category/${category}`, title: c.seoTitle, description: c.seoDescription }
+		openGraph: {
+			url: `${SITE.url}/tests/category/${category}`,
+			title: c.seoTitle,
+			description: c.seoDescription,
+			images: [{ url: `/tests/category/${category}/opengraph-image`, alt: c.title, width: 1200, height: 630 }]
+		}
 	}
 }
 
@@ -36,7 +39,7 @@ export default async function CategoryPage({ params }: Props) {
 	const cards = getCardsByCategory(category)
 	const url = `${SITE.url}/tests/category/${category}`
 	return (
-		<main>
+		<>
 			<JsonLd
 				data={[
 					{
@@ -60,20 +63,10 @@ export default async function CategoryPage({ params }: Props) {
 					faqJsonLd(c.faq)
 				]}
 			/>
-			<Breadcrumbs
-				items={[
-					{ name: 'Главная', url: '/' },
-					{ name: 'Тесты', url: '/tests' },
-					{ name: c.title, url: `/tests/category/${category}` }
-				]}
-			/>
-			<div className='container pb-12'>
-				<CategoryHero heading={c.heading} description={c.description} category={category} />
-				<div className='mt-8'>
-					<Catalog cards={cards} />
-				</div>
-				<CatalogText heading='С какого теста начать' paragraphs={c.about} faq={c.faq} slugs={cards.map(q => q.slug)} />
+			<div className='mt-8'>
+				<Catalog cards={cards} />
 			</div>
-		</main>
+			<CatalogText heading='С какого теста начать' paragraphs={c.about} faq={c.faq} slugs={cards.map(q => q.slug)} />
+		</>
 	)
 }

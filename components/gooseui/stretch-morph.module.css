@@ -1,0 +1,76 @@
+/* Only the captured word changes width. A block never contributes an inline baseline. */
+.line,
+.scope,
+.fallback {
+	display: block;
+	block-size: 1lh;
+	white-space: nowrap;
+}
+.scope {
+	view-transition-scope: all;
+}
+.word {
+	display: block;
+	inline-size: max-content;
+	padding-inline: 0.18em;
+	margin-inline: -0.18em;
+	view-transition-name: morph-word;
+}
+@property --stretch-alpha {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+@keyframes reveal {
+	from {
+		--stretch-alpha: 0;
+	}
+	to {
+		--stretch-alpha: 1;
+	}
+}
+.scope::view-transition-group(morph-word) {
+	animation-duration: var(--stretch-duration);
+	animation-timing-function: linear;
+	animation-fill-mode: both;
+}
+.scope::view-transition-old(morph-word),
+.scope::view-transition-new(morph-word) {
+	animation: reveal var(--stretch-duration) linear both;
+	mix-blend-mode: normal;
+	height: 100%;
+	object-fit: fill;
+	opacity: pow(var(--stretch-alpha), 0.4);
+	filter: blur(calc(0.07em * (1 / max(0.2, var(--stretch-alpha)) - 1)));
+}
+.scope::view-transition-old(morph-word) {
+	animation-direction: reverse;
+}
+.scope[data-scrub]::view-transition-group(morph-word),
+.scope[data-scrub]::view-transition-old(morph-word),
+.scope[data-scrub]::view-transition-new(morph-word) {
+	animation-play-state: paused;
+	animation-delay: calc(-1 * var(--stretch-duration) * var(--progress));
+}
+.line:has(.scope) {
+	mix-blend-mode: multiply;
+}
+.scope::view-transition-image-pair(morph-word) {
+	overflow: clip;
+	background: white;
+	filter: contrast(16);
+}
+:global(.dark) .line:has(.scope) {
+	mix-blend-mode: lighten;
+}
+:global(.dark) .scope::view-transition-image-pair(morph-word) {
+	background: black;
+	filter: contrast(16) brightness(0.65) sepia(1) saturate(10) hue-rotate(6deg);
+}
+
+.scope:active-view-transition {
+	color: black;
+}
+:global(.dark) .scope:active-view-transition {
+	color: white;
+}

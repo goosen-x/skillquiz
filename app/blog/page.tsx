@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { getAllPosts } from '@/lib/api'
-import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { getQuiz } from '@/lib/quiz/catalog'
+import { CATEGORY_UI } from '@/lib/quiz/category-ui'
+import { CATEGORY_IDS, CATEGORIES } from '@/lib/quiz/categories'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { PostCover } from '@/components/blog/PostCover'
+import { BlogListing } from '@/components/blog/BlogListing'
 import { SITE } from '@/lib/site'
 import { formatDate } from '@/lib/utils'
 import { readingMinutes } from '@/lib/utils/reading'
 
 const TITLE = 'Блог о психологии, привычках и самопознании'
 const DESCRIPTION =
-	'Статьи о том, как устроены психологические тесты, что такое темперамент и стиль привязанности, как справляться со стрессом. Без воды, со ссылками на тесты.'
+	'Статьи о характере, отношениях, работе, привычках и деньгах. Примеры из жизни, упражнения и тесты для самопроверки.'
 
 export const metadata: Metadata = {
 	title: TITLE,
@@ -20,7 +21,24 @@ export const metadata: Metadata = {
 }
 
 export default function BlogPage() {
-	const posts = getAllPosts()
+	const posts = getAllPosts().map(
+		({ slug, title, excerpt, coverImage, date, content, tests }) => ({
+			slug,
+			title,
+			excerpt,
+			coverImage,
+			date,
+			dateLabel: formatDate(date, 'ru-RU'),
+			minutes: readingMinutes(content),
+			category: getQuiz(tests[0] ?? '')?.category
+		})
+	)
+	const categories = CATEGORY_IDS.map(id => ({
+		id,
+		label: CATEGORIES[id].short,
+		color: CATEGORY_UI[id].color,
+		count: posts.filter(post => post.category === id).length
+	})).filter(category => category.count > 0)
 	return (
 		<main>
 			<JsonLd
@@ -35,47 +53,25 @@ export default function BlogPage() {
 					blogPost: posts.map(p => ({
 						'@type': 'BlogPosting',
 						headline: p.title,
+						image: p.coverImage ? SITE.url + p.coverImage : undefined,
 						description: p.excerpt,
 						url: `${SITE.url}/blog/${p.slug}`,
 						datePublished: p.date
 					}))
 				}}
 			/>
-			<Breadcrumbs
-				items={[
-					{ name: 'Главная', url: '/' },
-					{ name: 'Блог', url: '/blog' }
-				]}
-			/>
-			<div className='container pb-16'>
-				<h1 className='text-4xl sm:text-5xl'>Блог</h1>
-				<p className='mt-3 max-w-2xl text-lg text-muted-foreground'>
-					Разбираемся, что стоит за тестами: откуда берутся типы и шкалы, что с ними делать и где их пределы.
-				</p>
-				{posts.length === 0 ? (
-					<p className='mt-10 text-muted-foreground'>Статей пока нет.</p>
+			<div className='container pt-10 pb-24'>
+				<div className='mb-10 lg:mb-12'>
+					<h1 className='text-5xl md:text-7xl'>Блог</h1>
+					<p className='mt-4 max-w-2xl text-lg text-muted-foreground'>
+						Как мы принимаем решения, строим отношения и справляемся со стрессом
+						на работе и дома
+					</p>
+				</div>
+				{posts.length ? (
+					<BlogListing posts={posts} categories={categories} />
 				) : (
-					<div className='mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3'>
-						{posts.map(p => (
-							<Link
-								key={p.slug}
-								href={`/blog/${p.slug}`}
-								className='group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all [corner-shape:squircle] hover:-translate-y-0.5 hover:bg-primary/20 hover:shadow-lg'
-							>
-								<PostCover post={p} className='h-44 border-b' />
-								<div className='flex flex-1 flex-col p-6'>
-								<div className='flex items-center gap-2 text-xs text-muted-foreground'>
-									<time dateTime={p.date}>{formatDate(p.date, 'ru-RU')}</time>
-									<span aria-hidden='true'>·</span>
-									<span>{readingMinutes(p.content)} мин чтения</span>
-								</div>
-								<h2 className='mt-3 text-xl leading-snug group-hover:underline group-hover:decoration-primary group-hover:decoration-[3px] group-hover:underline-offset-4'>{p.title}</h2>
-								<p className='mt-3 text-sm leading-relaxed text-muted-foreground'>{p.excerpt}</p>
-								<span className='mt-auto pt-5 text-sm font-semibold text-ink'>Читать</span>
-								</div>
-							</Link>
-						))}
-					</div>
+					<p>Статей пока нет.</p>
 				)}
 			</div>
 		</main>

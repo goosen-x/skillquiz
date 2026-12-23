@@ -12,7 +12,7 @@ import type { CategoryId } from './categories'
 
 /**
  * Внешний вид раздела: иконка, узор, цвет и фигура для шапки каталога.
- * Жёлтый остаётся за логотипом, первым экраном и главными кнопками. На всех цветах текст чёрный.
+ * На страницах разделов, тестов и результатов этот же цвет задаёт акцент кнопок.
  */
 export const CATEGORY_UI: Record<
 	CategoryId,
@@ -26,7 +26,7 @@ export const CATEGORY_UI: Record<
 		pattern: 6,
 		color: '#FFB0CF'
 	},
-	career: { figure: 'star', icon: Briefcase, pattern: 4, color: '#FFBE00' },
+	career: { figure: 'star', icon: Briefcase, pattern: 4, color: '#FF9138' },
 	thinking: { figure: 'knot', icon: Brain, pattern: 1, color: '#9CE6C3' },
 	productivity: {
 		figure: 'infinity',

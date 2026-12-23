@@ -15,7 +15,7 @@ export default function AboutPage() {
 	const total = getAllQuizzes().length
 	const categories = getCategoriesWithCounts()
 	return (
-		<TextPage title='О проекте' lead='Тесты, после которых понятно, что делать дальше.' path='/about'>
+		<TextPage title='О проекте' lead='Тесты, после которых понятно, что делать дальше' path='/about'>
 			<p>
 				SkillQuiz собирает психологические и развивающие тесты в одном месте: сейчас их {testsLabel(total)}, от темперамента
 				и стиля привязанности до финансовой грамотности. Каждый тест заканчивается не ярлыком «вы интроверт», а разбором:

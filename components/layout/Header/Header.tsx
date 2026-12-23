@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Logo } from '@/components/global/Logo'
+import { Logo, Wordmark } from '@/components/global/Logo'
 import ThemeToggle from '@/components/global/ThemeToggle'
 import { Navigation } from './Navigation'
 import { MobileMenu } from './MobileMenu'
@@ -17,19 +17,17 @@ export default function Header() {
 				aria-hidden='true'
 				className='pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+1.5rem)] bg-background/90 backdrop-blur-md [mask-image:linear-gradient(to_bottom,black_70%,transparent)]'
 			/>
-			<div className='container flex h-16 items-center justify-between gap-1 sm:gap-3'>
+			<div className='container grid h-16 grid-cols-[1fr_auto] items-center gap-1 sm:gap-3 md:grid-cols-[1fr_auto_1fr]'>
 				<Link
 					href='/'
-					className='group flex items-center gap-1.5 font-wordmark text-lg sm:gap-2.5 sm:text-xl text-foreground'
+					className='group flex cursor-pointer items-center justify-self-start gap-1.5 font-wordmark text-lg sm:gap-2.5 sm:text-xl text-foreground'
 					aria-label='SkillQuiz, на главную'
 				>
 					<Logo size={32} className='transition-transform group-hover:rotate-[-6deg]' />
-					<span>
-						Skill<span className='text-ink'>Quiz</span>
-					</span>
+					<Wordmark />
 				</Link>
 				<Navigation />
-				<div className='flex items-center gap-2'>
+				<div className='flex items-center justify-self-end gap-2'>
 					<ThemeToggle />
 					<MobileMenu categories={categories} />
 				</div>

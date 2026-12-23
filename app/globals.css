@@ -174,14 +174,31 @@ a:focus-visible {
 	letter-spacing: -0.055em;
 }
 
+body:has([data-page-accent]) {
+	--color-accent: var(--color-primary);
+	--color-ink: color-mix(in srgb, var(--color-primary) 40%, black);
+	--color-ring: var(--color-ink);
+}
+
+.dark body:has([data-page-accent]) {
+	--color-ink: var(--color-primary);
+}
+
+body:has([data-page-accent]) [data-quiz-cta] {
+	background-color: var(--color-primary);
+	color: var(--color-primary-foreground);
+}
+
 @utility container {
+	width: 100%;
+	max-width: 90rem;
 	margin-inline: auto;
 	padding-inline: 1rem;
-	@media (width >= 640px) {
+	@media (width >= 40rem) {
 		padding-inline: 1.5rem;
 	}
-	@media (width >= 1280px) {
-		max-width: 1200px;
+	@media (width >= 64rem) {
+		padding-inline: 2rem;
 	}
 }
 
@@ -476,34 +493,22 @@ body[data-quiz-active] [data-quiz-extra] {
 	}
 }
 
-/* Белые буквы с чёрным контуром, как у спирали */
-.text-outlined {
-	color: #fff;
-	-webkit-text-stroke: 0.1em #111;
-	paint-order: stroke fill;
-}
-
-.dark .text-outlined {
-	color: hsl(var(--primary));
-	-webkit-text-stroke: 0;
-}
-
 /* Переходы между страницами. Шапка сайта и меню тестов стоят на месте, клики проходят сквозь снимки. */
 ::view-transition {
 	pointer-events: none;
 }
 
 /* Имя только на время перехода: постоянное сломало бы размытие фона под шапкой. */
-:root:active-view-transition [data-site-header] {
+:root:active-view-transition:not([data-theme-transition]) [data-site-header] {
 	view-transition-name: site-header;
 }
 
 /* Плашка cookie и кнопка «наверх» лежат поверх страницы и во время перехода */
-:root:active-view-transition [data-cookie-consent] {
+:root:active-view-transition:not([data-theme-transition]) [data-cookie-consent] {
 	view-transition-name: cookie-consent;
 }
 
-:root:active-view-transition [data-scroll-top] {
+:root:active-view-transition:not([data-theme-transition]) [data-scroll-top] {
 	view-transition-name: scroll-top;
 }
 
@@ -532,6 +537,23 @@ body[data-quiz-active] [data-quiz-extra] {
 ::view-transition-old(scroll-top),
 ::view-transition-old(.still) {
 	display: none;
+}
+
+/* При смене темы страница и шапка проявляются одним слоем. */
+:root[data-theme-transition]::view-transition-old(root) {
+	display: block;
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+:root[data-theme-transition]::view-transition-new(root) {
+	animation: theme-in 320ms ease-in-out both;
+	mix-blend-mode: normal;
+}
+
+@keyframes theme-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
 }
 
 @keyframes page-out {
@@ -589,34 +611,8 @@ body[data-quiz-active] [data-quiz-extra] {
 	}
 }
 
-/* The moving mask reveals the selected colours without moving the labels. */
-.catalog-highlight {
-	display: none;
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	grid-template-columns: inherit;
-	gap: inherit;
-	background: var(--color-neutral-950);
-	color: white;
-}
-
-.catalog-categories[data-sliding] .catalog-highlight {
-	display: grid;
-}
-
-.catalog-categories[data-sliding] a[aria-current] {
-	background: white;
-	color: var(--color-neutral-950);
-}
-
-.dark .catalog-highlight {
-	background: var(--cat);
-	color: var(--color-neutral-950);
-}
-
-.dark .catalog-categories[data-sliding] a[aria-current] {
-	border-color: transparent;
-	background: hsl(var(--foreground) / 0.1);
-	color: hsl(var(--foreground));
+@media (prefers-reduced-motion: no-preference) {
+	[data-catalog-hero] :is(p, picture) {
+		animation: catalog-in 240ms ease-out;
+	}
 }

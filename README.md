@@ -18,4 +18,6 @@ pnpm dev
 
 Архитектура тестов: [docs/quiz-architecture.md](docs/quiz-architecture.md).
 Как добавить тест: [.claude/skills/new-quiz/SKILL.md](.claude/skills/new-quiz/SKILL.md).
+Для блога есть [инструкция и задание для рутины](.agents/skills/write-blog-post/SKILL.md).
+Команда `pnpm blog:new` создаёт черновик и промпт обложки, `pnpm blog:prepare` готовит Markdown и WebP, `pnpm blog:check` проверяет все статьи.
 Сервер и деплой: [CLAUDE.md](CLAUDE.md).

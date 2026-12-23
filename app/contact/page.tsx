@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
 	return (
-		<TextPage title='Контакты' lead='Пишите про ошибки в тестах, идеи новых тестов и сотрудничество.' path='/contact'>
+		<TextPage title='Контакты' lead='Пишите про ошибки в тестах, идеи новых тестов и сотрудничество' path='/contact'>
 			<div className='not-prose grid gap-4 sm:grid-cols-2'>
 				{SITE.email && (
 					<a

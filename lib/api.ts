@@ -8,14 +8,17 @@ const postsDirectory = join(process.cwd(), '_posts')
 export const DEFAULT_AUTHOR = { name: 'Редакция SkillQuiz', picture: '/favicon-192x192.png' }
 
 function readPost(file: string): Post {
-	const slug = file.replace(/\.md$/, '')
-	const raw = fs.readFileSync(join(postsDirectory, file), 'utf8')
+	return parsePost(file.replace(/\.md$/, ''), fs.readFileSync(join(postsDirectory, file), 'utf8'))
+}
+
+export function parsePost(slug: string, raw: string): Post {
 	const { data, content } = matter(raw)
 	const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date)
 	const updated = data.updated instanceof Date ? data.updated.toISOString().slice(0, 10) : data.updated
 	return {
 		slug,
-		title: String(data.title),
+		title: String(data.title ?? ''),
+		coverImage: data.coverImage,
 		excerpt: String(data.excerpt ?? ''),
 		date,
 		updated: updated ? String(updated) : undefined,
@@ -31,7 +34,7 @@ export function getAllPosts(): Post[] {
 		.readdirSync(postsDirectory)
 		.filter(f => f.endsWith('.md'))
 		.map(readPost)
-		.sort((a, b) => (a.date > b.date ? -1 : 1))
+		.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 }
 
 export function getPostBySlug(slug: string): Post | undefined {

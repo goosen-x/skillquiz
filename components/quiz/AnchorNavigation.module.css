@@ -1,0 +1,75 @@
+.menu {
+	--fill: var(--color-neutral-950);
+	--ink: white;
+	position: relative;
+	anchor-scope: --category;
+	/* Keep the fixed label layer relative to this menu, even while scrolling. */
+	transform: translateZ(0);
+}
+
+:global(.dark) .menu {
+	--fill: var(--cat);
+	--ink: var(--color-neutral-950);
+}
+
+.menu a:focus-visible {
+	outline: 0.125rem solid var(--color-neutral-950);
+	outline-offset: 0.125rem;
+}
+
+:global(.dark) .menu a:focus-visible {
+	outline-color: white;
+}
+
+.marker {
+	display: none;
+}
+
+@supports (anchor-name: --category) and (top: anchor(top)) and
+	(width: anchor-size(width)) {
+	.menu a[aria-current] {
+		anchor-name: --category;
+	}
+
+	.marker {
+		display: block;
+		position: absolute;
+		position-anchor: --category;
+		top: anchor(top);
+		left: anchor(left);
+		width: anchor-size(width);
+		height: anchor-size(height);
+		clip-path: inset(0 round 2rem);
+		pointer-events: none;
+	}
+
+	/* Only the clipping window moves. Both grids have identical geometry. */
+	.labels {
+		position: fixed;
+		inset: 0;
+		background-color: var(--fill);
+		color: var(--ink);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.marker {
+			transition-property: top, left, width, height;
+			transition-duration: 320ms;
+			transition-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+		}
+
+		.labels {
+			transition: background-color 320ms;
+		}
+	}
+}
+
+@supports not (
+	(anchor-name: --category) and (top: anchor(top)) and
+		(width: anchor-size(width))
+) {
+	.menu a[aria-current] {
+		background: var(--fill);
+		color: var(--ink);
+	}
+}

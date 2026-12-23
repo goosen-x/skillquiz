@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Check, Copy, FileDown, Loader2, RotateCcw, Share2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/gooseui/button'
 import type { QuizResult } from '@/lib/quiz/blocks'
 import { reachGoal } from '@/lib/analytics/goals'
 import { getClientStats } from '@/lib/quiz/client-stats'
@@ -17,7 +17,7 @@ interface Props {
 }
 
 const iconBtn =
-	'inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-semibold transition-colors hover:bg-primary/20 hover:bg-muted'
+	'h-11 rounded-xl border bg-primary/15 px-4 text-sm font-semibold text-ink hover:bg-primary/25'
 
 export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 	const [pdfBusy, setPdfBusy] = useState(false)
@@ -80,13 +80,13 @@ export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 	return (
 		<div className='rounded-3xl border border-border bg-card p-5 sm:p-7' data-testid='result-actions' data-no-print>
 			<div className='flex flex-col gap-3 sm:flex-row'>
-				<Button size='lg' onClick={downloadPdf} disabled={pdfBusy} className='h-12 text-base' data-testid='download-pdf'>
-					{pdfBusy ? <Loader2 className='mr-2 h-5 w-5 animate-spin' /> : <FileDown className='mr-2 h-5 w-5' />}
+				<Button size='lg' onClick={downloadPdf} disabled={pdfBusy} className='h-12 rounded-xl border text-base font-semibold has-[>svg]:px-8' data-testid='download-pdf'>
+					{pdfBusy ? <Loader2 className='size-5 animate-spin' /> : <FileDown className='size-5' />}
 					Скачать PDF
 				</Button>
-				<Button asChild size='lg' variant='outline' className='h-12 text-base'>
+				<Button asChild size='lg' className='h-12 rounded-xl border text-base font-semibold has-[>svg]:px-8'>
 					<Link href={`/tests/${result.quiz}?restart=1`} data-testid='restart'>
-						<RotateCcw className='mr-2 h-5 w-5' />
+						<RotateCcw className='size-5' />
 						Пройти заново
 					</Link>
 				</Button>
@@ -94,26 +94,26 @@ export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 			<p className='mt-6 text-sm font-semibold'>Поделиться результатом</p>
 			<div className='mt-3 flex flex-wrap gap-2'>
 				{links.map(l => (
-					<a
-						key={l.id}
-						href={l.href}
-						target='_blank'
-						rel='noopener noreferrer'
-						onClick={() => shared(l.id)}
-						className={iconBtn}
-						data-testid={`share-${l.id}`}
-					>
-						{l.label}
-					</a>
+					<Button key={l.id} variant='secondary' asChild className={iconBtn}>
+						<a
+							href={l.href}
+							target='_blank'
+							rel='noopener noreferrer'
+							onClick={() => shared(l.id)}
+							data-testid={`share-${l.id}`}
+						>
+							{l.label}
+						</a>
+					</Button>
 				))}
-				<button type='button' onClick={copy} className={iconBtn} data-testid='share-copy'>
+				<Button variant='secondary' type='button' onClick={copy} className={iconBtn} data-testid='share-copy'>
 					{copied ? <Check className='h-4 w-4 text-success' /> : <Copy className='h-4 w-4' />}
 					Копировать ссылку
-				</button>
-				<button type='button' onClick={nativeShare} className={`${iconBtn} sm:hidden`} aria-label='Другие способы поделиться'>
+				</Button>
+				<Button variant='secondary' type='button' onClick={nativeShare} className={`${iconBtn} sm:hidden`} aria-label='Другие способы поделиться'>
 					<Share2 className='h-4 w-4' />
 					Ещё
-				</button>
+				</Button>
 			</div>
 		</div>
 	)

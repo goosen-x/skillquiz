@@ -4,7 +4,7 @@ import type { CategoryId } from '@/lib/quiz/categories'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
 import { CardPattern } from '@/components/ui/card-pattern'
-import { cn } from '@/lib/utils'
+import { cn, formatDescription } from '@/lib/utils'
 import { Bars, Gauge, Radar } from './charts'
 import { Comparison } from './Comparison'
 
@@ -56,7 +56,7 @@ function Hero({ data, category, slug }: { data: BlockOf<'hero'>['data']; categor
 					</p>
 				)}
 			</div>
-			<p className='relative mt-4 max-w-2xl text-lg leading-relaxed'>{data.summary}</p>
+			<p className='relative mt-4 max-w-2xl text-lg leading-relaxed'>{formatDescription(data.summary)}</p>
 		</section>
 	)
 }

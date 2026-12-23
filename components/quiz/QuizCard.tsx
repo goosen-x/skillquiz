@@ -3,10 +3,10 @@ import { ArrowRight, Clock, ListChecks } from 'lucide-react'
 import type { QuizCard as Card } from '@/lib/quiz/catalog'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
-import { CardPattern } from '@/components/ui/card-pattern'
+import { HeroPattern } from '@/components/global/HeroPattern'
 import { CornerBadge } from '@/components/ui/corner-badge'
 import { questionsLabel } from '@/lib/utils/pluralize'
-import { cn } from '@/lib/utils'
+import { cn, formatDescription } from '@/lib/utils'
 
 interface Props {
 	quiz: Card
@@ -28,11 +28,7 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 				className
 			)}
 		>
-			<span className='pointer-events-none absolute inset-0 overflow-hidden'>
-				<span className='absolute inset-0 text-foreground opacity-[0.03] transition-opacity duration-500 group-hover:opacity-[0.06]'>
-					<CardPattern variant={ui.pattern} uid={quiz.slug} />
-				</span>
-			</span>
+			<HeroPattern card category={quiz.category} slugs={quiz.categorySlugs} />
 			<CornerBadge icon={QUIZ_ICONS[quiz.slug] ?? ui.icon} small={row} color={ui.color} />
 
 			<span className='relative flex flex-1 flex-col'>
@@ -45,7 +41,7 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 						row ? 'line-clamp-2 sm:pr-14' : 'line-clamp-3'
 					)}
 				>
-					{quiz.summary}
+					{formatDescription(quiz.summary)}
 				</span>
 				<span className='mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-xs text-muted-foreground'>
 					<span className='inline-flex items-center gap-1'>
@@ -58,7 +54,7 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 					</span>
 				</span>
 				{!row && (
-					<span className='mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg border bg-card px-4 py-2 text-sm font-medium transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:border-transparent dark:bg-foreground/10 dark:text-foreground dark:group-hover:bg-primary dark:group-hover:text-primary-foreground'>
+					<span data-quiz-cta className='mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg border bg-card px-4 py-2 text-sm font-medium transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:border-transparent dark:bg-foreground/10 dark:text-foreground dark:group-hover:bg-primary dark:group-hover:text-primary-foreground'>
 						Пройти тест
 						<ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-0.5' aria-hidden='true' />
 					</span>

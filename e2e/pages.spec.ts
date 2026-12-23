@@ -13,6 +13,7 @@ const PAGES: Array<[string, string]> = [
 	...posts.map(p => [`post-${p}`, `/blog/${p}`] as [string, string]),
 	['about', '/about'],
 	['contact', '/contact'],
+	['sitemap', '/sitemap'],
 	['privacy', '/privacy'],
 	['terms', '/terms']
 ]
@@ -25,6 +26,16 @@ for (const [name, path] of PAGES) {
 		await expect(page.locator('h1')).toHaveCount(1)
 		await expect(page.locator('header[data-site-header]')).toBeVisible()
 		await expect(page.locator('footer')).toBeVisible()
+		if (path === '/blog') {
+			const covers = page.locator('main a[href^="/blog/"] img')
+			await expect(covers).toHaveCount(posts.length)
+			await covers.first().evaluate((img: HTMLImageElement) => img.decode())
+		}
+		if (path.startsWith('/blog/')) {
+			const article = page.getByRole('article')
+			await article.locator('img').first().evaluate((img: HTMLImageElement) => img.decode())
+			await expect(article.getByRole('link', { name: 'Пройти тест' }).first()).toBeVisible()
+		}
 		const title = await page.title()
 		expect(title.length).toBeGreaterThan(10)
 		expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toContain('https://skillquiz.ru')
@@ -88,6 +99,61 @@ test('меню и поиск по каталогу', async ({ page }, info) => {
 	}
 })
 
+test('карта сайта в подвале содержит все страницы из XML', async ({ page, request }) => {
+	await prepare(page)
+	await page.goto('/')
+	await page.locator('footer').getByRole('link', { name: 'Карта сайта' }).click()
+	await expect(page).toHaveURL(/\/sitemap$/)
+	const xml = await (await request.get('/sitemap.xml')).text()
+	const urls = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), m => new URL(m[1]).pathname)
+	const links = await page.locator('main a[href]').evaluateAll(items =>
+		items.map(item => item.getAttribute('href')).filter(href => href !== '/sitemap.xml')
+	)
+	expect(new Set(urls).size).toBe(urls.length)
+	expect([...links, '/sitemap'].sort()).toEqual(urls.sort())
+	expect(xml).not.toMatch(/\/result\/|\/catalog-lab|\/anchor-lab/)
+})
+
+test('оглавление статьи ведёт к разделу под шапкой', async ({ page }, info) => {
+	const errors = await prepare(page)
+	await page.emulateMedia({ reducedMotion: 'reduce' })
+	await page.goto('/blog/kak-ne-otvechat-na-rabochie-soobshcheniya-vecherom')
+	const nav = page.getByRole('navigation', { name: 'Оглавление' })
+	const headings = page.locator('article h2[id^="section-"]')
+	await expect(nav.getByRole('link')).toHaveText(await headings.allTextContents())
+	await expect(nav.locator('[aria-current="location"]')).toHaveCount(1)
+	const link = nav.getByRole('link').nth(1)
+	await press(info, link)
+	await expect(page).toHaveURL(/#section-2$/)
+	await expect(headings.nth(1)).toBeFocused()
+	await expect.poll(() => headings.nth(1).evaluate(h => Math.round(h.getBoundingClientRect().top))).toBe(88)
+	await expect(link).toHaveAttribute('aria-current', 'location')
+	await page.reload()
+	await expect(link).toHaveAttribute('aria-current', 'location')
+	await expect(headings.nth(1)).toBeInViewport()
+	expect(errors).toEqual([])
+})
+
+test('блог сохраняет рубрику и сбрасывает пустой поиск', async ({ page }, info) => {
+	const errors = await prepare(page)
+	await page.goto('/blog')
+	const cards = page.locator('main a[href^="/blog/"]')
+	await expect(cards).toHaveCount(posts.length)
+	const filters = page.getByRole('navigation', { name: 'Рубрики блога' })
+	await press(info, filters.getByRole('button', { name: /Финансы/ }))
+	await expect(page).toHaveURL(/category=finance/)
+	await page.reload()
+	await expect(filters.getByRole('button', { name: /Финансы/ })).toHaveAttribute('aria-pressed', 'true')
+	await page.getByRole('searchbox').fill('На сколько месяцев хватит')
+	await expect(cards).toHaveCount(1)
+	await expect(cards).toHaveAttribute('href', '/blog/na-skolko-hvatit-finansovoy-podushki')
+	await page.getByRole('searchbox').fill('несуществующаястатья')
+	await press(info, page.getByRole('button', { name: 'Сбросить фильтры' }))
+	await expect(cards).toHaveCount(posts.length)
+	await expect(page).toHaveURL(/\/blog$/)
+	expect(errors).toEqual([])
+})
+
 test('служебные файлы SEO', async ({ request }) => {
 	const sitemap = await request.get('/sitemap.xml')
 	expect(sitemap.status()).toBe(200)
@@ -96,7 +162,14 @@ test('служебные файлы SEO', async ({ request }) => {
 	expect(xml).toContain('https://skillquiz.ru/blog/')
 	const robots = await (await request.get('/robots.txt')).text()
 	expect(robots).toContain('Sitemap: https://skillquiz.ru/sitemap.xml')
-	expect((await request.get('/rss.xml')).headers()['content-type']).toContain('rss')
+	const feed = await request.get('/rss.xml')
+	expect(feed.headers()['content-type']).toContain('rss')
+	const rss = await feed.text()
+	for (const slug of posts) {
+		const url = `https://skillquiz.ru/blog/${slug}`
+		expect(xml).toContain(`<loc>${url}</loc>`)
+		expect(rss).toContain(`<link>${url}</link>`)
+	}
 	expect(await (await request.get('/llms.txt')).text()).toContain('# SkillQuiz')
 	const og = await request.get('/tests/stress-level/opengraph-image')
 	expect(og.status()).toBe(200)
@@ -113,18 +186,34 @@ test('каталог: подсветка переходит между ряда�
 	const links = nav.getByRole('link')
 	await expect(links).toHaveCount(8)
 	await page.evaluate(() => document.fonts.ready)
-	const positions = () => links.evaluateAll(items => (items as HTMLElement[]).map(el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]))
+	const positions = () => links.evaluateAll((items: HTMLAnchorElement[]) =>
+		items.map(el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]))
+	const marker = nav.locator('[data-category-marker]')
+	const active = nav.locator('a[aria-current="page"]')
+	const aligned = async () => {
+		await expect.poll(() => marker.boundingBox()).toEqual(await active.boundingBox())
+	}
+	await aligned()
+	const transitions = await marker.evaluateHandle(el => {
+		const properties: string[] = []
+		el.addEventListener('transitionrun', event => properties.push((event as TransitionEvent).propertyName))
+		return properties
+	})
 	const before = await positions()
 	await press(info, nav.getByRole('link', { name: /Привычки/ }))
 	await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href', '/tests/category/productivity')
-	await expect(nav.locator('[data-sliding]')).toHaveCount(0)
+	await aligned()
+	const moves = await transitions.jsonValue()
+	expect(moves).toContain('top')
 	expect(await positions()).toEqual(before)
 	await page.emulateMedia({ reducedMotion: 'reduce' })
 	await press(info, nav.getByRole('link', { name: /Личность/ }))
 	await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href', '/tests/category/personality')
-	await expect(nav.locator('.catalog-highlight')).toBeHidden()
+	await aligned()
+	expect(await transitions.jsonValue()).toEqual(moves)
 	await page.goBack()
-	await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href', '/tests/category/productivity')
+	await expect(active).toHaveAttribute('href', '/tests/category/productivity')
+	await aligned()
 	expect(await positions()).toEqual(before)
 	expect(errors).toEqual([])
 })
@@ -178,5 +267,33 @@ test('переход между страницами: шапка на месте
 	await expect(page.locator('[data-site-header]')).toBeInViewport()
 	await page.goBack()
 	await expect(page.locator('h1')).toHaveText('Блог')
+	expect(errors).toEqual([])
+})
+
+test('главная: при смене слов заголовок и кнопки не сдвигаются', async ({ page }) => {
+	const errors = await prepare(page)
+	await page.emulateMedia({ reducedMotion: 'no-preference' })
+	await page.goto('/')
+	await page.evaluate(() => document.fonts.ready)
+	const morph = page.locator('.home-heading [data-slot="text-morph"]')
+	await expect(morph).toHaveAttribute('data-variant', 'liquid')
+	const bounds = () => page.locator('.home-heading, .home-heading > *, .home-heading + p, main section a[href="/tests"]').evaluateAll(nodes =>
+		nodes.map(node => {
+			const { x, y, width, height } = node.getBoundingClientRect()
+			return [x, y, width, height]
+		})
+	)
+	const before = await bounds()
+	// Начало, середина и конец перехода от «стресс» к «привязанность».
+	for (const time of [4400, 6150, 6600]) {
+		await morph.evaluate((node, ms) => {
+			for (const animation of node.getAnimations({ subtree: true })) {
+				animation.pause()
+				animation.currentTime = ms
+			}
+		}, time)
+		expect(await bounds()).toEqual(before)
+	}
+	await expect(morph.getByText('привязанность', { exact: true })).toHaveCSS('opacity', '1')
 	expect(errors).toEqual([])
 })

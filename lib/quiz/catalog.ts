@@ -8,6 +8,13 @@ import { QUIZZES } from '@/content/quizzes'
 import { CATEGORIES, CATEGORY_IDS, type CategoryId } from './categories'
 import type { AnyQuiz, QuizKind } from './types'
 
+const categorySlugs = Object.fromEntries(
+	CATEGORY_IDS.map(id => [
+		id,
+		QUIZZES.filter(q => q.category === id).map(q => q.slug)
+	])
+)
+
 export interface QuizCard {
 	slug: string
 	title: string
@@ -15,6 +22,7 @@ export interface QuizCard {
 	summary: string
 	category: CategoryId
 	categoryTitle: string
+	categorySlugs: string[]
 	minutes: number
 	questions: number
 	kind: QuizKind
@@ -46,6 +54,7 @@ export function toCard(q: AnyQuiz): QuizCard {
 		summary: q.summary,
 		category: q.category,
 		categoryTitle: CATEGORIES[q.category].title,
+		categorySlugs: categorySlugs[q.category],
 		minutes: q.minutes,
 		questions: q.questions.length,
 		kind: q.kind,
@@ -61,7 +70,8 @@ export function getCategoriesWithCounts() {
 	return CATEGORY_IDS.map(id => ({
 		id,
 		...CATEGORIES[id],
-		count: QUIZZES.filter(q => q.category === id).length
+		count: categorySlugs[id].length,
+		slugs: categorySlugs[id]
 	})).filter(c => c.count > 0)
 }
 

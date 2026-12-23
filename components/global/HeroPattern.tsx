@@ -1,4 +1,4 @@
-import { getCardsByCategory } from '@/lib/quiz/catalog'
+import { useId } from 'react'
 import type { CategoryId } from '@/lib/quiz/categories'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
@@ -15,24 +15,40 @@ const marks = [
 	[354, 134, -14, 30]
 ]
 
-export function HeroPattern({ category }: { category?: CategoryId }) {
-	const id = `hero-icons-${category ?? 'all'}`
+export function HeroPattern({
+	category,
+	slugs = [],
+	card = false
+}: {
+	category?: CategoryId
+	slugs?: string[]
+	card?: boolean
+}) {
+	const id = `hero-icons-${category ?? 'all'}-${useId()}`
 	const icons = category
 		? [
 				CATEGORY_UI[category].icon,
-				...getCardsByCategory(category).map(
-					q => QUIZ_ICONS[q.slug] ?? CATEGORY_UI[category].icon
-				)
+				...slugs.map(slug => QUIZ_ICONS[slug] ?? CATEGORY_UI[category].icon)
 			]
 		: Object.values(CATEGORY_UI).map(ui => ui.icon)
 
 	return (
 		<svg
 			aria-hidden='true'
-			className='pointer-events-none absolute inset-0 -z-10 size-full text-neutral-950 opacity-[0.075] [mask-image:linear-gradient(115deg,rgba(0,0,0,0.5),rgba(0,0,0,0.25)_34%,black_80%)] dark:text-white'
+			className={
+				card
+					? 'pointer-events-none absolute inset-0 size-full text-foreground opacity-[0.065] [mask-image:linear-gradient(115deg,#0004_30%,#000_95%)] motion-safe:transition-opacity motion-safe:duration-300 group-hover:opacity-10'
+					: 'pointer-events-none absolute inset-0 -z-10 size-full text-neutral-950 opacity-[0.075] [mask-image:linear-gradient(115deg,rgba(0,0,0,0.5),rgba(0,0,0,0.25)_34%,black_80%)] dark:text-white'
+			}
 		>
 			<defs>
-				<pattern id={id} width='384' height='168' patternUnits='userSpaceOnUse'>
+				<pattern
+					id={id}
+					width='384'
+					height='168'
+					patternUnits='userSpaceOnUse'
+					patternTransform={card ? 'scale(0.85)' : undefined}
+				>
 					{marks.map(([x, y, angle, size], i) => {
 						const Icon = icons[i % icons.length]
 						return (

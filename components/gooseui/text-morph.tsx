@@ -2,6 +2,17 @@ import { type CSSProperties, useId } from "react"
 import { cn } from "@/lib/utils"
 
 const STYLES = `
+@property --gooseui-tm-t {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes gooseui-tm-liquid {
+  from { --gooseui-tm-t: 0; }
+  to { --gooseui-tm-t: 1; }
+}
+
 @keyframes gooseui-tm-blend {
   from { opacity: 0; filter: blur(0.085em); }
   to { opacity: 1; filter: blur(0); }
@@ -25,6 +36,14 @@ const STYLES = `
       ) var(--tm-delay) infinite both;
     }
 
+    @supports (opacity: pow(0.5, 0.4)) {
+      .gooseui-tm[data-running][data-variant="liquid"] .gooseui-tm-phrase {
+        animation-name: gooseui-tm-liquid;
+        opacity: pow(var(--gooseui-tm-t), 0.4);
+        filter: blur(calc(0.07em * (1 / max(0.2, var(--gooseui-tm-t)) - 1)));
+      }
+    }
+
     .gooseui-tm[data-paused] .gooseui-tm-stack,
     .gooseui-tm[data-paused] .gooseui-tm-phrase {
       animation-play-state: paused;
@@ -35,6 +54,7 @@ const STYLES = `
 
 export type TextMorphProps = {
   words: readonly string[]
+  variant?: "blend" | "liquid"
   /** Time a phrase stays sharp, in milliseconds. */
   interval?: number
   /** Length of the transition, in milliseconds. */
@@ -46,6 +66,7 @@ export type TextMorphProps = {
 
 export function TextMorph({
   words,
+  variant = "blend",
   interval = 2400,
   duration = 600,
   paused = false,
@@ -81,6 +102,7 @@ export function TextMorph({
         className,
       )}
       data-slot="text-morph"
+      data-variant={variant}
       data-running={running || undefined}
       data-paused={paused || undefined}
       style={timing}
@@ -111,10 +133,10 @@ export function TextMorph({
           style={{ position: "absolute" }}
         >
           <defs>
-            <filter id={id} colorInterpolationFilters="sRGB">
+            <filter id={id} x="-15%" width="130%" y="-60%" height="220%" colorInterpolationFilters="sRGB">
               <feColorMatrix
                 type="matrix"
-                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 7 -2.35"
+                values={`1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 ${variant === "liquid" ? "32 -14.3" : "7 -2.35"}`}
               />
             </filter>
           </defs>

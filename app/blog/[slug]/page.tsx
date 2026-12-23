@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getAllPosts, getPostBySlug } from '@/lib/api'
 import markdownToHtml from '@/lib/helpers/markdownToHtml'
+import { TocScrollspy } from '@/components/gooseui/toc-scrollspy'
 import { PostTestsCard } from '@/components/blog/PostTestsCard'
 import { PostCover } from '@/components/blog/PostCover'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
@@ -10,8 +11,8 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { QuizCard } from '@/components/quiz/QuizCard'
 import { AdSection } from '@/components/ads'
 import { getQuiz, toCard } from '@/lib/quiz/catalog'
-import { SITE } from '@/lib/site'
-import { formatDate } from '@/lib/utils'
+import { ADS_MODE, SITE } from '@/lib/site'
+import { cn, formatDate, formatDescription } from '@/lib/utils'
 import { readingMinutes } from '@/lib/utils/reading'
 import styles from '@/components/blog/markdown.module.css'
 
@@ -62,7 +63,7 @@ export default async function PostPage({ params }: Props) {
 	const post = getPostBySlug(slug)
 	if (!post) notFound()
 
-	const html = await markdownToHtml(post.content)
+	const { html, headings } = markdownToHtml(post.content)
 	const url = `${SITE.url}/blog/${post.slug}`
 	const tests = post.tests
 		.map(getQuiz)
@@ -80,7 +81,9 @@ export default async function PostPage({ params }: Props) {
 					'@type': 'BlogPosting',
 					headline: post.title,
 					description: post.excerpt,
-					image: `${url}/opengraph-image`,
+					image: post.coverImage
+						? SITE.url + post.coverImage
+						: url + '/opengraph-image',
 					datePublished: post.date,
 					dateModified: post.updated ?? post.date,
 					author: {
@@ -100,40 +103,72 @@ export default async function PostPage({ params }: Props) {
 					{ name: post.title, url: `/blog/${post.slug}` }
 				]}
 			/>
-			<div className='container flex justify-between gap-10 pb-10'>
-				<article className='mx-auto w-full max-w-3xl min-w-0 lg:mx-0'>
-					<header>
-						<h1 className='text-3xl leading-tight sm:text-4xl lg:text-5xl'>
-							{post.title}
-						</h1>
-						<div className='mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground'>
-							<span>{post.author.name}</span>
-							<span aria-hidden='true'>·</span>
-							<time dateTime={post.date}>{formatDate(post.date, 'ru-RU')}</time>
-							<span aria-hidden='true'>·</span>
-							<span>{readingMinutes(post.content)} мин чтения</span>
-						</div>
-						<p className='mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl'>
-							{post.excerpt}
-						</p>
-					</header>
-					<PostCover
-						post={post}
-						className='mt-8 h-56 rounded-3xl border sm:h-72'
-					/>
-					<div
-						className={`${styles.markdown} mt-8`}
-						dangerouslySetInnerHTML={{ __html: html }}
-					/>
-					<AdSection place='content-mobile' />
-				</article>
-				<aside className='hidden w-[300px] shrink-0 lg:block'>
-					<div className='sticky top-[calc(var(--chrome-h,4rem)+1rem)] space-y-6'>
-						{tests.length > 0 && <PostTestsCard tests={tests} />}
-						<AdSection place='sidebar' />
+			<article className='container pb-10'>
+				<PostCover
+					src={post.coverImage}
+					sizes='(min-width: 90rem) 86rem, 100vw'
+					className='rounded-3xl border sm:aspect-[2/1] lg:aspect-[5/2]'
+				/>
+				<header className='mt-6 lg:mt-8'>
+					<h1 className='text-3xl leading-[1.1] text-balance sm:text-5xl lg:text-6xl'>
+						{post.title}
+					</h1>
+					<div className='mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground sm:text-sm'>
+						<span>{post.author.name}</span>
+						<span aria-hidden='true'>·</span>
+						<time dateTime={post.date}>{formatDate(post.date, 'ru-RU')}</time>
+						<span aria-hidden='true'>·</span>
+						<span>{readingMinutes(post.content)} мин чтения</span>
 					</div>
-				</aside>
-			</div>
+					<p className='mt-4 text-lg leading-snug text-pretty text-muted-foreground sm:text-xl'>
+						{formatDescription(post.excerpt)}
+					</p>
+				</header>
+				<div
+					className={cn(
+						'mt-8 grid gap-8 lg:grid-cols-[minmax(14rem,1fr)_minmax(0,2.6fr)] xl:mt-12 xl:gap-10',
+						ADS_MODE === 'off'
+							? 'mx-auto max-w-[69rem]'
+							: 'xl:grid-cols-[minmax(14rem,1fr)_minmax(0,2.6fr)_18.75rem]'
+					)}
+				>
+					<aside className='mx-auto w-full min-w-0 max-w-3xl self-start space-y-6 lg:sticky lg:top-[calc(var(--chrome-h,4rem)+1.5rem)] lg:max-h-[calc(100dvh-var(--chrome-h,4rem)-3rem)] lg:overflow-y-auto [scrollbar-width:thin]'>
+						{headings.length > 0 && (
+							<TocScrollspy
+								items={headings}
+								labels={{ nav: 'Оглавление', title: 'Оглавление' }}
+								offset={88}
+								sticky={false}
+								className='rounded-3xl border bg-card p-5 [&>p]:font-heading [&>p]:text-lg [&>p]:font-bold'
+								listClassName='[&_a]:py-1 [&_a]:text-sm [&_a[aria-current]]:underline [&_a[aria-current]]:decoration-primary [&_a[aria-current]]:decoration-2 [&_a[aria-current]]:underline-offset-4'
+							/>
+						)}
+						{tests.length > 0 && (
+							<div className='hidden lg:block'>
+								<PostTestsCard tests={tests} />
+							</div>
+						)}
+					</aside>
+					<div className='mx-auto w-full max-w-3xl min-w-0'>
+						<div
+							className={styles.markdown}
+							dangerouslySetInnerHTML={{ __html: html }}
+						/>
+						<AdSection place='article-inline' />
+					</div>
+					{ADS_MODE !== 'off' && (
+						<aside
+							aria-label='Реклама'
+							className='hidden xl:block'
+							data-no-print
+						>
+							<div className='sticky top-[calc(var(--chrome-h,4rem)+1.5rem)]'>
+								<AdSection place='article-sidebar' />
+							</div>
+						</aside>
+					)}
+				</div>
+			</article>
 
 			{tests.length > 0 && (
 				<section

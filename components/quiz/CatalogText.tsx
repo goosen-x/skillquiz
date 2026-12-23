@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
+import { formatDescription } from '@/lib/utils'
 import { getAllPosts } from '@/lib/api'
 
 interface Props {
@@ -52,7 +53,7 @@ export function CatalogText({ heading, paragraphs, faq, slugs }: Props) {
 								>
 									{p.title}
 								</Link>
-								<p className='text-sm text-muted-foreground'>{p.excerpt}</p>
+								<p className='text-sm text-muted-foreground'>{formatDescription(p.excerpt)}</p>
 							</li>
 						))}
 					</ul>

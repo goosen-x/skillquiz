@@ -64,15 +64,16 @@ export function HeroSection() {
 										'привязанность',
 										'хронотип'
 									]}
-									interval={4400}
-									duration={600}
-									className='text-outlined'
+									variant='liquid'
+									interval={1300}
+									duration={900}
+									className='dark:text-primary'
 								/>
 								<div className='whitespace-nowrap'>и понятный разбор</div>
 							</div>
 							<p className='mt-5 max-w-xl text-lg leading-relaxed font-medium text-neutral-950 sm:text-xl dark:text-white/80'>
 								Личность, эмоции, отношения, карьера и деньги. Результат по
-								шкалам, советы и PDF. Бесплатно и без регистрации.
+								шкалам, советы и PDF. Бесплатно и без регистрации
 							</p>
 							<div className='mt-8 flex flex-col gap-3 sm:flex-row'>
 								<Button

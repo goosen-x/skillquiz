@@ -2,51 +2,24 @@
 
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { ComponentPropsWithoutRef, useState, useEffect } from 'react'
-import { cn } from '@/lib/utils'
+import { Button } from '@/components/gooseui/button'
+import { startThemeTransition } from '@/components/gooseui/theme-view-transition'
 
-const ThemeToggle = ({ className }: ComponentPropsWithoutRef<'button'>) => {
-	// theme бывает 'system', поэтому смотрим на фактически применённую тему,
-	// иначе при тёмной системной теме первый клик ставил 'dark' и ничего не менял
-	const { resolvedTheme, setTheme } = useTheme()
-	const isDark = resolvedTheme === 'dark'
-	const [mounted, setMounted] = useState(false)
-
-	useEffect(() => {
-		setMounted(true)
-	}, [])
-
-	// Avoid hydration mismatch by not rendering until mounted
-	if (!mounted) {
-		return (
-			<button
-				aria-label='Переключить тему'
-				className={cn(
-					'h-10 w-10 rounded-xl bg-background/50 animate-pulse border border-border',
-					className
-				)}
-			>
-				<span className='w-5 h-5 block' />
-			</button>
-		)
-	}
-
+export default function ThemeToggle() {
+	const { setTheme } = useTheme()
 	return (
-		<button
-			onClick={() => setTheme(isDark ? 'light' : 'dark')}
-			className={cn(
-				'h-10 w-10 rounded-xl border border-border bg-background/50 hover:bg-muted/80 hover:border-border transition-all duration-300 flex items-center justify-center group',
-				className
-			)}
+		<Button
+			type='button'
+			variant='ghost'
+			size='icon'
 			aria-label='Переключить тему'
+			className='size-10 rounded-xl border border-border bg-background/50 text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-muted motion-reduce:transition-none'
+			onClick={() => startThemeTransition(() => {
+				setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark')
+			})}
 		>
-			{isDark ? (
-				<Sun className='w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors' />
-			) : (
-				<Moon className='w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors' />
-			)}
-		</button>
+			<Moon className='size-5 dark:hidden' aria-hidden />
+			<Sun className='hidden size-5 dark:block' aria-hidden />
+		</Button>
 	)
 }
-
-export default ThemeToggle

@@ -1,0 +1,33 @@
+@property --category-edge-left {
+	syntax: '<color>';
+	inherits: false;
+	initial-value: black;
+}
+
+@property --category-edge-right {
+	syntax: '<color>';
+	inherits: false;
+	initial-value: black;
+}
+
+.carousel [data-slot='carousel-viewport'] {
+	--fade-width: min(13%, 5rem);
+	mask-image: linear-gradient(
+		to right,
+		var(--category-edge-left, black),
+		black var(--fade-width),
+		black calc(100% - var(--fade-width)),
+		var(--category-edge-right, black)
+	);
+	transition:
+		--category-edge-left 280ms ease-in-out,
+		--category-edge-right 280ms ease-in-out;
+}
+
+.carousel [data-slot='carousel-viewport']:has([data-clipped='left']) {
+	--category-edge-left: transparent;
+}
+
+.carousel [data-slot='carousel-viewport']:has([data-clipped='right']) {
+	--category-edge-right: transparent;
+}

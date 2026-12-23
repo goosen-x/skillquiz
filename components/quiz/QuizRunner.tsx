@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Check, Clock, ListChecks, Loader2, RotateCcw } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/gooseui/button'
+import { Progress as QuizProgress } from '@/components/gooseui/progress'
 import { CornerBadge } from '@/components/ui/corner-badge'
 import type { RunnerQuiz } from '@/lib/quiz/catalog'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
@@ -248,17 +249,17 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 					</ul>
 				</div>
 				<div className='mt-8 flex flex-col gap-3 sm:flex-row sm:items-center'>
-					<Button size='lg' className='h-14 w-full text-base sm:w-auto sm:px-10' onClick={start} data-testid='quiz-begin'>
+					<Button size='lg' className='h-14 w-full rounded-xl border text-base font-semibold sm:w-auto sm:px-10 sm:has-[>svg]:px-10' onClick={start} data-testid='quiz-begin'>
 						Начать тест
-						<ArrowRight className='ml-2 h-5 w-5' aria-hidden='true' />
+						<ArrowRight className='size-5' aria-hidden='true' />
 					</Button>
 					{lastCode && (
-						<Button asChild size='lg' variant='outline' className='h-14 w-full text-base sm:w-auto'>
+						<Button asChild size='lg' variant='secondary' className='h-14 w-full rounded-xl border bg-primary/20 text-base font-semibold text-ink hover:bg-primary/30 sm:w-auto'>
 							<Link href={`/tests/${quiz.slug}/result/${lastCode}`}>Мой прошлый результат</Link>
 						</Button>
 					)}
 				</div>
-				<p className='mt-4 text-xs text-muted-foreground'>Бесплатно и без регистрации. Прогресс сохраняется, тест можно продолжить позже.</p>
+				<p className='mt-4 text-xs text-muted-foreground'>Бесплатно и без регистрации. Прогресс сохраняется, тест можно продолжить позже</p>
 			</div>
 		)
 	}
@@ -273,7 +274,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 			>
 				<Loader2 className='h-10 w-10 animate-spin text-ink' aria-hidden='true' />
 				<p className='mt-4 font-heading text-xl font-bold'>Считаем результат</p>
-				<p className='mt-2 text-sm text-muted-foreground'>Пара секунд, и откроется подробный разбор.</p>
+				<p className='mt-2 text-sm text-muted-foreground'>Пара секунд, и откроется подробный разбор</p>
 			</div>
 		)
 	}
@@ -290,16 +291,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 					{index + 1} из {total}
 				</span>
 			</div>
-			<div
-				className='mt-3 h-3.5 overflow-hidden rounded-full border bg-card'
-				role='progressbar'
-				aria-valuemin={0}
-				aria-valuemax={100}
-				aria-valuenow={progress}
-				aria-label='Прогресс теста'
-			>
-				<div className='h-full rounded-full bg-primary transition-[width] duration-300' style={{ width: `${progress}%` }} />
-			</div>
+			<QuizProgress value={progress} aria-label='Прогресс теста' className='mt-3 h-3.5 border bg-card' />
 
 			{resumed && index > 0 && (
 				<p className='mt-4 rounded-xl bg-primary/25 px-3 py-2 text-sm text-ink'>
@@ -329,7 +321,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 									'group flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base leading-snug transition-all [corner-shape:squircle] active:scale-[0.99] sm:px-5',
 									isSelected
 										? 'border-border bg-primary/25 font-medium'
-										: 'border-border hover:bg-primary/20 hover:bg-muted/60'
+										: 'border-border hover:bg-primary/20'
 								)}
 							>
 								<span
@@ -351,12 +343,12 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 			</div>
 
 			<div className='mt-6 flex items-center justify-between gap-3'>
-				<Button variant='ghost' onClick={back} className='h-11 px-3' data-testid='quiz-back'>
+				<Button variant='ghost' onClick={back} className='h-11 rounded-xl px-3 font-semibold text-ink hover:bg-primary/20 hover:text-ink dark:hover:bg-primary/20' data-testid='quiz-back'>
 					<ArrowLeft className='mr-1.5 h-4 w-4' aria-hidden='true' />
 					Назад
 				</Button>
 				{answers[index] !== null && pending === null ? (
-					<Button variant='outline' onClick={forward} className='h-11' data-testid='quiz-forward'>
+					<Button onClick={forward} className='h-11 rounded-xl border font-semibold' data-testid='quiz-forward'>
 						{index === total - 1 ? 'К результату' : 'Дальше'}
 						<ArrowRight className='ml-1.5 h-4 w-4' aria-hidden='true' />
 					</Button>
@@ -364,7 +356,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 					<button
 						type='button'
 						onClick={start}
-						className='inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground'
+						className='inline-flex items-center gap-1.5 text-sm text-ink hover:underline'
 					>
 						<RotateCcw className='h-3.5 w-3.5' aria-hidden='true' />
 						Сначала

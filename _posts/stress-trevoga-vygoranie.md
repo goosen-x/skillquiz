@@ -1,5 +1,6 @@
 ---
 title: 'Стресс, тревога и выгорание: как отличить и что делать с каждым'
+coverImage: '/images/blog/stress-trevoga-vygoranie-collage.webp'
 excerpt: 'Стресс отвечает на нагрузку, тревога на будущую угрозу, выгорание копится на работе. Разбираем признаки каждого, что помогает и когда пора к специалисту.'
 date: '2026-11-21'
 tests: ['stress-level', 'anxiety-level', 'work-life-balance', 'mental-resilience', 'emotional-stability']

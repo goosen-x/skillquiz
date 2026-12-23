@@ -16,7 +16,7 @@ export default function NotFound() {
 			<p className='font-heading text-8xl font-bold text-ink'>404</p>
 			<h1 className='mt-4 text-3xl sm:text-4xl'>Такой страницы нет</h1>
 			<p className='mt-3 max-w-md text-muted-foreground'>
-				Возможно, ссылка устарела или в адресе опечатка. Зато тесты на месте.
+				Возможно, ссылка устарела или в адресе опечатка. Зато тесты на месте
 			</p>
 			<div className='mt-8 flex flex-col gap-3 sm:flex-row'>
 				<Button asChild size='lg'>

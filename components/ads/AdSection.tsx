@@ -4,10 +4,12 @@ import { ADS_MODE, YANDEX_AD_BLOCK_ID } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { useYandexAd } from './useYandexAd'
 
-/** Где стоит место: в тексте на всех экранах, в тексте только до lg, в сайдбаре от lg */
-type Place = 'content' | 'content-mobile' | 'sidebar'
+/** Статьи переходят на три колонки при xl, тесты показывают рекламу сбоку при lg. */
+type Place = 'content' | 'content-mobile' | 'sidebar' | 'article-inline' | 'article-sidebar'
 
 const PLACES: Record<Place, { className: string; media?: string }> = {
+	'article-inline': { className: 'my-6 min-h-[18.75rem] xl:hidden', media: '(width < 80rem)' },
+	'article-sidebar': { className: 'min-h-[calc(100dvh-var(--chrome-h,4rem)-3rem)]', media: '(min-width: 80rem)' },
 	content: { className: 'my-6 min-h-[300px]' },
 	'content-mobile': { className: 'my-6 min-h-[300px] lg:hidden', media: '(max-width: 1023px)' },
 	sidebar: { className: 'min-h-[600px]', media: '(min-width: 1024px)' }

@@ -2,7 +2,6 @@ import { ViewTransition, type ReactNode } from 'react'
 import { AdSection } from '@/components/ads'
 import type { CategoryId } from '@/lib/quiz/categories'
 import { ADS_MODE } from '@/lib/site'
-import { cn } from '@/lib/utils'
 import { QuizNavSidebar } from './QuizNavSidebar'
 
 interface Props {
@@ -20,12 +19,7 @@ const STICKY = 'sticky top-[calc(var(--chrome-h,4rem)+1rem)]'
  */
 export function QuizShell({ category, slug, children }: Props) {
 	return (
-		<div
-			className={cn(
-				'container flex gap-6 xl:gap-8',
-				ADS_MODE !== 'off' && 'xl:max-w-[90rem]'
-			)}
-		>
+		<div className='container flex gap-6 xl:gap-8'>
 			<div className='min-w-0 flex-1 xl:order-2'>{children}</div>
 			<aside className='hidden w-64 shrink-0 xl:order-1 xl:block' data-no-print>
 				<ViewTransition name='quiz-nav' share='still' default='none'>

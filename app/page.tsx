@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { CategoryCarousel } from '@/components/home/CategoryCarousel'
+import { CategoryTile } from '@/components/home/CategoryTile'
 import { ArrowRight, FileDown, Smartphone, Users } from 'lucide-react'
 import { HeroSection } from '@/components/home/HeroSection'
 import { PopularQuizzes } from '@/components/home/PopularQuizzes'
@@ -12,8 +14,7 @@ import { getCategoriesWithCounts, getFeaturedCards } from '@/lib/quiz/catalog'
 import { getAllPosts } from '@/lib/api'
 import { SITE } from '@/lib/site'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
-import { testsLabel } from '@/lib/utils/pluralize'
-import { formatDate } from '@/lib/utils'
+import { formatDate, formatDescription } from '@/lib/utils'
 
 const TITLE = 'Психологические тесты онлайн бесплатно с расшифровкой'
 const DESCRIPTION =
@@ -54,21 +55,21 @@ const FEATURES = [
 		icon: Smartphone,
 		pattern: 0,
 		title: 'Один вопрос на экран',
-		text: 'Крупные варианты, удобно отвечать с телефона. Прогресс сохраняется, даже если закрыть вкладку.',
+		text: 'Крупные варианты, удобно отвечать с телефона. Прогресс сохраняется, даже если закрыть вкладку',
 		tags: ['Без регистрации', 'Можно вернуться назад']
 	},
 	{
 		icon: Users,
 		pattern: 1,
 		title: 'Разбор и сравнение',
-		text: 'Шкалы на диаграмме, сильные стороны, зоны роста и советы. Видно, как результат выглядит на фоне других.',
+		text: 'Шкалы на диаграмме, сильные стороны, зоны роста и советы. Видно, как результат выглядит на фоне других',
 		tags: ['Диаграммы', 'Советы']
 	},
 	{
 		icon: FileDown,
 		pattern: 4,
 		title: 'Результат остаётся у вас',
-		text: 'Скачайте разбор в PDF или отправьте ссылкой в Telegram, VK и WhatsApp.',
+		text: 'Скачайте разбор в PDF или отправьте ссылкой в Telegram, VK и WhatsApp',
 		tags: ['PDF', 'Своя ссылка']
 	}
 ]
@@ -96,13 +97,30 @@ export default function HomePage() {
 			/>
 			<HeroSection />
 
+			<section className='container pt-10 sm:pt-12' aria-labelledby='categories-title'>
+				<h2 id='categories-title' className={`${H2} pr-24 max-sm:text-2xl`}>
+					Тесты по темам
+				</h2>
+				<CategoryCarousel
+					tiles={categories.map(({ id, short }) => (
+						<CategoryTile
+							key={id}
+							href={`/tests/category/${id}`}
+							label={short}
+							color={CATEGORY_UI[id].color}
+							figure={CATEGORY_UI[id].figure}
+						/>
+					))}
+				/>
+			</section>
+
 			<section className='container overflow-hidden py-12 sm:py-16' aria-labelledby='popular-title'>
 				<div className='mb-8 text-center'>
 					<h2 id='popular-title' className={H2}>
 						С чего начать
 					</h2>
 					<p className='mx-auto mt-4 max-w-2xl text-muted-foreground sm:text-lg'>
-						Восемь тестов на разные темы: о характере, стрессе, отношениях и деньгах.
+						Восемь тестов на разные темы: о характере, стрессе, отношениях и деньгах
 					</p>
 				</div>
 				<PopularQuizzes cards={getFeaturedCards(8)} />
@@ -112,37 +130,6 @@ export default function HomePage() {
 						<ArrowRight className='h-4 w-4' aria-hidden='true' />
 					</Link>
 				</div>
-			</section>
-
-			<section className='container py-12 sm:py-16' aria-labelledby='categories-title'>
-				<h2 id='categories-title' className={`${H2} text-center`}>
-					Темы
-				</h2>
-				<ul className='mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
-					{categories.map(c => {
-						const { icon: Icon, color } = CATEGORY_UI[c.id]
-						return (
-							<li key={c.id}>
-								<Link
-									href={`/tests/category/${c.id}`}
-									className='group flex h-full items-center gap-4 rounded-2xl border bg-card p-4 transition-colors [corner-shape:squircle] hover:bg-primary/20'
-								>
-									<span
-										aria-hidden='true'
-										style={{ backgroundColor: color }}
-										className='grid h-12 w-12 shrink-0 place-items-center rounded-xl border text-neutral-950 [corner-shape:squircle]'
-									>
-										<Icon className='h-6 w-6' />
-									</span>
-									<span>
-										<span className='block font-heading leading-tight font-semibold group-hover:underline group-hover:decoration-primary group-hover:decoration-[3px] group-hover:underline-offset-4'>{c.title}</span>
-										<span className='mt-1 block text-xs text-muted-foreground'>{testsLabel(c.count)}</span>
-									</span>
-								</Link>
-							</li>
-						)
-					})}
-				</ul>
 			</section>
 
 			<section
@@ -190,13 +177,13 @@ export default function HomePage() {
 								href={`/blog/${p.slug}`}
 								className='group flex flex-col overflow-hidden rounded-3xl border bg-card transition-colors hover:bg-primary/20'
 							>
-								<PostCover post={p} className='h-44 border-b' />
+								<PostCover src={p.coverImage} className='border-b' />
 								<div className='p-6'>
 								<time className='text-xs text-muted-foreground' dateTime={p.date}>
 									{formatDate(p.date, 'ru-RU')}
 								</time>
 								<h3 className='mt-2 text-xl leading-snug text-balance group-hover:underline group-hover:decoration-primary group-hover:decoration-[3px] group-hover:underline-offset-4'>{p.title}</h3>
-								<p className='mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground'>{p.excerpt}</p>
+								<p className='mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground'>{formatDescription(p.excerpt)}</p>
 								</div>
 							</Link>
 						))}

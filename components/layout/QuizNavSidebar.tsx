@@ -1,15 +1,32 @@
 import Link from 'next/link'
-import { ChevronDown } from 'lucide-react'
+import {
+	SidebarGroup,
+	SidebarGroupContent,
+	SidebarGroupLabel
+} from '@/components/gooseui/sidebar-group'
+import styles from './QuizNavSidebar.module.css'
 import { getCardsByCategory, getCategoriesWithCounts } from '@/lib/quiz/catalog'
 import type { CategoryId } from '@/lib/quiz/categories'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { cn } from '@/lib/utils'
 
 /** Левый сайдбар страницы теста: все разделы, раскрыт текущий. Без скриптов, на <details> */
-export function QuizNavSidebar({ category, slug }: { category: CategoryId; slug: string }) {
+export function QuizNavSidebar({
+	category,
+	slug
+}: {
+	category: CategoryId
+	slug: string
+}) {
 	return (
-		<nav aria-label='Все тесты по разделам' className='rounded-3xl border bg-card p-3'>
-			<Link href='/tests' className='block px-2 pt-1 pb-2 font-heading font-semibold hover:underline'>
+		<nav
+			aria-label='Все тесты по разделам'
+			className='rounded-3xl border bg-card p-3'
+		>
+			<Link
+				href='/tests'
+				className='block px-2 pt-1 pb-2 font-heading font-semibold hover:underline'
+			>
 				Все тесты
 			</Link>
 			<ul className='space-y-1'>
@@ -17,41 +34,52 @@ export function QuizNavSidebar({ category, slug }: { category: CategoryId; slug:
 					const { icon: Icon, color } = CATEGORY_UI[c.id]
 					return (
 						<li key={c.id}>
-							<details open={c.id === category} className='group/cat'>
-								<summary className='flex cursor-pointer list-none items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm font-medium transition-colors hover:bg-muted [&::-webkit-details-marker]:hidden'>
-									<span
-										aria-hidden='true'
-										style={{ backgroundColor: color }}
-										className='grid h-7 w-7 shrink-0 place-items-center rounded-lg border text-neutral-950 dark:border-transparent'
-									>
-										<Icon className='h-4 w-4' />
+							<SidebarGroup
+								defaultOpen={c.id === category}
+								className={cn(styles.group, 'block p-0')}
+							>
+								<SidebarGroupLabel className='h-auto gap-2.5 rounded-xl py-1.5 text-sm text-foreground transition-colors hover:bg-muted focus-visible:ring-ring [&::-webkit-details-marker]:hidden'>
+									<span className='flex items-center gap-2.5'>
+										<span
+											aria-hidden='true'
+											style={{ backgroundColor: color }}
+											className='grid h-7 w-7 shrink-0 place-items-center rounded-lg border text-neutral-950 dark:border-transparent'
+										>
+											<Icon className='h-4 w-4' />
+										</span>
+										<span className='min-w-0 flex-1'>{c.short}</span>
+										<span className='text-xs text-muted-foreground'>
+											{c.count}
+										</span>
 									</span>
-									<span className='min-w-0 flex-1'>{c.short}</span>
-									<span className='text-xs text-muted-foreground'>{c.count}</span>
-									<ChevronDown
-										aria-hidden='true'
-										className='h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open/cat:rotate-180'
-									/>
-								</summary>
-								<ul className='my-1 ml-5 border-l border-foreground/15 pl-2'>
-									{getCardsByCategory(c.id).map(q => (
-										<li key={q.slug}>
-											<Link
-												href={`/tests/${q.slug}`}
-												prefetch={false}
-												aria-current={q.slug === slug ? 'page' : undefined}
-												style={q.slug === slug ? { backgroundColor: color } : undefined}
-												className={cn(
-													'block rounded-lg px-2.5 py-1.5 text-sm leading-snug transition-colors',
-													q.slug === slug ? 'font-medium text-neutral-950' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-												)}
-											>
-												{menuTitle(q.slug, q.title)}
-											</Link>
-										</li>
-									))}
-								</ul>
-							</details>
+								</SidebarGroupLabel>
+								<SidebarGroupContent className='flow-root'>
+									<ul className='mt-1 ml-5 border-l border-foreground/15 pl-2'>
+										{getCardsByCategory(c.id).map(q => (
+											<li key={q.slug}>
+												<Link
+													href={`/tests/${q.slug}`}
+													prefetch={false}
+													aria-current={q.slug === slug ? 'page' : undefined}
+													style={
+														q.slug === slug
+															? { backgroundColor: color }
+															: undefined
+													}
+													className={cn(
+														'block rounded-lg px-2.5 py-1.5 text-sm leading-snug transition-colors',
+														q.slug === slug
+															? 'font-medium text-neutral-950'
+															: 'text-muted-foreground hover:bg-muted hover:text-foreground'
+													)}
+												>
+													{menuTitle(q.slug, q.title)}
+												</Link>
+											</li>
+										))}
+									</ul>
+								</SidebarGroupContent>
+							</SidebarGroup>
 						</li>
 					)
 				})}

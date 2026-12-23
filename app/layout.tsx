@@ -17,9 +17,15 @@ import {
 	montserrat,
 	montserratAlternates
 } from '@/lib/fonts/fonts'
+import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { PageTransition } from '@/components/layout/PageTransition'
 import { ChromeHeightVar } from '@/components/layout/ChromeHeightVar'
 import { SITE } from '@/lib/site'
+
+// Акцент раздела также нужен кнопкам вне main, включая кнопку прокрутки.
+const categoryColors = Object.entries(CATEGORY_UI)
+	.map(([id, { color }]) => `body:has([data-page-accent="${id}"]) { --color-primary: ${color}; }`)
+	.join('\n')
 
 const TITLE = 'SkillQuiz: психологические тесты онлайн с разбором результата'
 
@@ -97,7 +103,7 @@ export default function RootLayout({
 			lang='ru'
 			data-scroll-behavior='smooth'
 			className={cn(
-				'scroll-smooth scroll-pt-20',
+				'motion-safe:scroll-smooth scroll-pt-20',
 				interFont.variable,
 				onestFont.variable,
 				montserrat.variable,
@@ -105,6 +111,9 @@ export default function RootLayout({
 			)}
 			suppressHydrationWarning
 		>
+			<head>
+				<style>{categoryColors}</style>
+			</head>
 			<body className='flex min-h-dvh flex-col bg-background font-sans antialiased'>
 				<ThemeProvider
 					attribute='class'
