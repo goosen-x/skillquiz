@@ -16,7 +16,7 @@ export function HeroSection() {
 	const quizzes = getAllQuizzes()
 	return (
 		<section className='p-4 sm:p-6 lg:px-8'>
-			<div className='relative isolate flex min-h-[36.25rem] flex-col overflow-hidden bg-[#FFBE00] dark:bg-[#161616] rounded-3xl md:min-h-[38.75rem]'>
+			<div className='relative isolate flex min-h-[36.25rem] flex-col overflow-hidden border bg-[#FFBE00] dark:bg-[#161616] rounded-3xl md:min-h-[38.75rem]'>
 				<HeroPattern />
 				<picture
 					aria-hidden='true'

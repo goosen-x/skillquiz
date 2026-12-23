@@ -1,14 +1,18 @@
-import type { ReactNode } from 'react'
+'use client'
+
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { ArrowLeft, Check, FileDown, MousePointer2, RotateCcw } from 'lucide-react'
+import { TelegramIcon, VkIcon, WhatsappIcon } from '@/components/ui/social-icons'
 import { BRAND_YELLOW, CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { cn } from '@/lib/utils'
+import styles from './HowItWorks.module.css'
 
 const LILAC = CATEGORY_UI.personality.color
 const SKY = CATEGORY_UI.emotions.color
 const MINT = CATEGORY_UI.thinking.color
 
-/** Экран вопроса, как в самом тесте */
-function QuestionScreen() {
+/** Экран вопроса, как в самом тесте. При наведении курсор выбирает следующий ответ */
+function QuestionScreen({ active }: { active: boolean }) {
 	const options = ['Сразу вливаюсь в разговор', 'Сначала присматриваюсь', 'Жду, пока подойдут ко мне', 'Ищу знакомых']
 	return (
 		<div className='mx-auto flex h-full w-full max-w-md flex-col rounded-t-3xl border border-b-0 border-neutral-950 bg-white p-5 sm:p-7'>
@@ -24,22 +28,34 @@ function QuestionScreen() {
 			</p>
 			<div className='mt-5 mb-6 grid gap-2.5'>
 				{options.map((option, i) => {
-					const selected = i === 1
+					const selected = i === (active ? 2 : 1)
 					return (
 						<div
 							key={option}
-							className='relative flex items-center gap-3 rounded-[var(--radius)] border border-neutral-950 bg-white px-4 py-2.5 text-sm sm:text-base'
-							style={selected ? { backgroundColor: `color-mix(in srgb, ${LILAC} 40%, white)` } : undefined}
+							className={cn(
+								'relative flex items-center gap-3 rounded-[var(--radius)] border border-neutral-950 px-4 py-2.5 text-sm sm:text-base',
+								styles.option
+							)}
+							style={{ backgroundColor: selected ? `color-mix(in srgb, ${LILAC} 40%, white)` : '#fff' }}
 						>
 							<span
-								className='grid size-7 shrink-0 place-items-center rounded-full border border-neutral-950 text-xs font-bold'
-								style={selected ? { backgroundColor: LILAC } : undefined}
+								className={cn(
+									'grid size-7 shrink-0 place-items-center rounded-full border border-neutral-950 text-xs font-bold *:[grid-area:1/1]',
+									styles.option
+								)}
+								style={{ backgroundColor: selected ? LILAC : '#fff' }}
 							>
-								{selected ? <Check className='size-4' /> : i + 1}
+								<Check className={cn('size-4', styles.mark, !selected && 'scale-50 opacity-0')} />
+								<span className={cn(styles.mark, selected && 'scale-50 opacity-0')}>{i + 1}</span>
 							</span>
 							{option}
-							{selected && (
-								<MousePointer2 className='absolute right-5 -bottom-4 z-10 size-8 fill-white' strokeWidth={1.75} />
+							{i === 1 && (
+								<span className={cn('absolute inset-0 z-10', styles.pointer, active && styles.pointerNext)}>
+									<MousePointer2
+										className={cn('absolute right-5 -bottom-4 size-8 fill-white', active && styles.press)}
+										strokeWidth={1.75}
+									/>
+								</span>
 							)}
 						</div>
 					)
@@ -71,12 +87,45 @@ const CY = 104
 const R = 72
 const at = (i: number, k: number) => {
 	const a = -Math.PI / 2 + (i * 2 * Math.PI) / SCALES.length
-	return [Math.round(CX + Math.cos(a) * R * k), Math.round(CY + Math.sin(a) * R * k)]
+	const round = (n: number) => Math.round(n * 10) / 10
+	return [round(CX + Math.cos(a) * R * k), round(CY + Math.sin(a) * R * k)]
 }
+// При наведении диаграмма перетекает в результат другого человека
+const OTHER = [0.52, 0.9, 0.46, 0.84, 0.6]
+
+/** Плавно ведёт число от 0 к 1 и обратно, с лёгким перелётом */
+function useSpring(active: boolean) {
+	const [value, setValue] = useState(0)
+	const state = useRef({ x: 0, v: 0 })
+	useEffect(() => {
+		const goal = active ? 1 : 0
+		const s = state.current
+		if (s.x === goal && s.v === 0) return
+		let last = performance.now()
+		let raf = requestAnimationFrame(function tick(now) {
+			for (let dt = Math.min((now - last) / 1000, 0.05); dt > 0; dt -= 1 / 120) {
+				const step = Math.min(dt, 1 / 120)
+				s.v += ((goal - s.x) * 120 - s.v * 14) * step
+				s.x += s.v * step
+			}
+			last = now
+			if (Math.abs(goal - s.x) < 0.001 && Math.abs(s.v) < 0.01) {
+				s.x = goal
+				s.v = 0
+			} else raf = requestAnimationFrame(tick)
+			setValue(s.x)
+		})
+		return () => cancelAnimationFrame(raf)
+	}, [active])
+	return value
+}
+
 const shape = (value: (i: number) => number) => SCALES.map((_, i) => at(i, value(i)).join(',')).join(' ')
 
 /** Диаграмма результата: ваши шкалы поверх средних */
-function ResultChart() {
+function ResultChart({ active }: { active: boolean }) {
+	const t = useSpring(active)
+	const you = (i: number) => SCALES[i].you + (OTHER[i] - SCALES[i].you) * t
 	return (
 		<div className='w-full max-w-72 rounded-3xl border border-neutral-950 bg-white p-4'>
 			<svg viewBox='-10 0 280 196' className='block w-full'>
@@ -86,10 +135,10 @@ function ResultChart() {
 				{SCALES.map((s, i) => (
 					<line key={s.label} x1={CX} y1={CY} x2={at(i, 1)[0]} y2={at(i, 1)[1]} stroke='#0a0a0a' strokeOpacity='.18' />
 				))}
-				<polygon points={shape(i => SCALES[i].you)} fill={SKY} fillOpacity='.8' stroke='#0a0a0a' strokeWidth='2.5' strokeLinejoin='round' />
+				<polygon points={shape(you)} fill={SKY} fillOpacity='.8' stroke='#0a0a0a' strokeWidth='2.5' strokeLinejoin='round' />
 				<polygon points={shape(i => SCALES[i].avg)} fill='none' stroke='#0a0a0a' strokeWidth='1.5' strokeDasharray='4 4' strokeLinejoin='round' />
 				{SCALES.map((s, i) => {
-					const [x, y] = at(i, s.you)
+					const [x, y] = at(i, you(i))
 					return <circle key={s.label} cx={x} cy={y} r='4' fill='#0a0a0a' />
 				})}
 				{SCALES.map((s, i) => {
@@ -122,11 +171,20 @@ function ResultChart() {
 }
 
 /** Лист PDF и кнопки «Поделиться», как под результатом */
-function SaveAndShare() {
-	const chip = 'flex items-center gap-1.5 rounded-[var(--radius)] border border-neutral-950 bg-white px-3 py-1.5'
+function SaveAndShare({ active }: { active: boolean }) {
+	const chip = cn(
+		'flex items-center gap-1.5 rounded-[var(--radius)] border border-neutral-950 bg-white px-2.5 py-1.5',
+		active && styles.hop
+	)
+	const delay = (i: number) => ({ animationDelay: `${i * 80}ms` })
 	return (
 		<div className='relative h-60 w-full max-w-72'>
-			<div className='absolute top-1 left-2 h-56 w-42 -rotate-4 rounded-2xl border border-neutral-950 bg-white p-4'>
+			<div className={cn(
+					'absolute top-1 left-1 h-56 w-40 rounded-2xl border border-neutral-950 bg-white p-4',
+					styles.sheet,
+					active && styles.sheetLift
+				)}
+			>
 				<div className='flex items-center justify-between'>
 					<span className='rounded-md bg-neutral-950 px-2 py-0.5 text-[0.6875rem] font-bold text-white'>PDF</span>
 					<span className='size-6 rounded-full border border-neutral-950' style={{ backgroundColor: MINT }} />
@@ -146,10 +204,19 @@ function SaveAndShare() {
 				</div>
 			</div>
 			<div className='absolute right-0 bottom-3 grid justify-items-end gap-2 text-sm font-semibold'>
-				<span className={chip}>Telegram</span>
-				<span className={chip}>VK</span>
-				<span className={chip}>WhatsApp</span>
-				<span className={chip} style={{ backgroundColor: BRAND_YELLOW }}>
+				<span className={chip} style={delay(0)}>
+					<TelegramIcon className='size-4' />
+					Telegram
+				</span>
+				<span className={chip} style={delay(1)}>
+					<VkIcon className='size-4' />
+					VK
+				</span>
+				<span className={chip} style={delay(2)}>
+					<WhatsappIcon className='size-4' />
+					WhatsApp
+				</span>
+				<span className={chip} style={{ backgroundColor: BRAND_YELLOW, ...delay(3) }}>
 					<FileDown className='size-4' />
 					Скачать PDF
 				</span>
@@ -163,18 +230,28 @@ function Step({ title, text, color, className, children }: {
 	text: string
 	color: string
 	className?: string
-	children: ReactNode
+	children: (active: boolean) => ReactNode
 }) {
+	const [active, setActive] = useState(false)
+	const mouse = (on: boolean) => (e: PointerEvent) => {
+		if (e.pointerType !== 'touch' && !matchMedia('(prefers-reduced-motion: reduce)').matches) setActive(on)
+	}
 	return (
 		<li
+			onPointerEnter={mouse(true)}
+			onPointerLeave={mouse(false)}
+			// На телефоне наведения нет: касание включает и выключает анимацию
+			onPointerUp={e => {
+				if (e.pointerType === 'touch' && !matchMedia('(prefers-reduced-motion: reduce)').matches) setActive(a => !a)
+			}}
 			style={{ backgroundColor: color }}
-			className={cn('flex flex-col gap-7 overflow-hidden rounded-3xl p-6 text-neutral-950 sm:p-8', className)}
+			className={cn('flex flex-col gap-7 overflow-hidden rounded-3xl border border-neutral-950 p-6 text-neutral-950 sm:p-8', className)}
 		>
 			<div>
 				<h3 className='text-2xl'>{title}</h3>
 				<p className='mt-2 max-w-md leading-relaxed'>{text}</p>
 			</div>
-			{children}
+			{children(active)}
 		</li>
 	)
 }
@@ -191,9 +268,11 @@ export function HowItWorks() {
 				color={LILAC}
 				className='pb-0 sm:pb-0 lg:col-span-2 lg:flex-row lg:justify-between xl:col-span-1 xl:row-span-2 xl:flex-col'
 			>
-				<div aria-hidden='true' className='flex-1 lg:max-w-md xl:max-w-none'>
-					<QuestionScreen />
-				</div>
+				{active => (
+					<div aria-hidden='true' className='flex-1 lg:max-w-md xl:max-w-none'>
+						<QuestionScreen active={active} />
+					</div>
+				)}
 			</Step>
 			<Step
 				title='Изучите разбор'
@@ -201,9 +280,11 @@ export function HowItWorks() {
 				color={SKY}
 				className={ROW}
 			>
-				<div aria-hidden='true' className={SIDE}>
-					<ResultChart />
-				</div>
+				{active => (
+					<div aria-hidden='true' className={SIDE}>
+						<ResultChart active={active} />
+					</div>
+				)}
 			</Step>
 			<Step
 				title='Сохраните результат'
@@ -211,9 +292,11 @@ export function HowItWorks() {
 				color={MINT}
 				className={ROW}
 			>
-				<div aria-hidden='true' className={SIDE}>
-					<SaveAndShare />
-				</div>
+				{active => (
+					<div aria-hidden='true' className={SIDE}>
+						<SaveAndShare active={active} />
+					</div>
+				)}
 			</Step>
 		</ol>
 	)

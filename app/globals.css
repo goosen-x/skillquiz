@@ -374,7 +374,7 @@ body:has([data-page-accent]) [data-quiz-cta] {
 
 [data-sonner-toast] {
 	background: hsl(var(--card)) !important;
-	border: 1px solid hsl(var(--border)) !important;
+	border: 2px solid hsl(var(--border)) !important;
 }
 
 [data-sonner-toast] [data-content] {

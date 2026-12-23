@@ -113,8 +113,8 @@ export function BlogListing({
 							type='button'
 							aria-pressed={category === id}
 							onClick={() => selectCategory(id)}
-							style={{ backgroundColor: color }}
-							className='h-10 border border-transparent px-2 text-neutral-950 shadow-none aria-pressed:border-neutral-950 xl:h-12 xl:px-3 dark:aria-pressed:outline-2 dark:aria-pressed:outline-foreground'
+							style={category === id ? undefined : { backgroundColor: color }}
+							className='h-10 border border-neutral-950 px-2 text-neutral-950 shadow-none aria-pressed:bg-neutral-950 aria-pressed:text-white xl:h-12 xl:px-3 dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-neutral-950'
 						>
 							{label}
 							{count > 0 && <span className='text-xs opacity-70'>{count}</span>}

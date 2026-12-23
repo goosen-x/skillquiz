@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
+import { ICON_BUTTON, ICON_BUTTON_HOVER } from '@/components/ui/icon-button'
 import { cn } from '@/lib/utils'
 
 // Отступ кнопки от правого нижнего угла и зазор до плашки GooseLabs.
 const EDGE = 16
-const SIZE = 44
+const SIZE = 40
 const CLEARANCE = 8
 
 export function ScrollToTop() {
@@ -60,7 +61,9 @@ export function ScrollToTop() {
 			data-scroll-top
 			onClick={scrollToTop}
 			className={cn(
-				'control-hover fixed bottom-4 right-4 z-50 grid size-11 cursor-pointer place-items-center rounded-[var(--radius)] border border-border bg-primary text-primary-foreground transition-[--control-hover-opacity,opacity,transform] duration-[180ms,300ms,300ms] motion-reduce:transition-none',
+				ICON_BUTTON,
+				ICON_BUTTON_HOVER,
+				'fixed right-4 bottom-4 z-50 transition-[background-color,color,opacity,transform] duration-[200ms,200ms,300ms,300ms]',
 				!isVisible && 'pointer-events-none'
 			)}
 			style={{
@@ -69,7 +72,7 @@ export function ScrollToTop() {
 			}}
 			aria-label='Наверх'
 		>
-			<ArrowUp className='size-5' aria-hidden='true' />
+			<ArrowUp aria-hidden='true' />
 		</button>
 	)
 }

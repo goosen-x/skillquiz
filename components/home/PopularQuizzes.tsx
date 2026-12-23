@@ -18,20 +18,28 @@ export function PopularQuizzes({ cards }: { cards: Card[] }) {
 				href={`/tests/${main.slug}`}
 				prefetch={false}
 				style={{ backgroundColor: ui.color }}
-				className='control-hover group relative flex min-h-96 flex-col justify-end overflow-hidden rounded-3xl border border-neutral-950 p-6 pt-56 text-neutral-950 sm:p-9 sm:pt-56'
+				className='control-hover group relative flex min-h-[36rem] flex-col justify-end overflow-hidden rounded-3xl border border-neutral-950 p-6 text-neutral-950 sm:p-9'
 			>
-				<Image
-					src={`/images/figures/${ui.figure}-still.webp`}
-					alt=''
-					width={288}
-					height={288}
-					unoptimized
-					className='absolute -top-6 -right-6 size-60 sm:size-72'
-				/>
+				{/* Цепь пересекает карточку по диагонали. AVIF с анимацией, остальным браузерам кадр */}
+				<picture
+					aria-hidden='true'
+					className='pointer-events-none absolute top-[23%] left-1/2 w-[132%] -translate-1/2 rotate-[26deg]'
+				>
+					<source media='(prefers-reduced-motion: reduce)' srcSet='/images/figures/chain-long-still.webp' />
+					<source type='image/avif' srcSet='/images/figures/chain-long.avif' />
+					<Image
+						src='/images/figures/chain-long-still.webp'
+						alt=''
+						width={1200}
+						height={408}
+						unoptimized
+						className='h-auto w-full max-w-none'
+					/>
+				</picture>
 				<span className='relative max-w-md font-heading text-2xl leading-tight font-bold text-balance sm:text-3xl'>
 					{main.title}
 				</span>
-				<span className='relative mt-3 line-clamp-3 max-w-md leading-relaxed'>
+				<span className='relative mt-3 line-clamp-2 max-w-md leading-relaxed'>
 					{formatDescription(main.summary)}
 				</span>
 				<span className='relative mt-6 flex flex-wrap items-center gap-x-5 gap-y-3'>
@@ -58,7 +66,7 @@ export function PopularQuizzes({ cards }: { cards: Card[] }) {
 								className='control-hover flex h-full items-center gap-4 px-4 py-4 -outline-offset-4 sm:px-6'
 							>
 								<span
-									className='grid size-12 shrink-0 place-items-center rounded-2xl text-neutral-950'
+									className='grid size-12 shrink-0 place-items-center rounded-2xl border border-neutral-950 text-neutral-950'
 									style={{ backgroundColor: color }}
 								>
 									<Icon className='size-6' aria-hidden='true' />

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Check, Copy, FileDown, Loader2, RotateCcw, Share2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/gooseui/button'
+import { TelegramIcon, VkIcon, WhatsappIcon } from '@/components/ui/social-icons'
 import type { QuizResult } from '@/lib/quiz/blocks'
 import { reachGoal } from '@/lib/analytics/goals'
 import { getClientStats } from '@/lib/quiz/client-stats'
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const iconBtn =
-	'h-11 border bg-primary/15 px-4 text-sm font-semibold text-ink'
+	'h-11 border bg-card px-4 text-sm font-semibold text-ink'
 
 export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 	const [pdfBusy, setPdfBusy] = useState(false)
@@ -72,9 +73,9 @@ export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 
 	const enc = encodeURIComponent
 	const links = [
-		{ id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${enc(url)}&text=${enc(shareText)}` },
-		{ id: 'vk', label: 'VK', href: `https://vk.com/share.php?url=${enc(url)}&title=${enc(shareText)}` },
-		{ id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/?text=${enc(`${shareText} ${url}`)}` }
+		{ id: 'telegram', label: 'Telegram', Icon: TelegramIcon, href: `https://t.me/share/url?url=${enc(url)}&text=${enc(shareText)}` },
+		{ id: 'vk', label: 'VK', Icon: VkIcon, href: `https://vk.com/share.php?url=${enc(url)}&title=${enc(shareText)}` },
+		{ id: 'whatsapp', label: 'WhatsApp', Icon: WhatsappIcon, href: `https://wa.me/?text=${enc(`${shareText} ${url}`)}` }
 	]
 
 	return (
@@ -102,6 +103,7 @@ export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 							onClick={() => shared(l.id)}
 							data-testid={`share-${l.id}`}
 						>
+							<l.Icon className='size-4' />
 							{l.label}
 						</a>
 					</Button>

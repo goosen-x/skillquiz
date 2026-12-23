@@ -89,7 +89,7 @@ export function GooseLabsCredit({
 				data-gooselabs-credit
 				target='_blank'
 				rel='noopener'
-				className='glc inline-flex cursor-pointer flex-col items-start gap-1 rounded-xl border border-neutral-200 bg-white px-4 py-1.5 leading-tight text-neutral-500'
+				className='glc inline-flex cursor-pointer flex-col items-start gap-1 rounded-xl border border-neutral-950 bg-white px-4 py-1.5 leading-tight text-neutral-500'
 			>
 				<span
 					className='glc-caption whitespace-nowrap'

@@ -294,7 +294,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 			<QuizProgress value={progress} aria-label='Прогресс теста' className='mt-3 h-3.5 border bg-card' />
 
 			{resumed && index > 0 && (
-				<p className='mt-4 rounded-xl bg-primary/25 px-3 py-2 text-sm text-ink'>
+				<p className='mt-4 rounded-xl border bg-primary/25 px-3 py-2 text-sm text-ink'>
 					Продолжаем с того места, где вы остановились.{' '}
 					<button type='button' className='cursor-pointer font-semibold underline underline-offset-2' onClick={start}>
 						Начать заново
