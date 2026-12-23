@@ -132,6 +132,30 @@ export default async function QuizPage({ params }: Props) {
 						</p>
 					</section>
 
+					{quiz.kind === 'typology' && (
+						<section className='mt-10' aria-labelledby='types'>
+							<h2 id='types' className='text-2xl sm:text-3xl'>
+								{quiz.typesTitle ?? 'Какие бывают результаты'}
+							</h2>
+							<div className='mt-6 space-y-8'>
+								{Object.entries(quiz.types).map(([id, type]) => (
+									<div key={id}>
+										<h3 className='text-xl'>{type.title}</h3>
+										<p className='mt-1 text-muted-foreground'>{type.tagline}</p>
+										<p className='mt-3 text-[1.0625rem] leading-relaxed'>
+											{type.description[0]}
+										</p>
+										<ul className='mt-3 list-disc space-y-1 pl-5 leading-relaxed'>
+											{type.traits.map(trait => (
+												<li key={trait}>{trait}</li>
+											))}
+										</ul>
+									</div>
+								))}
+							</div>
+						</section>
+					)}
+
 					<section className='mt-10' aria-labelledby='faq'>
 						<h2 id='faq' className='text-2xl sm:text-3xl'>
 							Вопросы о тесте

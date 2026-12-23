@@ -335,6 +335,8 @@ export interface TypologyQuiz<T extends string = string> extends QuizMeta {
 	disclaimer: DisclaimerKind
 	/** Как называть итог: «Ваш темперамент» */
 	typeLabel: string
+	/** Заголовок раздела со всеми типами на странице теста: «Четыре темперамента» */
+	typesTitle?: string
 	types: Record<T, TypeDef>
 	questions: PointsQuestion<T>[]
 	/**

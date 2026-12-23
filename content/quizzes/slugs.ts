@@ -3,6 +3,7 @@ export const PLANNED_SLUGS = [
 	// личность
 	'personality-type',
 	'temperament',
+	'eysenck',
 	'introvert-extrovert',
 	// эмоции
 	'stress-level',
