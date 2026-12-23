@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Clock } from 'lucide-react'
 import type { QuizCard as Card } from '@/lib/quiz/catalog'
@@ -6,6 +5,7 @@ import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
 import { questionsLabel } from '@/lib/utils/pluralize'
 import { formatDescription } from '@/lib/utils'
+import { Chain } from './Chain'
 
 /** Один главный тест крупно и короткий список остальных */
 export function PopularQuizzes({ cards }: { cards: Card[] }) {
@@ -20,22 +20,8 @@ export function PopularQuizzes({ cards }: { cards: Card[] }) {
 				style={{ backgroundColor: ui.color }}
 				className='control-hover group relative flex min-h-[36rem] flex-col justify-end overflow-hidden rounded-3xl border border-neutral-950 p-6 text-neutral-950 sm:p-9'
 			>
-				{/* Цепь пересекает карточку по диагонали. AVIF с анимацией, остальным браузерам кадр */}
-				<picture
-					aria-hidden='true'
-					className='pointer-events-none absolute top-[23%] left-1/2 w-[132%] -translate-1/2 rotate-[26deg]'
-				>
-					<source media='(prefers-reduced-motion: reduce)' srcSet='/images/figures/chain-long-still.webp' />
-					<source type='image/avif' srcSet='/images/figures/chain-long.avif' />
-					<Image
-						src='/images/figures/chain-long-still.webp'
-						alt=''
-						width={1200}
-						height={408}
-						unoptimized
-						className='h-auto w-full max-w-none'
-					/>
-				</picture>
+				{/* Цепь пересекает карточку по диагонали */}
+				<Chain className='absolute top-[23%] left-1/2 w-[132%] -translate-1/2 rotate-[26deg]' />
 				<span className='relative max-w-md font-heading text-2xl leading-tight font-bold text-balance sm:text-3xl'>
 					{main.title}
 				</span>
