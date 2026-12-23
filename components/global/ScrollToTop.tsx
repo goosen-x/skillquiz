@@ -60,16 +60,16 @@ export function ScrollToTop() {
 			data-scroll-top
 			onClick={scrollToTop}
 			className={cn(
-				'control-hover fixed bottom-4 right-4 z-50 cursor-pointer p-3 rounded-full bg-primary text-primary-foreground shadow-lg transition-[--control-hover-opacity,opacity,transform] duration-[180ms,300ms,300ms] motion-reduce:transition-none focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2',
+				'control-hover fixed bottom-4 right-4 z-50 grid size-11 cursor-pointer place-items-center rounded-[var(--radius)] border border-border bg-primary text-primary-foreground transition-[--control-hover-opacity,opacity,transform] duration-[180ms,300ms,300ms] motion-reduce:transition-none',
 				!isVisible && 'pointer-events-none'
 			)}
 			style={{
 				opacity: isVisible ? 1 : 0,
 				transform: `translateY(${isVisible ? -lift : 40}px)`
 			}}
-			aria-label='Scroll to top'
+			aria-label='Наверх'
 		>
-			<ArrowUp className='w-5 h-5' />
+			<ArrowUp className='size-5' aria-hidden='true' />
 		</button>
 	)
 }
