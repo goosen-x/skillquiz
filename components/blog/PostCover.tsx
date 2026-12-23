@@ -1,21 +1,25 @@
 import Image from 'next/image'
 import { BookOpen } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { Badge } from '@/components/gooseui/badge'
+import { cn, formatDate } from '@/lib/utils'
 
 type Props = {
 	src?: string
 	className?: string
 	sizes?: string
+	date?: string
+	category?: { label: string; color: string }
 }
 
 export function PostCover({
 	src,
 	className,
+	date,
+	category,
 	sizes = '(min-width: 80rem) 28rem, (min-width: 48rem) 45vw, 100vw'
 }: Props) {
 	return (
 		<div
-			aria-hidden='true'
 			className={cn(
 				'relative grid aspect-video w-full shrink-0 place-items-center overflow-hidden bg-muted',
 				className
@@ -24,7 +28,27 @@ export function PostCover({
 			{src ? (
 				<Image src={src} alt='' fill sizes={sizes} className='object-cover' />
 			) : (
-				<BookOpen className='size-12 text-muted-foreground' />
+				<BookOpen
+					aria-hidden='true'
+					className='size-12 text-muted-foreground'
+				/>
+			)}
+			{(category || date) && (
+				<div className='absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-2'>
+					{category && (
+						<Badge
+							className='border-0 px-2.5 py-1 text-neutral-950'
+							style={{ backgroundColor: category.color }}
+						>
+							{category.label}
+						</Badge>
+					)}
+					{date && (
+						<Badge className='ms-auto border-0 bg-card px-2.5 py-1 text-card-foreground'>
+							<time dateTime={date}>{formatDate(date, 'ru-RU')}</time>
+						</Badge>
+					)}
+				</div>
 			)}
 		</div>
 	)

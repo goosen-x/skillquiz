@@ -23,7 +23,7 @@ export function MobileMenu({ categories }: Props) {
 				<button
 					type='button'
 					aria-label='Открыть меню'
-					className='flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background/60 transition-colors hover:bg-muted md:hidden'
+					className='control-hover flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius)] border border-border bg-background/60 md:hidden'
 				>
 					<Menu className='h-5 w-5 text-muted-foreground' />
 				</button>
@@ -38,8 +38,8 @@ export function MobileMenu({ categories }: Props) {
 							onClick={close}
 							aria-current={match(pathname) ? 'page' : undefined}
 							className={cn(
-								'rounded-xl px-3 py-3 text-base font-semibold transition-colors',
-								match(pathname) ? 'bg-primary/25 text-ink' : 'hover:bg-muted'
+								'control-hover cursor-pointer rounded-[var(--radius)] px-3 py-3 text-base font-semibold',
+								match(pathname) && 'bg-primary/25 text-ink'
 							)}
 						>
 							{label}
@@ -54,8 +54,8 @@ export function MobileMenu({ categories }: Props) {
 						href={`/tests/category/${c.id}`}
 						onClick={close}
 						className={cn(
-							'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
-							pathname === `/tests/category/${c.id}` ? 'bg-primary/25 text-ink' : 'hover:bg-muted'
+							'control-hover flex items-center gap-3 cursor-pointer rounded-[var(--radius)] px-3 py-2.5 text-sm font-medium',
+							pathname === `/tests/category/${c.id}` && 'bg-primary/25 text-ink'
 						)}
 					>
 						<span aria-hidden='true'>{c.emoji}</span>

@@ -166,7 +166,7 @@ export function Figure({
 					? choice.label
 					: `Проиграть вариант ${index + 1}. ${variants[index].name}`
 			}
-			className='group flex h-auto w-full flex-col items-start gap-0 rounded-3xl p-0 text-foreground hover:scale-100 hover:bg-transparent hover:text-foreground focus-visible:ring-inset active:scale-100 dark:hover:bg-transparent'
+			className='group flex h-auto w-full flex-col items-start gap-0 rounded-3xl p-0 text-foreground [--control-hover-opacity:0%] focus-visible:ring-inset'
 			onPointerEnter={e => {
 				if (
 					e.pointerType !== 'touch' &&

@@ -249,12 +249,12 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 					</ul>
 				</div>
 				<div className='mt-8 flex flex-col gap-3 sm:flex-row sm:items-center'>
-					<Button size='lg' className='h-14 w-full rounded-xl border text-base font-semibold sm:w-auto sm:px-10 sm:has-[>svg]:px-10' onClick={start} data-testid='quiz-begin'>
+					<Button size='lg' className='h-14 w-full border text-base font-semibold sm:w-auto sm:px-10 sm:has-[>svg]:px-10' onClick={start} data-testid='quiz-begin'>
 						Начать тест
 						<ArrowRight className='size-5' aria-hidden='true' />
 					</Button>
 					{lastCode && (
-						<Button asChild size='lg' variant='secondary' className='h-14 w-full rounded-xl border bg-primary/20 text-base font-semibold text-ink hover:bg-primary/30 sm:w-auto'>
+						<Button asChild size='lg' variant='secondary' className='h-14 w-full border bg-primary/20 text-base font-semibold text-ink sm:w-auto'>
 							<Link href={`/tests/${quiz.slug}/result/${lastCode}`}>Мой прошлый результат</Link>
 						</Button>
 					)}
@@ -296,7 +296,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 			{resumed && index > 0 && (
 				<p className='mt-4 rounded-xl bg-primary/25 px-3 py-2 text-sm text-ink'>
 					Продолжаем с того места, где вы остановились.{' '}
-					<button type='button' className='font-semibold underline underline-offset-2' onClick={start}>
+					<button type='button' className='cursor-pointer font-semibold underline underline-offset-2' onClick={start}>
 						Начать заново
 					</button>
 				</p>
@@ -318,10 +318,10 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 								onClick={() => choose(i)}
 								data-testid='quiz-option'
 								className={cn(
-									'group flex min-h-14 w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base leading-snug transition-all [corner-shape:squircle] active:scale-[0.99] sm:px-5',
+									'group control-hover flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-[var(--radius)] border-2 px-4 py-3 text-left text-base leading-snug sm:px-5',
 									isSelected
 										? 'border-border bg-primary/25 font-medium'
-										: 'border-border hover:bg-primary/20'
+										: 'border-border'
 								)}
 							>
 								<span
@@ -343,12 +343,12 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 			</div>
 
 			<div className='mt-6 flex items-center justify-between gap-3'>
-				<Button variant='ghost' onClick={back} className='h-11 rounded-xl px-3 font-semibold text-ink hover:bg-primary/20 hover:text-ink dark:hover:bg-primary/20' data-testid='quiz-back'>
+				<Button variant='ghost' onClick={back} className='h-11 px-3 font-semibold text-ink' data-testid='quiz-back'>
 					<ArrowLeft className='mr-1.5 h-4 w-4' aria-hidden='true' />
 					Назад
 				</Button>
 				{answers[index] !== null && pending === null ? (
-					<Button onClick={forward} className='h-11 rounded-xl border font-semibold' data-testid='quiz-forward'>
+					<Button onClick={forward} className='h-11 border font-semibold' data-testid='quiz-forward'>
 						{index === total - 1 ? 'К результату' : 'Дальше'}
 						<ArrowRight className='ml-1.5 h-4 w-4' aria-hidden='true' />
 					</Button>
@@ -356,7 +356,7 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 					<button
 						type='button'
 						onClick={start}
-						className='inline-flex items-center gap-1.5 text-sm text-ink hover:underline'
+						className='inline-flex cursor-pointer items-center gap-1.5 text-sm text-ink hover:underline'
 					>
 						<RotateCcw className='h-3.5 w-3.5' aria-hidden='true' />
 						Сначала

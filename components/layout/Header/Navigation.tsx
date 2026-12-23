@@ -17,10 +17,10 @@ export function Navigation() {
 						href={href}
 						aria-current={active ? 'page' : undefined}
 						className={cn(
-							'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors [corner-shape:squircle]',
+							'control-hover cursor-pointer rounded-[var(--radius)] px-3.5 py-2 text-sm font-medium',
 							active
 								? 'bg-primary/25 text-ink'
-								: 'text-muted-foreground hover:bg-muted hover:text-foreground'
+								: 'text-muted-foreground'
 						)}
 					>
 						{label}

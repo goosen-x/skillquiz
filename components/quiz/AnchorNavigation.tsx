@@ -41,7 +41,7 @@ export function AnchorNavigation({ items }: { items: NavigationItem[] }) {
 						<Button
 							asChild
 							variant='outline'
-							className={`${cell} h-auto w-full rounded-full border-neutral-950 bg-white transition-none hover:scale-100 hover:bg-neutral-200 hover:text-neutral-950 active:scale-100 dark:border-transparent dark:bg-neutral-700 dark:hover:bg-neutral-600 dark:hover:text-foreground`}
+							className={`${cell} h-auto w-full border-neutral-950 bg-white dark:border-transparent dark:bg-neutral-700`}
 						>
 							<Link
 								href={item.href}
@@ -56,7 +56,7 @@ export function AnchorNavigation({ items }: { items: NavigationItem[] }) {
 			</ul>
 			{current && (
 				<div data-category-marker className={styles.marker} aria-hidden='true'>
-					<div className={`${grid} ${styles.labels}`}>
+					<div className={`${grid} ${styles.labels} control-hover`}>
 						{items.map(item => (
 							<span key={item.href} className={`${cell} border-transparent`}>
 								<Label item={item} />

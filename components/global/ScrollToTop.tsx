@@ -60,7 +60,7 @@ export function ScrollToTop() {
 			data-scroll-top
 			onClick={scrollToTop}
 			className={cn(
-				'fixed bottom-4 right-4 z-50 cursor-pointer p-3 rounded-full bg-primary text-primary-foreground shadow-lg transition-[opacity,transform,scale] duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2',
+				'control-hover fixed bottom-4 right-4 z-50 cursor-pointer p-3 rounded-full bg-primary text-primary-foreground shadow-lg transition-[--control-hover-opacity,opacity,transform] duration-[180ms,300ms,300ms] motion-reduce:transition-none focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2',
 				!isVisible && 'pointer-events-none'
 			)}
 			style={{

@@ -43,7 +43,7 @@ export function CookieConsent() {
 				<div className='relative rounded-xl bg-card/95 backdrop-blur-md border shadow-lg p-4 sm:p-5'>
 					<button
 						onClick={handleDecline}
-						className='absolute top-3 right-3 p-1.5 rounded-lg hover:bg-muted transition-colors'
+						className='control-hover absolute top-3 right-3 cursor-pointer rounded-full p-1.5'
 						aria-label='Закрыть'
 					>
 						<X className='h-4 w-4' />

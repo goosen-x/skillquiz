@@ -142,7 +142,7 @@ export function Catalog({ cards }: { cards: Card[] }) {
 	return (
 		<div>
 			<div className='z-30 bg-background/95 backdrop-blur-xl sm:sticky sm:top-[var(--chrome-h,4rem)] sm:py-2'>
-				<CatalogToolbar controls={controls} />
+				<CatalogToolbar controls={controls} className={styles.catalogToolbar} />
 			</div>
 			<CatalogResults found={controls.found} view={controls.view} />
 		</div>

@@ -2,6 +2,42 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@property --control-hover-opacity {
+	syntax: '<percentage>';
+	inherits: false;
+	initial-value: 0%;
+}
+
+@layer components {
+	/* A tint based on the label keeps category and theme colors intact. */
+	.control-hover {
+		--control-hover-tint: color-mix(in srgb, currentColor var(--control-hover-opacity), transparent);
+		background-image: linear-gradient(var(--control-hover-tint), var(--control-hover-tint));
+		transition:
+			--control-hover-opacity 180ms ease-out,
+			background-color 180ms ease-out,
+			border-color 180ms ease-out,
+			opacity 180ms ease-out;
+	}
+
+	@media (hover: hover) {
+		.control-hover:hover:not(:disabled, [aria-disabled='true'], :has(:disabled)),
+		.group:hover [data-quiz-cta].control-hover {
+			--control-hover-opacity: 9%;
+		}
+	}
+
+	.control-hover:active:not(:disabled, [aria-disabled='true'], :has(:disabled)) {
+		--control-hover-opacity: 14%;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.control-hover {
+			transition: none;
+		}
+	}
+}
+
 html,
 body {
 	overscroll-behavior-y: none;
@@ -11,13 +47,6 @@ img,
 video {
 	max-width: 100%;
 	height: auto;
-}
-
-button,
-[role='button'],
-input[type='submit'],
-input[type='button'] {
-	corner-shape: squircle;
 }
 
 [data-corner='round'],

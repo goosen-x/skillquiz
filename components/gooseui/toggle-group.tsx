@@ -116,12 +116,12 @@ function ToggleGroupItem({
     <label
       className={cn(
         toggleVariants({ variant: "default", size: size ?? context.size }),
-        "relative cursor-pointer select-none min-w-0 shrink-0 has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:checked]:hover:bg-[color-mix(in_oklab,var(--color-primary)_94%,black)] dark:has-[:checked]:hover:bg-[color-mix(in_oklab,var(--color-primary)_84%,hsl(var(--foreground)))] has-[:checked]:hover:text-primary-foreground has-[:focus-visible]:ring-[0.1875rem] has-[:focus-visible]:ring-ring/50 has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50",
+        "relative cursor-pointer select-none min-w-0 shrink-0 has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:focus-visible]:ring-[0.1875rem] has-[:focus-visible]:ring-ring/50 has-[:disabled]:pointer-events-none has-[:disabled]:opacity-50",
         (size ?? context.size) === "icon" ? "w-9 px-0" : "w-auto px-3",
         (variant ?? context.variant ?? "default") === "default" &&
-          "rounded-[max(0rem,calc(var(--tg-outer,0.625rem)-var(--tg-pad,0.25rem)))] hover:bg-foreground/10 hover:text-foreground has-[:checked]:shadow-sm",
+          "rounded-[max(0rem,calc(var(--tg-outer,0.625rem)-var(--tg-pad,0.25rem)))] has-[:checked]:shadow-sm",
         (variant ?? context.variant) === "outline" &&
-          "rounded-none hover:bg-accent hover:text-accent-foreground not-first:border-l not-first:border-input",
+          "rounded-none not-first:border-l not-first:border-input",
         (variant ?? context.variant) === "ghost" &&
           context.spacing === 0 &&
           "rounded-none first:rounded-l-md last:rounded-r-md",

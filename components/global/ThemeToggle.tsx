@@ -13,7 +13,7 @@ export default function ThemeToggle() {
 			variant='ghost'
 			size='icon'
 			aria-label='Переключить тему'
-			className='size-10 rounded-xl border border-border bg-background/50 text-muted-foreground hover:bg-muted hover:text-foreground dark:hover:bg-muted motion-reduce:transition-none'
+			className='size-10 border border-border bg-background/50 text-muted-foreground'
 			onClick={() => startThemeTransition(() => {
 				setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark')
 			})}

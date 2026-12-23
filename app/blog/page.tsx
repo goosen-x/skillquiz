@@ -6,7 +6,6 @@ import { CATEGORY_IDS, CATEGORIES } from '@/lib/quiz/categories'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { BlogListing } from '@/components/blog/BlogListing'
 import { SITE } from '@/lib/site'
-import { formatDate } from '@/lib/utils'
 import { readingMinutes } from '@/lib/utils/reading'
 
 const TITLE = 'Блог о психологии, привычках и самопознании'
@@ -28,7 +27,6 @@ export default function BlogPage() {
 			excerpt,
 			coverImage,
 			date,
-			dateLabel: formatDate(date, 'ru-RU'),
 			minutes: readingMinutes(content),
 			category: getQuiz(tests[0] ?? '')?.category
 		})

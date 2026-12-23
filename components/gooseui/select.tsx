@@ -118,8 +118,7 @@ function Select({
             : undefined
         }
         className={cn(
-          "w-full min-w-0 cursor-pointer appearance-none truncate rounded-[var(--radius,0.625rem)] border border-input bg-transparent shadow-xs transition-[color,background-color,border-color,box-shadow] outline-none motion-reduce:transition-none dark:bg-input/30",
-          "enabled:hover:bg-accent",
+          "control-hover w-full min-w-0 cursor-pointer appearance-none truncate rounded-[var(--radius,0.625rem)] border border-input bg-transparent shadow-xs outline-none motion-reduce:transition-none dark:bg-input/30",
           "[&_option]:bg-popover [&_option]:text-popover-foreground [&_optgroup]:bg-popover [&_optgroup]:text-muted-foreground",
           "focus-visible:border-ring focus-visible:ring-[0.3125rem] focus-visible:ring-ring/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "aria-invalid:border-destructive aria-invalid:ring-destructive/30 aria-invalid:focus-visible:border-destructive",

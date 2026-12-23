@@ -5,25 +5,25 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-	'inline-flex items-center justify-center whitespace-nowrap rounded-xl [corner-shape:squircle] text-sm font-semibold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 transition-all duration-200 ease-out',
+	'inline-flex items-center justify-center cursor-pointer whitespace-nowrap rounded-[var(--radius)] text-sm font-semibold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
 	{
 		variants: {
 			variant: {
 				default:
-					'border bg-primary text-primary-foreground hover:-translate-y-0.5 hover:shadow-[0_4px_0_hsl(var(--border))] active:translate-y-0 active:shadow-none',
+					'control-hover border bg-primary text-primary-foreground',
 				destructive:
-					'bg-destructive text-destructive-foreground hover:bg-destructive/90 active:scale-[0.98]',
+					'control-hover bg-destructive text-destructive-foreground',
 				outline:
-					'border border-input bg-card hover:bg-primary/20 active:scale-[0.98]',
+					'control-hover border border-input bg-card',
 				secondary:
-					'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-				ghost: 'hover:bg-muted hover:text-foreground',
+					'control-hover bg-secondary text-secondary-foreground',
+				ghost: 'control-hover',
 				link: 'text-ink underline-offset-4 hover:underline font-medium'
 			},
 			size: {
 				default: 'h-10 px-5 py-2.5',
-				sm: 'h-8 rounded-lg px-3 text-xs',
-				lg: 'h-12 rounded-xl px-8 text-base',
+				sm: 'h-8 px-3 text-xs',
+				lg: 'h-12 px-8 text-base',
 				icon: 'h-10 w-10'
 			}
 		},

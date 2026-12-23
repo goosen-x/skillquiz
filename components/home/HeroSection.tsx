@@ -79,19 +79,19 @@ export function HeroSection() {
 								<Button
 									asChild
 									size='lg'
-									className='group h-auto rounded-full border border-neutral-950 bg-neutral-950 px-7 py-3 text-base font-medium text-white [corner-shape:squircle] hover:bg-neutral-800 dark:bg-primary dark:text-neutral-950 dark:hover:bg-primary/85'
+									className='h-auto border border-neutral-950 bg-neutral-950 px-7 py-3 text-base font-medium text-white dark:bg-primary dark:text-neutral-950'
 								>
 									<Link href='/tests'>
 										Все тесты
 										<ArrowRight
-											className='h-4 w-4 transition-transform group-hover:translate-x-1'
+											className='h-4 w-4'
 											aria-hidden='true'
 										/>
 									</Link>
 								</Button>
 								<RandomQuizButton
 									slugs={quizzes.map(q => q.slug)}
-									className='h-auto rounded-full border border-neutral-950 bg-white px-7 py-3 text-base font-medium text-neutral-950 transition-colors hover:bg-neutral-200 dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:bg-white/20'
+									className='h-auto border border-neutral-950 bg-white px-7 py-3 text-base font-medium text-neutral-950 dark:border-white/25 dark:bg-white/10 dark:text-white'
 								/>
 							</div>
 						</div>

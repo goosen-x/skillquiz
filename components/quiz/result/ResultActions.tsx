@@ -17,7 +17,7 @@ interface Props {
 }
 
 const iconBtn =
-	'h-11 rounded-xl border bg-primary/15 px-4 text-sm font-semibold text-ink hover:bg-primary/25'
+	'h-11 border bg-primary/15 px-4 text-sm font-semibold text-ink'
 
 export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 	const [pdfBusy, setPdfBusy] = useState(false)
@@ -80,11 +80,11 @@ export function ResultActions({ result, quizTitle, url, shareText }: Props) {
 	return (
 		<div className='rounded-3xl border border-border bg-card p-5 sm:p-7' data-testid='result-actions' data-no-print>
 			<div className='flex flex-col gap-3 sm:flex-row'>
-				<Button size='lg' onClick={downloadPdf} disabled={pdfBusy} className='h-12 rounded-xl border text-base font-semibold has-[>svg]:px-8' data-testid='download-pdf'>
+				<Button size='lg' onClick={downloadPdf} disabled={pdfBusy} className='h-12 border text-base font-semibold has-[>svg]:px-8' data-testid='download-pdf'>
 					{pdfBusy ? <Loader2 className='size-5 animate-spin' /> : <FileDown className='size-5' />}
 					Скачать PDF
 				</Button>
-				<Button asChild size='lg' className='h-12 rounded-xl border text-base font-semibold has-[>svg]:px-8'>
+				<Button asChild size='lg' className='h-12 border text-base font-semibold has-[>svg]:px-8'>
 					<Link href={`/tests/${result.quiz}?restart=1`} data-testid='restart'>
 						<RotateCcw className='size-5' />
 						Пройти заново

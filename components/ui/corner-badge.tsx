@@ -17,7 +17,7 @@ export function CornerBadge({
 			aria-hidden='true'
 			style={color ? { backgroundColor: color } : undefined}
 			className={cn(
-				'absolute top-0 right-0 z-10 grid place-items-center rounded-bl-2xl border-b border-l bg-primary text-neutral-950',
+				'absolute top-0 right-0 z-10 grid place-items-center rounded-bl-3xl border-b border-l bg-primary text-neutral-950',
 				small ? 'h-11 w-11' : 'h-15 w-15'
 			)}
 		>

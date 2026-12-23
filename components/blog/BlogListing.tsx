@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Clock3, Search, X } from 'lucide-react'
-import { Badge } from '@/components/gooseui/badge'
 import { Button } from '@/components/gooseui/button'
 import { MasonryGrid, masonryRef } from '@/components/gooseui/masonry-grid'
 import { Input } from '@/components/gooseui/input'
@@ -18,7 +17,6 @@ type ListItem = Pick<
 	'slug' | 'title' | 'excerpt' | 'date' | 'coverImage'
 > & {
 	category?: CategoryId
-	dateLabel: string
 	minutes: number
 }
 
@@ -87,7 +85,7 @@ export function BlogListing({
 						onChange={event => setQuery(event.target.value)}
 						placeholder='Поиск по статьям'
 						aria-label='Поиск по статьям'
-						className='h-12 rounded-2xl border-border bg-card px-12 dark:bg-card [&::-webkit-search-cancel-button]:hidden'
+						className='h-12 rounded-[var(--radius)] border-border bg-card px-12 dark:bg-card [&::-webkit-search-cancel-button]:hidden'
 					/>
 					{query && (
 						<Button
@@ -116,7 +114,7 @@ export function BlogListing({
 							aria-pressed={category === id}
 							onClick={() => selectCategory(id)}
 							style={{ backgroundColor: color }}
-							className='h-10 rounded-2xl border border-transparent px-2 text-neutral-950 shadow-none hover:brightness-95 aria-pressed:border-neutral-950 xl:h-12 xl:px-3 dark:aria-pressed:outline-2 dark:aria-pressed:outline-foreground'
+							className='h-10 border border-transparent px-2 text-neutral-950 shadow-none aria-pressed:border-neutral-950 xl:h-12 xl:px-3 dark:aria-pressed:outline-2 dark:aria-pressed:outline-foreground'
 						>
 							{label}
 							{count > 0 && <span className='text-xs opacity-70'>{count}</span>}
@@ -131,7 +129,7 @@ export function BlogListing({
 				<div className='py-20 text-center'>
 					<p className='text-lg text-muted-foreground'>Ничего не нашлось.</p>
 					<Button
-						className='mt-4 rounded-full'
+						className='mt-4'
 						onClick={() => {
 							setQuery('')
 							selectCategory(null)
@@ -170,32 +168,16 @@ function PostCard({ post, category }: { post: ListItem; category?: Category }) {
 		>
 			<PostCover
 				src={post.coverImage}
+				date={post.date}
+				category={category}
 				sizes='(min-width: 90rem) 27.5rem, (min-width: 64rem) calc((100vw - 7rem) / 3), (min-width: 40rem) calc(50vw - 2.25rem), calc(100vw - 2rem)'
 				className={cn(styles.cover, 'border-b')}
 			/>
-			<div className='@container min-w-0 p-4 xl:p-5'>
-				<div className='flex flex-wrap items-center gap-2 text-xs text-muted-foreground @min-[20rem]:gap-x-3'>
-					{category && (
-						<Badge
-							className='px-2 py-1 text-neutral-950 @min-[20rem]:px-2.5'
-							style={{ backgroundColor: category.color }}
-						>
-							{category.label}
-						</Badge>
-					)}
-					<div className='flex items-center gap-2 @min-[20rem]:gap-3'>
-						<time dateTime={post.date}>
-							<span className='@max-[18rem]:hidden'>{post.dateLabel}</span>
-							<span className='@min-[18rem]:hidden'>
-								{post.date.split('-').reverse().join('.')}
-							</span>
-						</time>
-						<span className='inline-flex items-center gap-1 whitespace-nowrap'>
-							<Clock3 className='size-3.5' aria-hidden='true' />
-							{post.minutes} мин<span className='sr-only'> чтения</span>
-						</span>
-					</div>
-				</div>
+			<div className='min-w-0 p-4 xl:p-5'>
+				<span className='inline-flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground'>
+					<Clock3 className='size-3.5' aria-hidden='true' />
+					{post.minutes} мин<span className='sr-only'> чтения</span>
+				</span>
 				<h2 className='mt-3 text-lg leading-tight text-balance group-hover:underline group-hover:decoration-primary group-hover:decoration-[0.1875rem] group-hover:underline-offset-4 xl:text-xl'>
 					{post.title}
 				</h2>

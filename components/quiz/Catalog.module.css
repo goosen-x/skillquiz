@@ -1,6 +1,5 @@
 .bar {
 	--control-height: 3.125rem;
-	--radius: 0.875rem;
 	--line: 0.125rem solid hsl(var(--border));
 	--inset: 0.25rem;
 	display: flex;
@@ -72,14 +71,10 @@
 	height: calc(var(--control-height) - 0.25rem);
 	padding-inline-start: 2.5rem;
 	border: 0;
-	background: transparent;
+	background-color: transparent;
 	color: inherit;
 	font-size: 0.875rem;
 	box-shadow: none;
-}
-
-.bar .sort select:enabled:hover {
-	background: hsl(var(--foreground) / 0.05);
 }
 
 .bar .views {
@@ -94,7 +89,7 @@
 }
 
 .bar label:has(:checked) {
-	background: var(--color-primary);
+	background-color: var(--color-primary);
 	color: hsl(var(--primary-foreground));
 }
 
@@ -103,6 +98,13 @@
 .bar label:has(:focus-visible) {
 	outline: 0.125rem solid var(--color-ring);
 	outline-offset: 0.125rem;
+}
+
+@media (width >= 56rem) {
+	.catalogToolbar .search {
+		max-width: 36rem;
+		margin-inline-end: auto;
+	}
 }
 
 @media (width < 56rem) {

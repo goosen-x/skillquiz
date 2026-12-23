@@ -227,7 +227,7 @@ interface CarouselButtonProps extends React.ComponentProps<"button"> {
 }
 
 const buttonClass =
-  "absolute z-10 flex size-10 cursor-pointer items-center justify-center rounded-full border bg-background/80 shadow-sm backdrop-blur-sm transition-[scale,opacity,background-color] hover:scale-105 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 group-data-[orientation=vertical]/carousel:left-1/2 group-data-[orientation=vertical]/carousel:-translate-x-1/2 group-data-[orientation=vertical]/carousel:rotate-90 group-data-[orientation=horizontal]/carousel:top-1/2 group-data-[orientation=horizontal]/carousel:-translate-y-1/2"
+  "control-hover absolute z-10 flex size-10 cursor-pointer items-center justify-center rounded-full border bg-background/80 shadow-sm backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40 group-data-[orientation=vertical]/carousel:left-1/2 group-data-[orientation=vertical]/carousel:-translate-x-1/2 group-data-[orientation=vertical]/carousel:rotate-90 group-data-[orientation=horizontal]/carousel:top-1/2 group-data-[orientation=horizontal]/carousel:-translate-y-1/2"
 
 function Chevron({ size, flip }: { size: number; flip?: boolean }) {
   return (

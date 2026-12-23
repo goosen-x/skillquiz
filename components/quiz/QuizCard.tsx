@@ -23,7 +23,7 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 			href={`/tests/${quiz.slug}`}
 			prefetch={false}
 			className={cn(
-				'group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card px-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_6px_0_hsl(var(--border))]',
+				'group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card px-6 cursor-pointer',
 				row ? 'py-5' : 'py-7',
 				className
 			)}
@@ -54,9 +54,9 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 					</span>
 				</span>
 				{!row && (
-					<span data-quiz-cta className='mt-5 inline-flex w-fit items-center gap-1.5 rounded-lg border bg-card px-4 py-2 text-sm font-medium transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:border-transparent dark:bg-foreground/10 dark:text-foreground dark:group-hover:bg-primary dark:group-hover:text-primary-foreground'>
+					<span data-quiz-cta className='control-hover mt-5 inline-flex w-fit items-center gap-1.5 rounded-[var(--radius)] border bg-card px-4 py-2 text-sm font-medium dark:border-transparent dark:bg-foreground/10 dark:text-foreground'>
 						Пройти тест
-						<ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-0.5' aria-hidden='true' />
+						<ArrowRight className='h-4 w-4' aria-hidden='true' />
 					</span>
 				)}
 			</span>

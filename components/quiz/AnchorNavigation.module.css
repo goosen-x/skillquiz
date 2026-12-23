@@ -39,7 +39,7 @@
 		left: anchor(left);
 		width: anchor-size(width);
 		height: anchor-size(height);
-		clip-path: inset(0 round 2rem);
+		clip-path: inset(0 round var(--radius));
 		pointer-events: none;
 	}
 
@@ -51,6 +51,12 @@
 		color: var(--ink);
 	}
 
+	@media (hover: hover) {
+		.menu:has(a[aria-current]:hover) .labels {
+			--control-hover-opacity: 9%;
+		}
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
 		.marker {
 			transition-property: top, left, width, height;
@@ -59,7 +65,7 @@
 		}
 
 		.labels {
-			transition: background-color 320ms;
+			transition: background-color 320ms, --control-hover-opacity 180ms ease-out;
 		}
 	}
 }
