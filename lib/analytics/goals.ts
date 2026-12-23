@@ -10,7 +10,7 @@ declare global {
  * Цели Метрики. Названия целей заведены в счётчике 114488428 как
  * «JavaScript-событие» с этими идентификаторами.
  */
-export type GoalName = 'test_start' | 'test_complete' | 'pdf_download' | 'share'
+export type GoalName = 'test_start' | 'test_complete' | 'pdf_download' | 'share' | 'lead'
 
 export function reachGoal(goal: GoalName, params?: Record<string, string | number>): void {
 	if (typeof window === 'undefined') return

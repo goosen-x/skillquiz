@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
-import { ArrowLeft, Check, FileDown, MousePointer2, RotateCcw } from 'lucide-react'
-import { TelegramIcon, VkIcon, WhatsappIcon } from '@/components/ui/social-icons'
+import { ArrowLeft, Check, MousePointer2, RotateCcw } from 'lucide-react'
+import { PdfIcon, TelegramIcon, VkIcon, WhatsappIcon } from '@/components/ui/social-icons'
 import { BRAND_YELLOW, CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { cn } from '@/lib/utils'
 import styles from './HowItWorks.module.css'
@@ -186,7 +186,7 @@ function SaveAndShare({ active }: { active: boolean }) {
 				)}
 			>
 				<div className='flex items-center justify-between'>
-					<span className='rounded-md bg-neutral-950 px-2 py-0.5 text-[0.6875rem] font-bold text-white'>PDF</span>
+					<PdfIcon className='size-8' />
 					<span className='size-6 rounded-full border border-neutral-950' style={{ backgroundColor: MINT }} />
 				</div>
 				<p className='mt-3 font-heading text-base leading-tight font-bold'>Ваш результат</p>
@@ -217,7 +217,7 @@ function SaveAndShare({ active }: { active: boolean }) {
 					WhatsApp
 				</span>
 				<span className={chip} style={{ backgroundColor: BRAND_YELLOW, ...delay(3) }}>
-					<FileDown className='size-4' />
+					<PdfIcon className='size-5' />
 					Скачать PDF
 				</span>
 			</div>

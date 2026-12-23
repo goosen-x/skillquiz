@@ -111,6 +111,8 @@ jobs:
               docker run -d --name "$1" --restart unless-stopped \
                 --network skillquiz-net --env-file "$ENV_FILE" -e RELEASE_TAG="$4" \
                 -p "127.0.0.1:$2:3000" --memory 512m "$3" >/dev/null
+              # Общая база заявок студии (LEADS_DATABASE_URL) живёт в сети PixelTool
+              docker network connect pixeltool-net "$1" || echo "Нет сети pixeltool-net: заявки лягут в базу SkillQuiz"
             }
             healthy() { # порт релиз
               for _ in $(seq 1 45); do

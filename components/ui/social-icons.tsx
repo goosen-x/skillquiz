@@ -38,3 +38,27 @@ export function WhatsappIcon({ className }: Props) {
 		/>
 	)
 }
+
+/** Лист с красной меткой PDF. Обводка цветом текста, как у остальных значков */
+export function PdfIcon({ className }: Props) {
+	return (
+		<svg viewBox='0 0 24 24' fill='none' className={className} aria-hidden='true'>
+			<path
+				d='M6 1.5h8.5L20 7v13.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Z'
+				fill='#fff'
+				stroke='#0a0a0a'
+				strokeWidth='1.75'
+				strokeLinejoin='round'
+			/>
+			<path d='M14.5 1.5V7H20' stroke='#0a0a0a' strokeWidth='1.75' strokeLinejoin='round' />
+			<rect x='.75' y='10' width='22.5' height='9.25' rx='2' fill='#E5252A' />
+			<path
+				d='M4.4 17v-4.8h1.5a1.45 1.45 0 0 1 0 2.9H4.4M10.3 12.2v4.8h1.1a2.4 2.4 0 0 0 0-4.8ZM16.9 17v-4.8h2.9M16.9 14.7h2.4'
+				stroke='#fff'
+				strokeWidth='1.35'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</svg>
+	)
+}

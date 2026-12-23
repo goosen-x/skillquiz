@@ -7,14 +7,14 @@ import { HeroSection } from '@/components/home/HeroSection'
 import { PopularQuizzes } from '@/components/home/PopularQuizzes'
 import { HowItWorks } from '@/components/home/HowItWorks'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
-import { PostCover } from '@/components/blog/PostCover'
+import { ArticleCard } from '@/components/blog/ArticleCard'
+import { LeadSection } from '@/components/home/LeadSection'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getCategoriesWithCounts, getFeaturedCards, getQuiz } from '@/lib/quiz/catalog'
 import { getAllPosts } from '@/lib/api'
 import { SITE } from '@/lib/site'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { CATEGORIES } from '@/lib/quiz/categories'
-import { formatDescription } from '@/lib/utils'
 
 const TITLE = 'Психологические тесты онлайн бесплатно с расшифровкой'
 const DESCRIPTION =
@@ -131,30 +131,26 @@ export default function HomePage() {
 						{posts.map(p => {
 							const category = getQuiz(p.tests[0] ?? '')?.category
 							return (
-								<Link
+								<ArticleCard
 									key={p.slug}
-									href={`/blog/${p.slug}`}
-									className='group flex cursor-pointer flex-col overflow-hidden rounded-3xl border bg-card transition-colors hover:bg-primary/20'
-								>
-									<PostCover
-										src={p.coverImage}
-										className='border-b'
-										date={p.date}
-										category={category && {
-											label: CATEGORIES[category].short,
-											color: CATEGORY_UI[category].color
-										}}
-									/>
-									<div className='p-6'>
-										<h3 className='text-xl leading-snug text-balance group-hover:underline group-hover:decoration-primary group-hover:decoration-[0.1875rem] group-hover:underline-offset-4'>{p.title}</h3>
-										<p className='mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground'>{formatDescription(p.excerpt)}</p>
-									</div>
-								</Link>
+									slug={p.slug}
+									title={p.title}
+									excerpt={p.excerpt}
+									date={p.date}
+									cover={p.coverImage}
+									as='h3'
+									category={category && {
+										label: CATEGORIES[category].short,
+										color: CATEGORY_UI[category].color
+									}}
+								/>
 							)
 						})}
 					</div>
 				</section>
 			)}
+
+			<LeadSection />
 
 			<section
 				className='container grid gap-8 py-12 sm:py-16 lg:grid-cols-[1fr_1.7fr] lg:gap-14'
