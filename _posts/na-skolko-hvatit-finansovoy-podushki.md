@@ -2,7 +2,8 @@
 title: 'На сколько месяцев хватит финансовой подушки'
 coverImage: '/images/blog/na-skolko-hvatit-finansovoy-podushki-collage.webp'
 excerpt: 'Считаем, как долго семья проживёт на 300 000 рублей, если потеряет одну зарплату или обе'
-date: '2026-12-23'
+date: '2026-12-10'
+updated: '2026-12-23'
 tests: ['financial-cushion', 'financial-literacy']
 ---
 

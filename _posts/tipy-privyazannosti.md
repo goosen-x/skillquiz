@@ -2,7 +2,8 @@
 title: 'Типы привязанности в отношениях: 4 стиля и как узнать свой'
 coverImage: '/images/blog/tipy-privyazannosti-collage.webp'
 excerpt: 'Надёжный, тревожный, избегающий и тревожно-избегающий тип привязанности: признаки, откуда берутся, как уживаются в паре и можно ли свой стиль изменить.'
-date: '2026-12-22'
+date: '2026-12-05'
+updated: '2026-12-22'
 tests: ['attachment-style', 'love-language', 'conflict-style', 'anxiety-level']
 ---
 

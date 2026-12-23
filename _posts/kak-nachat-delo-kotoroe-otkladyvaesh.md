@@ -2,7 +2,8 @@
 title: 'Как начать дело, которое откладываешь уже неделю'
 coverImage: '/images/blog/kak-nachat-delo-kotoroe-otkladyvaesh-collage.webp'
 excerpt: 'Что успеть за пять минут, если страшно назвать цену, не хватает данных или хочется всё переделать'
-date: '2026-12-23'
+date: '2026-12-19'
+updated: '2026-12-23'
 tests: ['procrastination', 'perfectionism', 'time-management']
 ---
 

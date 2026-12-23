@@ -2,7 +2,7 @@
 title: 'Темперамент, тип личности и Большая пятёрка: в чём разница'
 coverImage: '/images/blog/temperament-tip-lichnosti-bolshaya-pyaterka-collage.webp'
 excerpt: 'Откуда взялись холерики и сангвиники, чем черты отличаются от типов, кто такие амбиверты и что в характере меняется с возрастом. Сравниваем подходы в таблице.'
-date: '2026-11-21'
+date: '2026-11-26'
 tests: ['temperament', 'personality-type', 'introvert-extrovert', 'chronotype']
 ---
 

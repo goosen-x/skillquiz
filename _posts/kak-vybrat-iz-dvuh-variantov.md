@@ -2,7 +2,8 @@
 title: 'Как выбрать из двух вариантов, если оба хороши'
 coverImage: '/images/blog/kak-vybrat-iz-dvuh-variantov-collage.webp'
 excerpt: 'На примере двух курсов английского разбираем, какой вопрос стоит задать до оплаты'
-date: '2026-12-23'
+date: '2026-12-15'
+updated: '2026-12-23'
 tests: ['decision-making', 'cognitive-biases']
 ---
 
