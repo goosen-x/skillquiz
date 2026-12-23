@@ -1,0 +1,157 @@
+name: Deploy to Production
+
+# PR: проверки и пробная сборка образа, без выкладки.
+# Push в main: то же самое, затем выкладка на goosen.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Выкладки идут по очереди и не прерываются, проверки старых коммитов PR отменяются
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Типы
+            run: pnpm exec next typegen && pnpm typecheck
+          - name: Линтер
+            run: pnpm lint
+          - name: Юнит-тесты
+            run: pnpm test
+          - name: Тесты и статьи
+            run: pnpm validate:quizzes && pnpm blog:check
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: ${{ matrix.run }}
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+  build:
+    name: Сборка образа
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: ${{ github.ref == 'refs/heads/main' }}
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Выкладка
+    if: github.ref == 'refs/heads/main'
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: appleboy/ssh-action@v1.2.5
+        env:
+          IMAGE: ${{ env.IMAGE }}
+          TAG: ${{ github.sha }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: 22
+          envs: IMAGE,TAG,GHCR_USER,GHCR_TOKEN
+          script: |
+            set -eu
+            ENV_FILE=/opt/skillquiz/.env.production
+
+            # Вход в реестр только на время выкладки, общий конфиг Docker не меняем
+            DOCKER_CONFIG=$(mktemp -d)
+            export DOCKER_CONFIG
+            trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin >/dev/null 2>&1
+            docker pull -q "$IMAGE:$TAG"
+
+            start() { # имя порт образ релиз
+              docker run -d --name "$1" --restart unless-stopped \
+                --network skillquiz-net --env-file "$ENV_FILE" -e RELEASE_TAG="$4" \
+                -p "127.0.0.1:$2:3000" --memory 512m "$3" >/dev/null
+              # Общая база заявок студии (LEADS_DATABASE_URL) живёт в сети PixelTool
+              docker network connect pixeltool-net "$1" || echo "Нет сети pixeltool-net: заявки лягут в базу SkillQuiz"
+            }
+            healthy() { # порт релиз
+              for _ in $(seq 1 45); do
+                if curl -fsS "http://127.0.0.1:$1/api/health" 2>/dev/null | grep -q "\"release\":\"$2\""; then return 0; fi
+                sleep 2
+              done
+              return 1
+            }
+
+            # Кандидат рядом со старой версией: сайт не трогаем, пока он не прошёл проверку
+            docker rm -f skillquiz-candidate >/dev/null 2>&1 || true
+            start skillquiz-candidate 3021 "$IMAGE:$TAG" "$TAG"
+            fail() {
+              echo "Кандидат не прошёл проверку: $1. Сайт работает на старой версии"
+              docker logs --tail 40 skillquiz-candidate || true
+              docker rm -f skillquiz-candidate >/dev/null
+              exit 1
+            }
+            healthy 3021 "$TAG" || fail /api/health
+            for path in / /tests /tests/stress-level /blog /sitemap.xml; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:3021$path")
+              [ "$code" = 200 ] || fail "$path → $code"
+            done
+
+            # Переключение. Старый контейнер остаётся до проверки нового, чтобы было куда вернуться
+            docker rm -f skillquiz-previous >/dev/null 2>&1 || true
+            docker stop skillquiz >/dev/null
+            docker rename skillquiz skillquiz-previous
+            if ! { start skillquiz 3020 "$IMAGE:$TAG" "$TAG" && healthy 3020 "$TAG"; }; then
+              echo "Новая версия не поднялась, возвращаю старую"
+              docker logs --tail 40 skillquiz || true
+              docker rm -f skillquiz >/dev/null 2>&1 || true
+              docker rename skillquiz-previous skillquiz
+              docker start skillquiz >/dev/null
+              docker rm -f skillquiz-candidate >/dev/null
+              exit 1
+            fi
+            docker rm -f skillquiz-previous skillquiz-candidate >/dev/null
+
+            # Оставляем 5 последних образов SkillQuiz из реестра
+            docker images "$IMAGE" --format '{{.Tag}}' | tail -n +6 | xargs -r -I{} docker rmi "$IMAGE:{}" >/dev/null 2>&1 || true
+            echo "Работает $TAG"

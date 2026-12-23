@@ -5,16 +5,16 @@ import { CategoryTile } from '@/components/home/CategoryTile'
 import { ArrowRight } from 'lucide-react'
 import { HeroSection } from '@/components/home/HeroSection'
 import { PopularQuizzes } from '@/components/home/PopularQuizzes'
-import { HowTestsWork } from '@/components/home/HowTestsWork'
+import { HowItWorks } from '@/components/home/HowItWorks'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
-import { PostCover } from '@/components/blog/PostCover'
+import { ArticleCard } from '@/components/blog/ArticleCard'
+import { LeadSection } from '@/components/home/LeadSection'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { getCategoriesWithCounts, getFeaturedCards, getQuiz } from '@/lib/quiz/catalog'
+import { getCategoriesWithCounts, getQuiz, getStarterCards } from '@/lib/quiz/catalog'
 import { getAllPosts } from '@/lib/api'
 import { SITE } from '@/lib/site'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { CATEGORIES } from '@/lib/quiz/categories'
-import { formatDescription } from '@/lib/utils'
 
 const TITLE = 'Психологические тесты онлайн бесплатно с расшифровкой'
 const DESCRIPTION =
@@ -51,8 +51,9 @@ const FAQ = [
 ]
 
 const H2 = 'text-3xl text-balance sm:text-4xl lg:text-5xl'
+const HEAD = 'mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5'
 const MORE =
-	'control-hover inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-input bg-card px-5 py-2.5 font-semibold'
+	'control-hover inline-flex w-fit cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-input bg-card px-5 py-2.5 font-semibold'
 
 export default function HomePage() {
 	const categories = getCategoriesWithCounts()
@@ -90,74 +91,83 @@ export default function HomePage() {
 				/>
 			</section>
 
-			<section className='container overflow-hidden py-12 sm:py-16' aria-labelledby='popular-title'>
-				<div className='mb-8 text-center'>
-					<h2 id='popular-title' className={H2}>
-						С чего начать
-					</h2>
-					<p className='mx-auto mt-4 max-w-2xl text-muted-foreground sm:text-lg'>
-						Восемь тестов на разные темы: о характере, стрессе, отношениях и деньгах
-					</p>
-				</div>
-				<PopularQuizzes cards={getFeaturedCards(8)} />
-				<div className='mt-8 text-center'>
+			<section className='container py-12 sm:py-16' aria-labelledby='popular-title'>
+				<div className={HEAD}>
+					<div>
+						<h2 id='popular-title' className={H2}>
+							С чего начать
+						</h2>
+						<p className='mt-3 text-muted-foreground sm:text-lg'>
+							По одному тесту из каждого раздела
+						</p>
+					</div>
 					<Link href='/tests' className={MORE}>
 						Все тесты
 						<ArrowRight className='h-4 w-4' aria-hidden='true' />
 					</Link>
 				</div>
+				<PopularQuizzes cards={getStarterCards()} />
 			</section>
 
-			<div className='bg-muted/60 py-12 sm:py-16 dark:bg-card/50'>
-				<div className='container'>
-					<HowTestsWork />
-				</div>
-			</div>
+			<section className='container py-12 sm:py-16' aria-labelledby='how-title'>
+				<h2 id='how-title' className={`${H2} mb-8`}>
+					Как устроены тесты
+				</h2>
+				<HowItWorks />
+			</section>
 
 			{posts.length > 0 && (
 				<section className='container py-12 sm:py-16' aria-labelledby='blog-title'>
-					<h2 id='blog-title' className={`${H2} text-center`}>
-						Гайды и статьи
-					</h2>
-					<div className='mt-10 grid gap-6 md:grid-cols-3'>
-						{posts.map(p => {
-							const category = getQuiz(p.tests[0] ?? '')?.category
-							return (
-								<Link
-									key={p.slug}
-									href={`/blog/${p.slug}`}
-									className='group flex cursor-pointer flex-col overflow-hidden rounded-3xl border bg-card transition-colors hover:bg-primary/20'
-								>
-									<PostCover
-										src={p.coverImage}
-										className='border-b'
-										date={p.date}
-										category={category && {
-											label: CATEGORIES[category].short,
-											color: CATEGORY_UI[category].color
-										}}
-									/>
-									<div className='p-6'>
-										<h3 className='text-xl leading-snug text-balance group-hover:underline group-hover:decoration-primary group-hover:decoration-[0.1875rem] group-hover:underline-offset-4'>{p.title}</h3>
-										<p className='mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground'>{formatDescription(p.excerpt)}</p>
-									</div>
-								</Link>
-							)
-						})}
-					</div>
-					<div className='mt-10 text-center'>
+					<div className={HEAD}>
+						<h2 id='blog-title' className={H2}>
+							Гайды и статьи
+						</h2>
 						<Link href='/blog' className={MORE}>
 							Все статьи
 							<ArrowRight className='h-4 w-4' aria-hidden='true' />
 						</Link>
 					</div>
+					<div className='grid gap-6 md:grid-cols-3'>
+						{posts.map(p => {
+							const category = getQuiz(p.tests[0] ?? '')?.category
+							return (
+								<ArticleCard
+									key={p.slug}
+									slug={p.slug}
+									title={p.title}
+									excerpt={p.excerpt}
+									date={p.date}
+									cover={p.coverImage}
+									as='h3'
+									category={category && {
+										label: CATEGORIES[category].short,
+										color: CATEGORY_UI[category].color
+									}}
+								/>
+							)
+						})}
+					</div>
 				</section>
 			)}
 
-			<section className='container max-w-3xl py-12 sm:py-16' aria-labelledby='faq-title'>
-				<h2 id='faq-title' className={`${H2} mb-10 text-center`}>
-					Частые вопросы
-				</h2>
+			<LeadSection />
+
+			<section
+				className='container grid gap-8 py-12 sm:py-16 lg:grid-cols-[1fr_1.7fr] lg:gap-14'
+				aria-labelledby='faq-title'
+			>
+				<div className='lg:sticky lg:top-28 lg:self-start'>
+					<h2 id='faq-title' className={H2}>
+						Частые вопросы
+					</h2>
+					<p className='mt-4 mb-6 max-w-sm text-muted-foreground sm:text-lg'>
+						Не нашли ответ? Напишите, разберёмся
+					</p>
+					<Link href='/contact' className={MORE}>
+						Задать вопрос
+						<ArrowRight className='h-4 w-4' aria-hidden='true' />
+					</Link>
+				</div>
 				<FaqAccordion items={FAQ} />
 			</section>
 		</main>

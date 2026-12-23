@@ -24,7 +24,7 @@ export function PostTestsCard({ tests }: { tests: QuizCard[] }) {
 								<span
 									aria-hidden='true'
 									style={{ backgroundColor: ui.color }}
-									className='grid h-10 w-10 shrink-0 place-items-center rounded-xl border text-neutral-950 dark:border-transparent'
+									className='grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-neutral-950 text-neutral-950'
 								>
 									<Icon className='h-5 w-5' />
 								</span>

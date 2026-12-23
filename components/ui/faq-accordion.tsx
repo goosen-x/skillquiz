@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react'
 import { ArrowDown } from 'lucide-react'
+import { ICON_BUTTON } from '@/components/ui/icon-button'
 import { cn } from '@/lib/utils'
 
 interface FaqItem {
@@ -63,7 +64,7 @@ export function FaqAccordion({ items }: Props) {
 									aria-expanded={open}
 									aria-controls={panelId}
 									onClick={() => setOpenIndex(open ? null : index)}
-									className='flex w-full cursor-pointer items-center gap-4 px-5 py-4 text-left'
+									className='flex w-full cursor-pointer items-center gap-4 px-5 py-3 text-left'
 								>
 									<span
 										className={cn(
@@ -74,21 +75,19 @@ export function FaqAccordion({ items }: Props) {
 										{faq.q}
 									</span>
 
-									{/* Иконка в круглой «таблетке»: на раскрытии заливается
-									    цветом и поворачивается — это и есть акцент состояния.
-									    Стрелка линейная, как у кнопок карусели */}
+									{/* Тот же вид, что у стрелок карусели и кнопки «наверх».
+									    На раскрытии заливается цветом и поворачивается */}
 									<span
 										aria-hidden
 										className={cn(
-											'ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-all duration-300',
-											open
-												? 'border-border bg-primary text-primary-foreground'
-												: 'border-border text-muted-foreground group-hover:text-foreground'
+											ICON_BUTTON,
+											'ml-auto group-has-[button:hover]:bg-primary group-has-[button:hover]:text-primary-foreground',
+											open && 'bg-primary text-primary-foreground'
 										)}
 									>
 										<ArrowDown
 											className={cn(
-												'h-4 w-4 transition-transform duration-300',
+												'transition-transform duration-300 motion-reduce:transition-none',
 												open && 'rotate-180'
 											)}
 										/>

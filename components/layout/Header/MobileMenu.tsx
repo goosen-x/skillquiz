@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { Menu } from 'lucide-react'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { ICON_BUTTON, ICON_BUTTON_HOVER } from '@/components/ui/icon-button'
 import { cn } from '@/lib/utils'
 import { NAV_ITEMS } from './nav'
 
@@ -23,9 +24,9 @@ export function MobileMenu({ categories }: Props) {
 				<button
 					type='button'
 					aria-label='Открыть меню'
-					className='control-hover flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius)] border border-border bg-background/60 md:hidden'
+					className={cn(ICON_BUTTON, ICON_BUTTON_HOVER, 'md:hidden')}
 				>
-					<Menu className='h-5 w-5 text-muted-foreground' />
+					<Menu aria-hidden='true' />
 				</button>
 			</SheetTrigger>
 			<SheetContent side='right' className='z-[100] flex w-[85vw] max-w-sm flex-col gap-1 overflow-y-auto px-3 pt-12'>

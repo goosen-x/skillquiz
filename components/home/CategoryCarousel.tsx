@@ -1,6 +1,7 @@
 'use client'
 
 import styles from './CategoryCarousel.module.css'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useEffect, useRef, type ReactElement } from 'react'
 import {
 	Carousel,
@@ -8,6 +9,11 @@ import {
 	CarouselNext,
 	CarouselPrevious
 } from '@/components/gooseui/carousel'
+import { ICON_BUTTON, ICON_BUTTON_HOVER } from '@/components/ui/icon-button'
+import { cn } from '@/lib/utils'
+
+// Рамка у недоступной кнопки остаётся чёрной, бледнеет только стрелка
+const ARROW = cn(ICON_BUTTON, ICON_BUTTON_HOVER, 'disabled:opacity-100 disabled:[&_svg]:opacity-30')
 
 export function CategoryCarousel({
 	tiles,
@@ -122,12 +128,22 @@ export function CategoryCarousel({
 			))}
 			<CarouselPrevious
 				aria-label='Предыдущий раздел'
-				className='group-data-[orientation=horizontal]/carousel:left-auto group-data-[orientation=horizontal]/carousel:right-12 group-data-[orientation=horizontal]/carousel:-top-10 sm:group-data-[orientation=horizontal]/carousel:-top-14'
-			/>
+				className={cn(
+					ARROW,
+					'group-data-[orientation=horizontal]/carousel:left-auto group-data-[orientation=horizontal]/carousel:right-12 group-data-[orientation=horizontal]/carousel:-top-10 sm:group-data-[orientation=horizontal]/carousel:-top-14'
+				)}
+			>
+				<ArrowLeft aria-hidden='true' />
+			</CarouselPrevious>
 			<CarouselNext
 				aria-label='Следующий раздел'
-				className='group-data-[orientation=horizontal]/carousel:right-0 group-data-[orientation=horizontal]/carousel:-top-10 sm:group-data-[orientation=horizontal]/carousel:-top-14'
-			/>
+				className={cn(
+					ARROW,
+					'group-data-[orientation=horizontal]/carousel:right-0 group-data-[orientation=horizontal]/carousel:-top-10 sm:group-data-[orientation=horizontal]/carousel:-top-14'
+				)}
+			>
+				<ArrowRight aria-hidden='true' />
+			</CarouselNext>
 		</Carousel>
 	)
 }

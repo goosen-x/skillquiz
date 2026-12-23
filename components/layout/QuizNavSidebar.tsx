@@ -43,7 +43,7 @@ export function QuizNavSidebar({
 										<span
 											aria-hidden='true'
 											style={{ backgroundColor: color }}
-											className='grid h-7 w-7 shrink-0 place-items-center rounded-lg border text-neutral-950 dark:border-transparent'
+											className='grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-neutral-950 text-neutral-950'
 										>
 											<Icon className='h-4 w-4' />
 										</span>
@@ -54,7 +54,7 @@ export function QuizNavSidebar({
 									</span>
 								</SidebarGroupLabel>
 								<SidebarGroupContent className='flow-root'>
-									<ul className='mt-1 ml-5 border-l border-foreground/15 pl-2'>
+									<ul className='mt-1 ml-5 border-l pl-2'>
 										{getCardsByCategory(c.id).map(q => (
 											<li key={q.slug}>
 												<Link

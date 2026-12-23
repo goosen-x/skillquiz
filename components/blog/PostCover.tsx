@@ -37,14 +37,14 @@ export function PostCover({
 				<div className='absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-2'>
 					{category && (
 						<Badge
-							className='border-0 px-2.5 py-1 text-neutral-950'
+							className='border-neutral-950 px-2.5 py-0.5 text-neutral-950'
 							style={{ backgroundColor: category.color }}
 						>
 							{category.label}
 						</Badge>
 					)}
 					{date && (
-						<Badge className='ms-auto border-0 bg-card px-2.5 py-1 text-card-foreground'>
+						<Badge className='ms-auto border-neutral-950 bg-card px-2.5 py-0.5 text-card-foreground'>
 							<time dateTime={date}>{formatDate(date, 'ru-RU')}</time>
 						</Badge>
 					)}
