@@ -4,12 +4,23 @@ import Link from 'next/link'
 import { useState, type FormEvent } from 'react'
 import { ArrowRight, Check, Loader2 } from 'lucide-react'
 import { Button } from '@/components/gooseui/button'
+import { Checkbox } from '@/components/gooseui/checkbox'
+import { Field, FieldError, FieldLabel } from '@/components/gooseui/field'
+import { Form } from '@/components/gooseui/form'
 import { Input } from '@/components/gooseui/input'
+import { PhoneInput } from '@/components/gooseui/phone-input'
+import { Textarea } from '@/components/gooseui/textarea'
 import { reachGoal } from '@/lib/analytics/goals'
 import { getAttribution } from '@/lib/leads/attribution'
 
-const FIELD =
-	'rounded-[var(--radius)] border border-neutral-950 bg-white text-base text-neutral-950 shadow-none placeholder:text-neutral-500 dark:bg-white'
+const FIELD = 'rounded-[var(--radius)] bg-white shadow-none dark:bg-white'
+const PHONE_LABELS = {
+	country: 'Страна',
+	search: 'Найти страну',
+	empty: 'Такой страны нет в списке',
+	incomplete: 'Не хватает цифр в номере',
+	required: 'Укажите телефон, чтобы мы могли ответить'
+}
 const LINK = 'underline underline-offset-2'
 
 export function LeadForm() {
@@ -19,11 +30,6 @@ export function LeadForm() {
 	async function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault()
 		const data = new FormData(event.currentTarget)
-		const phone = String(data.get('phone'))
-		if (phone.replace(/\D/g, '').length < 10) {
-			setError('Проверьте телефон: не хватает цифр')
-			return
-		}
 		setState('sending')
 		setError('')
 		try {
@@ -32,7 +38,7 @@ export function LeadForm() {
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
 					name: data.get('name'),
-					phone,
+					phone: data.get('phone'),
 					message: data.get('message'),
 					company: data.get('company'),
 					agree: data.get('agree') === 'on',
@@ -65,68 +71,90 @@ export function LeadForm() {
 	}
 
 	return (
-		<form onSubmit={submit} className='grid gap-4'>
-			<div className='grid gap-4 sm:grid-cols-2'>
-				<label className='grid gap-1.5 text-sm font-semibold'>
-					Имя
-					<Input name='name' autoComplete='name' required maxLength={100} className={`h-12 px-4 font-normal ${FIELD}`} />
-				</label>
-				<label className='grid gap-1.5 text-sm font-semibold'>
-					Телефон
+		<Form
+			onSubmit={submit}
+			// Ошибки показывают сами поля, подсказка браузера закрыла бы их
+			onInvalidCapture={event => {
+				event.preventDefault()
+				const first = event.currentTarget.querySelector<HTMLElement>(':invalid')
+				if (first === event.target) first.focus()
+			}}
+			className='on-white gap-4'
+		>
+			<div className='grid items-start gap-4 md:grid-cols-2 lg:grid-cols-1 min-[85rem]:grid-cols-2'>
+				<Field>
+					<FieldLabel htmlFor='lead-name' className='font-semibold'>
+						Имя
+					</FieldLabel>
 					<Input
-						name='phone'
-						type='tel'
-						autoComplete='tel'
-						inputMode='tel'
+						id='lead-name'
+						name='name'
+						autoComplete='name'
 						required
-						maxLength={30}
-						pattern='[0-9\s+\(\)\-]+'
-						title='Цифры, пробелы, +, скобки и дефис'
-						placeholder='+7'
-						className={`h-12 px-4 font-normal ${FIELD}`}
+						maxLength={100}
+						pattern='.*\S.*'
+						title='Как к вам обращаться'
+						aria-describedby='lead-name-error'
+						className={`h-12 px-4 ${FIELD}`}
 					/>
-				</label>
+					<FieldError id='lead-name-error'>Напишите, как к вам обращаться</FieldError>
+				</Field>
+				<Field>
+					<FieldLabel htmlFor='lead-phone' className='font-semibold'>
+						Телефон
+					</FieldLabel>
+					<PhoneInput
+						id='lead-phone'
+						name='phone'
+						required
+						defaultCountry='RU'
+						locale='ru'
+						labels={PHONE_LABELS}
+						inputClassName={`h-12 pr-2 ${FIELD}`}
+					/>
+				</Field>
 			</div>
-			<label className='grid gap-1.5 text-sm font-semibold'>
-				<span>
-					Какой тест нужен <span className='font-normal text-neutral-600'>(необязательно)</span>
-				</span>
-				<textarea
+			<Field>
+				<FieldLabel htmlFor='lead-message' className='font-semibold'>
+					Какой тест нужен
+				</FieldLabel>
+				<Textarea
+					id='lead-message'
 					name='message'
 					rows={3}
 					maxLength={3000}
 					placeholder='Например, квиз на сайт клиники, 7 вопросов'
-					className={`field-sizing-content min-h-24 w-full resize-none px-4 py-3 font-normal outline-none focus-visible:ring-[0.3125rem] focus-visible:ring-ring/30 ${FIELD}`}
+					className={`min-h-24 resize-none px-4 py-3 ${FIELD}`}
 				/>
-			</label>
+			</Field>
 			<input name='company' tabIndex={-1} autoComplete='off' aria-hidden='true' className='hidden' />
-			<label className='flex cursor-pointer items-start gap-3 text-sm leading-snug'>
-				<span className='relative size-6 shrink-0'>
-					<input
+			<Field>
+				<div className='flex items-start gap-3'>
+					<Checkbox
+						id='lead-agree'
 						name='agree'
-						type='checkbox'
 						required
-						className='peer block size-6 cursor-pointer appearance-none rounded-[0.375rem] border border-neutral-950 bg-white checked:bg-neutral-950 focus-visible:ring-[0.3125rem] focus-visible:ring-ring/30 focus-visible:outline-none'
+						aria-describedby='lead-agree-error'
+						className='[--checkbox-checked:var(--color-foreground)] has-[:user-invalid]:[--checkbox-unchecked:var(--color-destructive)]'
 					/>
-					<Check
-						className='pointer-events-none absolute inset-1 size-4 text-white opacity-0 peer-checked:opacity-100'
-						strokeWidth={3}
-						aria-hidden='true'
-					/>
-				</span>
-				<span>
-					Даю{' '}
-					<Link href='/consent' target='_blank' className={LINK}>
-						согласие на обработку персональных данных
-					</Link>{' '}
-					по{' '}
-					<Link href='/privacy' target='_blank' className={LINK}>
-						политике конфиденциальности
-					</Link>
-				</span>
-			</label>
+					<FieldLabel
+						htmlFor='lead-agree'
+						className='block cursor-pointer leading-snug font-normal group-has-[:required]/field:after:ml-0'
+					>
+						Даю{' '}
+						<Link href='/consent' target='_blank' className={LINK}>
+							согласие на обработку персональных данных
+						</Link>{' '}
+						по{' '}
+						<Link href='/privacy' target='_blank' className={LINK}>
+							политике конфиденциальности
+						</Link>
+					</FieldLabel>
+				</div>
+				<FieldError id='lead-agree-error'>Без согласия не сможем принять заявку</FieldError>
+			</Field>
 			{error && (
-				<p role='alert' className='text-sm font-semibold text-[#c01818]'>
+				<p role='alert' className='text-sm font-medium text-destructive'>
 					{error}
 				</p>
 			)}
@@ -142,6 +170,6 @@ export function LeadForm() {
 					<ArrowRight className='size-5' aria-hidden='true' />
 				)}
 			</Button>
-		</form>
+		</Form>
 	)
 }
