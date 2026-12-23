@@ -143,6 +143,24 @@ a:focus-visible {
 	--tw-ring-offset-color: hsl(var(--background));
 }
 
+/* Белая карточка на цветном фоне: внутри светлые цвета и в тёмной теме */
+.on-white {
+	--color-background: #fff;
+	--color-foreground: hsl(0 0% 7%);
+	--color-border: hsl(0 0% 7%);
+	--color-input: hsl(0 0% 7%);
+	--color-ring: hsl(0 0% 7%);
+	--color-popover: #fff;
+	--color-popover-foreground: hsl(0 0% 7%);
+	--color-muted-foreground: hsl(40 8% 32%);
+	--color-destructive: hsl(0 80% 42%);
+	color-scheme: light;
+}
+
+.dark .on-white *:focus-visible {
+	--tw-ring-offset-color: #fff;
+}
+
 @theme {
 	--font-sans:
 		var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif,

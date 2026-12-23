@@ -7,24 +7,25 @@ import { BRAND_YELLOW, CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { cn } from '@/lib/utils'
 import styles from './HowItWorks.module.css'
 
-const LILAC = CATEGORY_UI.personality.color
+// Не сиреневый: прямо над блоком стоит сиреневая карточка теста личности
+const PINK = CATEGORY_UI.relationships.color
 const SKY = CATEGORY_UI.emotions.color
 const MINT = CATEGORY_UI.thinking.color
 
 /** Экран вопроса, как в самом тесте. При наведении курсор выбирает следующий ответ */
 function QuestionScreen({ active }: { active: boolean }) {
-	const options = ['Сразу вливаюсь в разговор', 'Сначала присматриваюсь', 'Жду, пока подойдут ко мне', 'Ищу знакомых']
+	const options = ['Спокойно жду', 'Начинаю беспокоиться', 'Занимаюсь своими делами', 'То злюсь, то тревожусь']
 	return (
 		<div className='mx-auto flex h-full w-full max-w-md flex-col rounded-t-3xl border border-b-0 border-neutral-950 bg-white p-5 sm:p-7'>
 			<div className='flex items-center justify-between gap-3 text-xs font-semibold sm:text-sm'>
-				<span className='text-neutral-600'>Тип темперамента</span>
-				<span className='tabular-nums'>7 из 20</span>
+				<span className='text-neutral-600'>Тип привязанности</span>
+				<span className='tabular-nums'>6 из 15</span>
 			</div>
 			<div className='mt-3 h-3.5 overflow-hidden rounded-full border border-neutral-950'>
-				<div className='h-full w-[35%] border-r border-neutral-950' style={{ backgroundColor: LILAC }} />
+				<div className='h-full w-[40%] border-r border-neutral-950' style={{ backgroundColor: PINK }} />
 			</div>
 			<p className='mt-5 font-heading text-lg leading-snug font-bold sm:text-xl'>
-				Вы пришли в незнакомую компанию. Что сделаете?
+				Близкий человек долго не отвечает на сообщения. Что вы делаете?
 			</p>
 			<div className='mt-5 mb-6 grid gap-2.5'>
 				{options.map((option, i) => {
@@ -36,14 +37,14 @@ function QuestionScreen({ active }: { active: boolean }) {
 								'relative flex items-center gap-3 rounded-[var(--radius)] border border-neutral-950 px-4 py-2.5 text-sm sm:text-base',
 								styles.option
 							)}
-							style={{ backgroundColor: selected ? `color-mix(in srgb, ${LILAC} 40%, white)` : '#fff' }}
+							style={{ backgroundColor: selected ? `color-mix(in srgb, ${PINK} 40%, white)` : '#fff' }}
 						>
 							<span
 								className={cn(
 									'grid size-7 shrink-0 place-items-center rounded-full border border-neutral-950 text-xs font-bold *:[grid-area:1/1]',
 									styles.option
 								)}
-								style={{ backgroundColor: selected ? LILAC : '#fff' }}
+								style={{ backgroundColor: selected ? PINK : '#fff' }}
 							>
 								<Check className={cn('size-4', styles.mark, !selected && 'scale-50 opacity-0')} />
 								<span className={cn(styles.mark, selected && 'scale-50 opacity-0')}>{i + 1}</span>
@@ -265,7 +266,7 @@ export function HowItWorks() {
 			<Step
 				title='Ответьте на вопросы'
 				text='На экране один вопрос. Если закроете вкладку, сможете продолжить с того же места без регистрации'
-				color={LILAC}
+				color={PINK}
 				className='pb-0 sm:pb-0 lg:col-span-2 lg:flex-row lg:justify-between xl:col-span-1 xl:row-span-2 xl:flex-col'
 			>
 				{active => (

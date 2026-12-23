@@ -10,7 +10,7 @@ export function LeadSection() {
 		<section id='lead' className='container py-12 sm:py-16' aria-labelledby='lead-title'>
 			<div
 				style={{ backgroundColor: BRAND_YELLOW }}
-				className='grid gap-8 overflow-hidden rounded-3xl border border-neutral-950 p-6 text-neutral-950 sm:p-9 lg:grid-cols-2 lg:gap-12'
+				className='grid gap-8 overflow-hidden rounded-3xl border border-neutral-950 p-5 text-neutral-950 sm:p-9 lg:grid-cols-2 lg:gap-12'
 			>
 				<div className='relative flex flex-col items-start'>
 					<h2 id='lead-title' className='text-3xl leading-tight text-balance sm:text-4xl lg:text-5xl'>
@@ -38,7 +38,7 @@ export function LeadSection() {
 						className='pointer-events-none absolute -right-28 -bottom-24 hidden size-64 xl:block'
 					/>
 				</div>
-				<div className='relative flex min-h-[24.5rem] flex-col rounded-3xl border border-neutral-950 bg-white p-5 sm:p-7'>
+				<div className='relative flex min-h-[24.5rem] flex-col rounded-3xl border border-neutral-950 bg-white p-4 sm:p-7'>
 					<LeadForm />
 				</div>
 			</div>

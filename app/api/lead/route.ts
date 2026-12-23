@@ -12,7 +12,7 @@ const schema = z.object({
 		.trim()
 		.max(30)
 		.regex(/^[\d\s+()-]+$/)
-		.refine(v => v.replace(/\D/g, '').length >= 10),
+		.refine(v => v.replace(/\D/g, '').length >= 8),
 	message: z.string().trim().max(3000).optional(),
 	agree: z.literal(true),
 	/** Скрытое поле: люди его не видят, заполняют только боты */
