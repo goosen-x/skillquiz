@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, Clock } from 'lucide-react'
 import type { QuizCard as Card } from '@/lib/quiz/catalog'
+import { CATEGORIES } from '@/lib/quiz/categories'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
 import { questionsLabel } from '@/lib/utils/pluralize'
@@ -62,6 +63,9 @@ export function PopularQuizzes({ cards }: { cards: Card[] }) {
 										{q.title}
 									</span>
 									<span className='mt-1 block text-sm text-muted-foreground'>
+										<span className='hidden sm:inline'>
+											{CATEGORIES[q.category].short} ·{' '}
+										</span>
 										{q.minutes} мин, {questionsLabel(q.questions)}
 									</span>
 								</span>

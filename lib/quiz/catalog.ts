@@ -111,6 +111,23 @@ export function getFeaturedCards(limit = 8): QuizCard[] {
 	return [...featured, ...rest].slice(0, limit).map(toCard)
 }
 
+/** «С чего начать» на главной: по одному тесту из каждого раздела */
+const STARTERS: Record<CategoryId, string> = {
+	personality: 'personality-type',
+	emotions: 'stress-level',
+	relationships: 'attachment-style',
+	career: 'work-life-balance',
+	thinking: 'creativity',
+	productivity: 'procrastination',
+	finance: 'financial-literacy'
+}
+
+export function getStarterCards(): QuizCard[] {
+	return CATEGORY_IDS.map(id => getQuiz(STARTERS[id]))
+		.filter((q): q is AnyQuiz => Boolean(q))
+		.map(toCard)
+}
+
 /** Только то, что нужно экрану вопросов в браузере */
 export interface RunnerQuiz {
 	slug: string

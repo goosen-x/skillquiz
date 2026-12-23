@@ -10,7 +10,7 @@ import { FaqAccordion } from '@/components/ui/faq-accordion'
 import { ArticleCard } from '@/components/blog/ArticleCard'
 import { LeadSection } from '@/components/home/LeadSection'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { getCategoriesWithCounts, getFeaturedCards, getQuiz } from '@/lib/quiz/catalog'
+import { getCategoriesWithCounts, getQuiz, getStarterCards } from '@/lib/quiz/catalog'
 import { getAllPosts } from '@/lib/api'
 import { SITE } from '@/lib/site'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
@@ -98,7 +98,7 @@ export default function HomePage() {
 							С чего начать
 						</h2>
 						<p className='mt-3 text-muted-foreground sm:text-lg'>
-							Шесть тестов на разные темы: о характере, стрессе и отношениях
+							По одному тесту из каждого раздела
 						</p>
 					</div>
 					<Link href='/tests' className={MORE}>
@@ -106,7 +106,7 @@ export default function HomePage() {
 						<ArrowRight className='h-4 w-4' aria-hidden='true' />
 					</Link>
 				</div>
-				<PopularQuizzes cards={getFeaturedCards(6)} />
+				<PopularQuizzes cards={getStarterCards()} />
 			</section>
 
 			<section className='container py-12 sm:py-16' aria-labelledby='how-title'>
