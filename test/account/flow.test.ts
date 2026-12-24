@@ -181,15 +181,41 @@ describe.skipIf(!url)('личный кабинет', async () => {
 			from.headers.set('x-real-ip', '10.9.9.9')
 			return (await codeRoute.POST(from)).status
 		}
-		const statuses: number[] = []
+		const passed: number[] = []
 		const clock = vi.spyOn(Date, 'now')
 		const start = Date.now()
 		for (let hour = 0; hour < 4; hour++) {
 			clock.mockReturnValue(start + hour * 61 * 60_000)
+			const statuses: number[] = []
 			for (let i = 0; i < 40; i++) statuses.push(await ask())
+			passed.push(statuses.filter(s => s === 400).length)
 		}
 		clock.mockRestore()
-		expect(statuses.filter(s => s === 400)).toHaveLength(50)
+		expect(passed, 'по часам').toEqual([20, 0, 0, 0])
+	})
+
+	it('со всего сайта уходит не больше 250 писем в сутки, и об этом есть строка в логе', async () => {
+		// Свой счётчик: иначе занятый предел достанется следующим проверкам
+		vi.resetModules()
+		const { POST } = await import('@/app/api/account/code/route')
+		const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+		const passed: number[] = []
+		const clock = vi.spyOn(Date, 'now')
+		const start = Date.now()
+		for (const hour of [0, 23, 25]) {
+			clock.mockReturnValue(start + hour * 60 * 60_000)
+			const answers = await Promise.all(
+				Array.from({ length: 251 }, (_, i) => POST(request('POST', { email: `all${hour}x${i}@example.com`, agree: true })))
+			)
+			passed.push(answers.filter(a => a.status === 200).length)
+		}
+		clock.mockRestore()
+		await (await (await import('@/lib/db')).getDb()).end()
+		const lines = log.mock.calls.map(call => call.join(' '))
+		log.mockRestore()
+		expect(passed, 'сразу, через 23 часа и через 25').toEqual([250, 0, 250])
+		expect(lines).toHaveLength(1 + 251 + 1)
+		expect(lines[0]).toBe('account: письма на сегодня кончились, код никому не уходит')
 	})
 
 	it('сбой базы и почты не съедает письма, которые человек так и не получил', async () => {
@@ -224,6 +250,24 @@ describe.skipIf(!url)('личный кабинет', async () => {
 		log.mockRestore()
 		const enter = await loginRoute.POST(request('POST', { email, code: mail.sent.at(-1)!.code, items: [] }))
 		expect(enter.status).toBe(200)
+	})
+
+	it('опоздавшее первое письмо не включает код второго, которое ещё не ушло', async () => {
+		const email = 'late@example.com'
+		const letters: { code: string; send: () => void }[] = []
+		mail.during = code => new Promise(resolve => letters.push({ code, send: resolve }))
+		const enter = async () => (await loginRoute.POST(request('POST', { email, code: letters[1].code, items: [] }))).status
+		const first = askCode(email)
+		await vi.waitFor(() => expect(letters).toHaveLength(1))
+		await (await getDb()).query(`UPDATE account_codes SET sent_at = now() - interval '1 minute'`)
+		const second = askCode(email)
+		await vi.waitFor(() => expect(letters).toHaveLength(2))
+		letters[0].send()
+		expect((await first).status).toBe(200)
+		expect(await enter()).toBe(400)
+		letters[1].send()
+		expect((await second).status).toBe(200)
+		expect(await enter()).toBe(200)
 	})
 
 	it('письма: не чаще раза в минуту и не больше пяти в час на адрес', async () => {

@@ -74,6 +74,33 @@ test('сайдбары: разделы у теста, тесты у статьи
 	await expect(page.getByRole('region', { name: 'Тесты из статьи' })).toBeVisible()
 })
 
+test('форма заявки: телефон уходит с заявкой, но в разметке его нет', async ({ page }, info) => {
+	await prepare(page)
+	let sent: Record<string, unknown> = {}
+	await page.route('**/api/lead', route => {
+		sent = route.request().postDataJSON()
+		return route.fulfill({ json: { ok: true } })
+	})
+	await page.goto('/')
+	const form = page.locator('form').filter({ has: page.getByLabel('Телефон') })
+	await expect(form).toHaveClass(/ym-hide-content/)
+	await form.getByLabel('Имя').fill('Анна')
+	await form.getByLabel('Телефон').pressSequentially('9161234567')
+	await expect(form.getByLabel('Телефон')).toHaveValue('(916) 123-45-67')
+	// Вебвизор записывает атрибуты даже у скрытых полей, прячет он только само поле телефона
+	const leaks = await form.evaluate(
+		el =>
+			[...el.querySelectorAll('*:not([type=tel])')].filter(node =>
+				[...node.attributes].some(({ value }) => value.replace(/\D/g, '').includes('9161234567'))
+			).length
+	)
+	expect(leaks).toBe(0)
+	await press(info, form.locator('label[for="lead-agree"]').first())
+	await press(info, form.getByRole('button', { name: 'Оставить заявку' }))
+	await expect(page.getByText('Заявка отправлена')).toBeVisible()
+	expect(sent).toMatchObject({ name: 'Анна', phone: '+79161234567', agree: true })
+})
+
 test('404 для несуществующей страницы', async ({ page }, info) => {
 	const errors = await prepare(page)
 	const res = await page.goto('/net-takoy-stranicy')

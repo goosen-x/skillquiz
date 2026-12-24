@@ -4,10 +4,9 @@ import { hashEmail, newCode } from '@/lib/account/crypto'
 import { fail, guarded, loginEnabled } from '@/lib/account/http'
 import { sendCode } from '@/lib/account/mail'
 import { activateCode, dropCode, saveCode } from '@/lib/account/store'
-import { allowAll, clientIp, giveBack, type Limit } from '@/lib/rate-limit'
+import { allow, clientIp, giveBack, spend, type Limit } from '@/lib/rate-limit'
 
-const HOUR = 60 * 60_000
-const DAY = 24 * HOUR
+const DAY = 24 * 60 * 60_000
 /** Больше писем за сутки сайт не отправит. Число держим ниже суточного предела почтового ящика */
 const MAILS_PER_DAY = 250
 
@@ -23,11 +22,8 @@ function inbox(email: string): string {
 export async function POST(request: NextRequest) {
 	return guarded(request, async () => {
 		if (!loginEnabled()) return fail('Вход пока не работает', 503)
-		// Суточный предел нужен, чтобы один скрипт не занял все письма и не закрыл вход остальным
-		const ip = clientIp(request)
-		if (!allowAll([[`code:hour:${ip}`, 30, HOUR], [`code:day:${ip}`, 50, DAY]])) {
-			return fail('Слишком много запросов. Попробуйте позже', 429)
-		}
+		// Предел небольшой, чтобы один скрипт не занял все письма и не закрыл вход остальным
+		if (!allow(`code:${clientIp(request)}`, 20, DAY)) return fail('Слишком много запросов. Попробуйте позже', 429)
 		const parsed = schema.safeParse(await request.json().catch(() => null))
 		if (!parsed.success) return fail('Проверьте адрес почты и согласие', 400)
 		const { email } = parsed.data
@@ -36,10 +32,14 @@ export async function POST(request: NextRequest) {
 		const personal = `inbox:${hashEmail(inbox(email))}`
 		const limits: Limit[] = [
 			[personal, 10, DAY],
-			['mails:hour', 200, HOUR],
-			['mails:day', MAILS_PER_DAY, DAY]
+			['mails', MAILS_PER_DAY, DAY]
 		]
-		if (!allowAll(limits)) return fail('Писем с кодом сегодня уже много. Попробуйте позже', 429)
+		const full = spend(limits)
+		if (full) {
+			// Вход закрыт всем: узнать об этом надо из лога, а не из жалоб
+			if (full === 'mails') console.error('account: письма на сегодня кончились, код никому не уходит')
+			return fail('Писем с кодом сегодня уже много. Попробуйте позже', 429)
+		}
 
 		const emailHash = hashEmail(email)
 		const code = newCode()
@@ -59,6 +59,7 @@ export async function POST(request: NextRequest) {
 			// Текст ошибки не пишем: почтовый сервер повторяет в нём адрес человека
 			const { code: reason, responseCode } = error as { code?: string; responseCode?: number }
 			console.error('account: письмо с кодом не ушло', reason ?? 'без кода', responseCode ?? '')
+			// Общий предел не возвращаем: почтовый сервис считает и отказы, из-за них он может закрыть ящик
 			giveBack(personal)
 			await dropCode(emailHash, code)
 			return fail('Не получилось отправить письмо. Проверьте адрес и попробуйте ещё раз', 502)

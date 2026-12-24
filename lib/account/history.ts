@@ -149,7 +149,10 @@ const sync = () =>
 
 /** Работает ли на сайте вход. Заодно сверяет с сервером, вошёл ли человек */
 export async function checkLogin(): Promise<boolean> {
+	const started = session
 	const { login, signedIn } = await call<{ login: boolean; signedIn: boolean }>('GET', '/api/account')
+	// Пока шёл запрос, человек вошёл или вышел: ответ уже устарел
+	if (session !== started) return login
 	const current = snapshot()
 	if (signedIn && current.account === null) write({ ...current, account: '' })
 	// Кабинет удалили с другого устройства или прошло полгода
@@ -172,12 +175,16 @@ export function addResult(quiz: string, code: string) {
 	if (account !== null) sync().catch(() => undefined)
 }
 
-export const removeResult = (entry: HistoryEntry) =>
-	inTurn(async () => {
+export function removeResult(entry: HistoryEntry) {
+	const started = session
+	return inTurn(async () => {
+		// Запись осталась в кабинете: сказать «удалён» было бы неправдой
+		if (session !== started) throw new Error('Вы вышли раньше, чем результат удалился. Войдите и удалите его ещё раз')
 		if (snapshot().account !== null) await call('DELETE', '/api/account/results', plain(entry))
 		const current = snapshot()
 		write({ ...current, entries: current.entries.filter(e => entryKey(e) !== entryKey(entry)) })
 	})
+}
 
 /** «Вернуть» после удаления */
 export function restoreResult(entry: HistoryEntry) {
@@ -195,12 +202,13 @@ export async function signIn(email: string, code: string): Promise<HistoryRow[]>
 
 /**
  * Выход убирает историю с устройства: телефон могут взять другие. Чего в кабинете ещё нет, уходит вместе с запросом.
- * Очереди не ждёт: человек может сразу закрыть вкладку
+ * Очереди не ждёт: человек может сразу закрыть вкладку. false: в кабинет попало не всё, остаток лежит в браузере
  */
-export async function signOut() {
+export async function signOut(): Promise<boolean> {
 	const items = unsynced().map(plain)
 	const { saved } = await call<{ saved: boolean }>('POST', '/api/account/logout', { items })
 	forget(saved ? items : [])
+	return !snapshot().entries.length
 }
 
 export async function deleteAccount() {

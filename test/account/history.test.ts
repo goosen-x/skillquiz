@@ -30,10 +30,18 @@ async function open(entries: LocalEntry[], account: string | null) {
 	storage.setItem('sq:history', JSON.stringify(entries))
 	if (account !== null) storage.setItem('sq:account', account)
 	vi.stubGlobal('localStorage', storage)
+	const listeners: ((event: { key: string }) => void)[] = []
+	vi.stubGlobal('window', { addEventListener: (_: string, listener: (event: { key: string }) => void) => listeners.push(listener) })
 	vi.resetModules()
 	const history = await import('@/lib/account/history')
 	const left = () => ({ entries: JSON.parse(String(storage.getItem('sq:history'))), account: storage.getItem('sq:account') })
-	return { ...history, left }
+	/** Значение поменяла соседняя вкладка */
+	const otherTab = (key: string, value: string | null) => {
+		if (value === null) storage.removeItem(key)
+		else storage.setItem(key, value)
+		listeners.forEach(listener => listener({ key }))
+	}
+	return { ...history, left, otherTab }
 }
 
 beforeEach(() => {
@@ -72,7 +80,7 @@ describe('история в браузере', () => {
 	it('выход отправляет последнее в кабинет и ничего не оставляет', async () => {
 		const device = await open([mine, copy], 'a•••@mail.ru')
 		respond = () => ({ body: { saved: true } })
-		await device.signOut()
+		expect(await device.signOut()).toBe(true)
 		expect(requests).toEqual([{ method: 'POST', path: '/api/account/logout', body: { items: [mine] } }])
 		expect(device.left()).toEqual({ entries: [], account: null })
 	})
@@ -80,7 +88,7 @@ describe('история в браузере', () => {
 	it('при выходе база лежала: неотправленное остаётся, чтобы не пропало', async () => {
 		const device = await open([mine, copy], 'a•••@mail.ru')
 		respond = () => ({ body: { saved: false } })
-		await device.signOut()
+		expect(await device.signOut(), 'человеку скажут, что в кабинет попало не всё').toBe(false)
 		expect(device.left()).toEqual({ entries: [mine], account: null })
 	})
 
@@ -150,6 +158,69 @@ describe('история в браузере', () => {
 		answers[0]([copy])
 		expect(await loading).toEqual([])
 		expect(device.left()).toEqual({ entries: [], account: 'a•••@mail.ru' })
+	})
+
+	it('в соседней вкладке вышли и вошли с похожей почтой: прежняя история не возвращается', async () => {
+		const device = await open([copy], 'a•••@mail.ru')
+		const answers = slowCabinet()
+		const loading = device.loadRows()
+		await settle()
+		device.otherTab('sq:history', '[]')
+		device.otherTab('sq:account', null)
+		device.otherTab('sq:account', 'a•••@mail.ru')
+		answers[0]([copy])
+		expect(await loading).toEqual([])
+		expect(device.left()).toEqual({ entries: [], account: 'a•••@mail.ru' })
+	})
+
+	it('удалили и сразу вышли: человек узнаёт, что в кабинете запись осталась', async () => {
+		const device = await open([copy], 'a•••@mail.ru')
+		const answers = slowCabinet()
+		const loading = device.loadRows()
+		const refused = expect(device.removeResult(copy)).rejects.toThrow('Вы вышли раньше')
+		await settle()
+		await device.signOut()
+		answers[0]([copy])
+		await Promise.all([loading, refused])
+		expect(requests.map(r => r.path)).toEqual(['/api/account/results', '/api/account/logout'])
+	})
+
+	it('опоздавшая проверка входа не отменяет того, что человек уже сделал', async () => {
+		const device = await open([copy], 'a•••@mail.ru')
+		let answer = (_: { login: boolean; signedIn: boolean }) => {}
+		respond = ({ method }) =>
+			method === 'GET'
+				? new Promise<Answer>(resolve => (answer = body => resolve({ body })))
+				: { body: { saved: true, rows: [] } }
+		const beforeExit = device.checkLogin()
+		await settle()
+		await device.signOut()
+		answer({ login: true, signedIn: true })
+		await beforeExit
+		expect(device.left(), 'вышел и остался вышедшим').toEqual({ entries: [], account: null })
+
+		const beforeEntry = device.checkLogin()
+		await settle()
+		await device.signIn('anna@mail.ru', '123456')
+		answer({ login: true, signedIn: false })
+		await beforeEntry
+		expect(device.left().account, 'вошёл и остался вошедшим').toBe('a•••@mail.ru')
+	})
+
+	it('отказ на запрос из прошлого сеанса не закрывает новый', async () => {
+		const device = await open([copy], 'a•••@mail.ru')
+		let refuse = () => {}
+		respond = ({ path }) =>
+			path === '/api/account/results'
+				? new Promise<Answer>(resolve => (refuse = () => resolve({ status: 401, body: { error: 'Войдите в кабинет ещё раз' } })))
+				: { body: { saved: true, rows: [row(mine)] } }
+		const loading = device.loadRows()
+		await settle()
+		await device.signOut()
+		await device.signIn('boris@mail.ru', '123456')
+		refuse()
+		await expect(loading).rejects.toThrow('Войдите')
+		expect(device.left()).toEqual({ entries: [{ ...mine, synced: true }], account: 'b•••@mail.ru' })
 	})
 
 	it('больше 300 записей не бывает, двойное «Вернуть» не создаёт копию', async () => {

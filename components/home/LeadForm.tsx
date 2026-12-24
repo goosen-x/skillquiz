@@ -27,6 +27,7 @@ const LINK = 'underline underline-offset-2'
 export function LeadForm() {
 	const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
 	const [error, setError] = useState('')
+	const [phone, setPhone] = useState('')
 
 	async function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault()
@@ -39,7 +40,7 @@ export function LeadForm() {
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify({
 					name: data.get('name'),
-					phone: data.get('phone'),
+					phone,
 					message: data.get('message'),
 					company: data.get('company'),
 					agree: data.get('agree') === 'on',
@@ -81,7 +82,8 @@ export function LeadForm() {
 				const first = event.currentTarget.querySelector<HTMLElement>(':invalid')
 				if (first === event.target) first.focus()
 			}}
-			className='on-white gap-0'
+			// ym-hide-content: иначе Метрика забирает хеш телефона, как только человек ушёл с поля
+			className='ym-hide-content on-white gap-0'
 		>
 			<div className='grid items-start gap-x-4 md:grid-cols-2 lg:grid-cols-1 min-[85rem]:grid-cols-2'>
 				<Field className='gap-0'>
@@ -110,7 +112,8 @@ export function LeadForm() {
 					</FieldLabel>
 					<PhoneInput
 						id='lead-phone'
-						name='phone'
+						// Без name: с ним номер лежит ещё и в скрытом поле, а его Вебвизор записывает целиком
+						onValueChange={setPhone}
 						required
 						defaultCountry='RU'
 						locale='ru'
