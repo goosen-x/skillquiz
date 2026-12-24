@@ -30,7 +30,7 @@ test('кабинет: пустой', async ({ page }, info) => {
 	await expect(page.locator('h1')).toHaveText('Личный кабинет')
 	await expect(page.getByRole('heading', { name: 'Здесь появятся ваши результаты' })).toBeVisible()
 	await expect(page.getByRole('heading', { name: 'С чего начать' })).toBeVisible()
-	// Вебвизор Метрики кабинет не записывает: так обещает политика
+	// В записи Вебвизора вместо текста кабинета случайные буквы: так обещает политика
 	await expect(page.locator('.ym-hide-content').filter({ hasText: 'Здесь появятся ваши результаты' })).toHaveCount(1)
 	// Вход на сервере не настроен: формы нет
 	await expect(page.getByLabel('Почта')).toHaveCount(0)
@@ -149,6 +149,7 @@ test('кабинет: вход по коду из письма и выход', a
 	await page.screenshot({ path: shot(info, 'account-signed-in'), fullPage: true })
 
 	await press(info, page.getByRole('button', { name: 'Выйти' }))
+	await expect(page.getByText('История убрана из этого браузера')).toBeVisible()
 	await expect(page.getByRole('heading', { name: 'Здесь появятся ваши результаты' })).toBeVisible()
 	expect(await page.evaluate(() => localStorage.getItem('sq:account'))).toBeNull()
 	expect(errors.filter(e => !e.includes('400'))).toEqual([])
@@ -191,32 +192,38 @@ test('кабинет: при выходе последний результат 
 	await page.goto('/account')
 	await press(info, page.getByRole('button', { name: 'Выйти' }))
 	await expect(page.getByText('последние результаты не попали в кабинет')).toBeVisible()
-	await expect(page.getByText('Результаты остались в кабинете')).toHaveCount(0)
+	await expect(page.getByText('История убрана из этого браузера')).toHaveCount(0)
 	await expect(page.getByTestId('history-card')).toHaveCount(1)
 })
 
-test('кабинет: пока результат удаляется, второй раз не нажать', async ({ page }, info) => {
+test('кабинет: пока результат удаляется, второй раз не нажать', async ({ page }) => {
 	await prepare(page)
 	await mockAccount(page, { login: true, signedIn: true })
 	const entry = { quiz: 'stress-level', code: code(1), at: Date.now() }
 	await withHistory(page, [{ ...entry, synced: true }], { 'sq:account': 'a•••@mail.ru' })
+	let removals = 0
 	let answer = () => {}
 	const allowed = new Promise<void>(resolve => (answer = resolve))
 	await page.route('**/api/account/results', async route => {
 		if (route.request().method() === 'POST') {
 			return route.fulfill({ json: { rows: [{ ...entry, summary: { title: 'Итог', value: '1 из 2', percent: 50 } }] } })
 		}
+		removals++
 		await allowed
 		await route.fulfill({ json: { ok: true } })
 	})
 	await page.goto('/account')
 	await expect(page.getByText('1 из 2')).toBeVisible()
 	const remove = page.getByRole('button', { name: /Удалить результат: Тест на уровень стресса/ })
-	await press(info, remove)
+	await remove.press('Enter')
 	await expect(remove).toBeDisabled()
+	// С клавиатуры можно повторить, если удалить не вышло
+	await expect(remove).toBeFocused()
+	await remove.press('Enter')
 	answer()
 	await expect(page.getByText('Результат удалён')).toBeVisible()
 	await expect(page.getByTestId('history-card')).toHaveCount(0)
+	expect(removals).toBe(1)
 })
 
 test('кабинет: опоздавшие итоги не стирают те, что пришли со входом', async ({ page }, info) => {
