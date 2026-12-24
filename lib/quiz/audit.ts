@@ -202,8 +202,10 @@ export function auditQuiz(quiz: AnyQuiz, options: AuditOptions = {}): AuditRepor
 	// Вопросы: варианты внутри вопроса не повторяются, тексты вопросов уникальны
 	const seenQ = new Set<string>()
 	quiz.questions.forEach((q, i) => {
-		if (seenQ.has(q.text)) issues.push(`вопрос ${i + 1} повторяет текст другого вопроса`)
-		seenQ.add(q.text)
+		// У заданий с рисунком текст общий («Какой рисунок…»), различает их сам рисунок
+		const key = 'figure' in q && q.figure ? q.text + JSON.stringify(q.figure) : q.text
+		if (seenQ.has(key)) issues.push(`вопрос ${i + 1} повторяет текст другого вопроса`)
+		seenQ.add(key)
 		const opts = q.options.map(o => (typeof o === 'string' ? o : o.text))
 		if (new Set(opts).size !== opts.length) issues.push(`вопрос ${i + 1}: варианты повторяются`)
 	})
@@ -267,6 +269,7 @@ export function auditQuiz(quiz: AnyQuiz, options: AuditOptions = {}): AuditRepor
 		const topics = Object.keys(quiz.topics)
 		quiz.questions.forEach((q, i) => {
 			if (q.correct >= q.options.length) issues.push(`вопрос ${i + 1}: правильного варианта ${q.correct} нет`)
+			if (q.optionFigures && q.optionFigures.length !== q.options.length) issues.push(`вопрос ${i + 1}: рисунков не столько же, сколько вариантов`)
 			if (!topics.includes(q.topic)) issues.push(`вопрос ${i + 1}: темы «${q.topic}» нет`)
 		})
 		for (const t of topics) {

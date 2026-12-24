@@ -15,6 +15,7 @@
  */
 
 import type { CategoryId } from './categories'
+import type { Figure } from './figures'
 
 /* ------------------------------------------------------------------ */
 /* Общие части                                                         */
@@ -359,6 +360,10 @@ export interface KnowledgeQuestion<Tp extends string> {
 	/** Разбор: почему верен именно этот ответ */
 	explanation: string
 	topic: Tp
+	/** Рисунок к заданию */
+	figure?: Figure
+	/** Варианты-рисунки, по одному на каждый пункт options */
+	optionFigures?: Figure[]
 }
 
 export type KnowledgeOmittable = 'comparison' | 'topics'

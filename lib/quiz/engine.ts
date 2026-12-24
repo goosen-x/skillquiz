@@ -622,7 +622,12 @@ function buildKnowledge(quiz: KnowledgeQuiz, answers: Answers): ResultBlock[] {
 			yourAnswer: q.options[answers[i]],
 			correctAnswer: q.options[q.correct],
 			correct: s.perQuestion[i],
-			explanation: q.explanation
+			explanation: q.explanation,
+			...(q.figure && { figure: q.figure }),
+			...(q.optionFigures && {
+				yourFigure: q.optionFigures[answers[i]],
+				correctFigure: q.optionFigures[q.correct]
+			})
 		}))
 	}
 	const builders: SlotBuilders<(typeof TEMPLATES.knowledge)[number]> = {

@@ -91,6 +91,13 @@ export default function HomePage() {
 				/>
 			</section>
 
+			<section className='container py-12 sm:py-16' aria-labelledby='how-title'>
+				<h2 id='how-title' className={`${H2} mb-8`}>
+					Как устроены тесты
+				</h2>
+				<HowItWorks />
+			</section>
+
 			<section className='container py-12 sm:py-16' aria-labelledby='popular-title'>
 				<div className={HEAD}>
 					<div>
@@ -107,13 +114,6 @@ export default function HomePage() {
 					</Link>
 				</div>
 				<PopularQuizzes cards={getStarterCards()} />
-			</section>
-
-			<section className='container py-12 sm:py-16' aria-labelledby='how-title'>
-				<h2 id='how-title' className={`${H2} mb-8`}>
-					Как устроены тесты
-				</h2>
-				<HowItWorks />
 			</section>
 
 			{posts.length > 0 && (

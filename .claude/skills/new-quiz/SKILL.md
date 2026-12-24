@@ -60,6 +60,7 @@ export default defineLevelQuiz({ kind: 'level', slug: '…', … })
 
 1. Слаг в `content/quizzes/slugs.ts` (в свою категорию).
 2. Импорт и строка в `content/quizzes/index.ts`.
+3. Строка в подборе раздела: `choose` в `lib/quiz/category-texts.ts` (без неё упадёт `categories.test.ts`).
 
 ## 4. Проверить (до «✓» и зелёного)
 

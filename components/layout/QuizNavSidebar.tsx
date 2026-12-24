@@ -21,7 +21,7 @@ export function QuizNavSidebar({
 	return (
 		<nav
 			aria-label='Все тесты по разделам'
-			className='rounded-3xl border bg-card p-3'
+			className='px-1'
 		>
 			<Link
 				href='/tests'
@@ -47,7 +47,7 @@ export function QuizNavSidebar({
 										>
 											<Icon className='h-4 w-4' />
 										</span>
-										<span className='min-w-0 flex-1'>{c.short}</span>
+										<span className='min-w-0 flex-1 truncate'>{c.short}</span>
 										<span className='text-xs text-muted-foreground'>
 											{c.count}
 										</span>

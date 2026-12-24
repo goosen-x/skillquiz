@@ -1,0 +1,22 @@
+/* Место под ошибку занято всегда: текст проявляется, а вёрстка стоит на месте */
+.slot {
+	min-height: 1.25rem;
+	margin-top: 0.25rem;
+}
+
+.slot > p {
+	animation: error-in 220ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@keyframes error-in {
+	from {
+		opacity: 0;
+		transform: translateY(-0.375rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.slot > p {
+		animation: none;
+	}
+}

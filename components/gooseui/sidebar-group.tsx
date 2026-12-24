@@ -41,7 +41,7 @@ export function SidebarGroupLabel({
 			)}
 			{...props}
 		>
-			<span className='flex-1 truncate'>{children}</span>
+			<span className='min-w-0 flex-1'>{children}</span>
 			<ChevronRight
 				data-slot='gooseui-sidebar-chevron'
 				aria-hidden='true'

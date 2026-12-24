@@ -5,6 +5,7 @@ import { Users } from 'lucide-react'
 import type { ComparisonData } from '@/lib/quiz/blocks'
 import { MIN_SAMPLE, type StatsResponse } from '@/lib/quiz/stats-types'
 import { setClientStats } from '@/lib/quiz/client-stats'
+import { cn } from '@/lib/utils'
 import { peopleLabel } from '@/lib/utils/pluralize'
 
 /** Полоса «где вы среди прошедших»: маркер на позиции перцентиля */
@@ -40,9 +41,13 @@ export function Comparison({ data, code }: { data: ComparisonData; code: string 
 
 	const reliable = stats?.reliable === true
 	const count = stats?.count ?? 0
+	// В тесте с верными ответами почти любой обгонит случайные клики, такой ориентир обманывает
+	const waiting = data.kind === 'knowledge' && !reliable
 
 	const note = reliable ? (
 		<>По данным {peopleLabel(count)}, прошедших этот тест на SkillQuiz.</>
+	) : waiting ? (
+		<>Сравнение появится, когда тест пройдут хотя бы {MIN_SAMPLE} человек. Сохраните ссылку на результат и загляните позже.</>
 	) : (
 		<>
 			Пока тест прошли {count > 0 ? peopleLabel(count) : 'совсем немного человек'}, а для честного сравнения нужно хотя бы{' '}
@@ -76,7 +81,7 @@ export function Comparison({ data, code }: { data: ComparisonData; code: string 
 				</div>
 			)}
 
-			{data.metrics.length > 0 && (
+			{!waiting && data.metrics.length > 0 && (
 				<ul className='space-y-5'>
 					{data.metrics.map(m => {
 						const real = reliable ? stats?.percentiles[m.key] : undefined
@@ -99,7 +104,7 @@ export function Comparison({ data, code }: { data: ComparisonData; code: string 
 				</ul>
 			)}
 
-			<p className='mt-5 text-sm leading-relaxed text-muted-foreground'>{stats === null ? 'Загружаем статистику…' : note}</p>
+			<p className={cn('text-sm leading-relaxed text-muted-foreground', !waiting && 'mt-5')}>{stats === null ? 'Загружаем статистику…' : note}</p>
 		</section>
 	)
 }
