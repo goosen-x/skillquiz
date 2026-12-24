@@ -576,7 +576,7 @@ function buildTypology(quiz: TypologyQuiz, answers: Answers): ResultBlock[] {
 					id: r.id,
 					label: quiz.types[r.id].title,
 					percent: round(r.percent),
-					level: r.id === s.primary.id ? 'Ваш тип' : `${round(r.percent)}%`
+					...(r.id === s.primary.id && { level: 'Ваш тип' })
 				}))
 			}
 		}),

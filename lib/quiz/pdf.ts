@@ -205,7 +205,7 @@ export function buildResultPdf(result: QuizResult, opts: PdfOptions): jsPDF {
 					font('semibold', 10)
 					doc.text(clean(item.label), M, y + 3.5)
 					font('normal', 9.5, C.muted)
-					doc.text(clean(`${item.percent}% · ${item.level}`), PAGE_W - M, y + 3.5, { align: 'right' })
+					doc.text(clean(`${item.percent}%${item.level ? ` · ${item.level}` : ''}`), PAGE_W - M, y + 3.5, { align: 'right' })
 					y += 5.2
 					bar(item.percent)
 					y += 0.8

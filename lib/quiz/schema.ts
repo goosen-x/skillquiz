@@ -315,7 +315,7 @@ const scaleChartData = z
 	.object({
 		title: text,
 		chart: z.enum(['bars', 'radar']),
-		items: z.array(z.object(scaleItem).strict()).min(2)
+		items: z.array(z.object({ ...scaleItem, level: text.optional() }).strict()).min(2)
 	})
 	.strict()
 

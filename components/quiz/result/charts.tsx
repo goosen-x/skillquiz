@@ -59,7 +59,7 @@ export function Bars({ items }: { items: ScaleChartData['items'] }) {
 					<div className='flex items-baseline justify-between gap-3 text-sm'>
 						<span className='font-medium'>{item.label}</span>
 						<span className='shrink-0 text-muted-foreground tabular-nums'>
-							{item.percent}% · {item.level}
+							{item.percent}%{item.level && ` · ${item.level}`}
 						</span>
 					</div>
 					<div className='mt-1.5 h-4 overflow-hidden rounded-full border bg-card'>
