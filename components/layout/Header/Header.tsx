@@ -10,7 +10,7 @@ export default function Header() {
 	return (
 		<header
 			data-site-header
-			className='sticky top-0 z-50 w-full'
+			className='safe-bleed sticky top-0 z-50'
 		>
 			{/* Вместо линии снизу фон шапки плавно растворяется: содержимое уходит под неё без резкого края */}
 			<div

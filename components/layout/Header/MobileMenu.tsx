@@ -29,7 +29,7 @@ export function MobileMenu({ categories }: Props) {
 					<Menu aria-hidden='true' />
 				</button>
 			</SheetTrigger>
-			<SheetContent side='right' className='z-[100] flex w-[85vw] max-w-sm flex-col gap-1 overflow-y-auto px-3 pt-12'>
+			<SheetContent side='right' className='z-[100] flex w-[85vw] max-w-sm flex-col gap-1 overflow-y-auto pt-12 pr-[calc(0.75rem+var(--safe-r))] pb-[calc(1.5rem+var(--safe-b))] pl-3'>
 				<SheetTitle className='sr-only'>Меню</SheetTitle>
 				<nav aria-label='Мобильная навигация' className='flex flex-col gap-1'>
 					{NAV_ITEMS.map(({ href, label, match }) => (

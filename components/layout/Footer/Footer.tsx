@@ -11,7 +11,7 @@ export function Footer() {
 	const categories = getCategoriesWithCounts()
 
 	return (
-		<footer className='mt-10 bg-muted/30'>
+		<footer className='safe-bleed mt-10 bg-muted/30'>
 			<div className='container py-6 sm:py-8'>
 				<div className='grid grid-cols-1 gap-6 lg:grid-cols-12'>
 					<div className='lg:col-span-4'>
