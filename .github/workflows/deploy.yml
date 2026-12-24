@@ -22,6 +22,7 @@ env:
   DEPLOY_ENV: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'preview' || 'production' }}
   SITE_URL: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'https://preview.skillquiz.ru' || 'https://skillquiz.ru' }}
   TAG: ${{ github.ref == 'refs/heads/dev' && format('preview-{0}', github.sha) || github.sha }}
+  LATEST: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'preview' || 'latest' }}
 
 jobs:
   check:
@@ -77,7 +78,8 @@ jobs:
           NEXT_PUBLIC_DEPLOY_ENV: ${{ env.DEPLOY_ENV }}
           NEXT_TELEMETRY_DISABLED: 1
           SKIP_TYPE_CHECK: 1
-      - run: docker build -t $IMAGE:$TAG .
+      # Неизменившиеся слои (картинки, статьи) берутся из прошлого образа: их не отправляют, и сервер их не скачивает
+      - run: docker build --cache-from type=registry,ref=$IMAGE:$LATEST --cache-to type=inline -t $IMAGE:$TAG .
       - name: Образ запускается и отвечает
         run: |
           docker run -d --name app -p 3000:3000 $IMAGE:$TAG
@@ -89,7 +91,6 @@ jobs:
       - name: Образ в ghcr.io
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
         env:
-          LATEST: ${{ env.DEPLOY_ENV == 'preview' && 'preview' || 'latest' }}
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin

@@ -6,12 +6,13 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
+# Сначала то, что меняется редко
 COPY public ./public
-COPY --chown=node:node .next/standalone ./
-COPY --chown=node:node .next/static ./.next/static
 # Читаются с диска во время работы: статьи блога и схема БД
 COPY _posts ./_posts
 COPY lib/db/schema.sql ./lib/db/schema.sql
+COPY --chown=node:node .next/standalone ./
+COPY --chown=node:node .next/static ./.next/static
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
