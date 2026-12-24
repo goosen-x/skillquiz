@@ -9,10 +9,10 @@ const SIGN_IN = 'Войдите в кабинет ещё раз'
 
 /** Принимает новые прохождения и отдаёт всю историю кабинета с итогами */
 export async function POST(request: NextRequest) {
-	if (!allow(`account:${clientIp(request)}`, 60, 60_000)) return fail('Слишком много запросов', 429)
-	const parsed = z.object({ items: entriesSchema }).safeParse(await request.json().catch(() => null))
-	if (!parsed.success) return fail('Некорректный запрос', 400)
-	return guarded(async () => {
+	return guarded(request, async () => {
+		if (!allow(`account:${clientIp(request)}`, 60, 60_000)) return fail('Слишком много запросов', 429)
+		const parsed = z.object({ items: entriesSchema }).safeParse(await request.json().catch(() => null))
+		if (!parsed.success) return fail('Некорректный запрос', 400)
 		const id = await currentAccount(request)
 		if (!id) return fail(SIGN_IN, 401)
 		await addResults(id, validEntries(parsed.data.items))
@@ -22,9 +22,9 @@ export async function POST(request: NextRequest) {
 
 /** Удалить одно прохождение */
 export async function DELETE(request: NextRequest) {
-	const parsed = entrySchema.safeParse(await request.json().catch(() => null))
-	if (!parsed.success) return fail('Некорректный запрос', 400)
-	return guarded(async () => {
+	return guarded(request, async () => {
+		const parsed = entrySchema.safeParse(await request.json().catch(() => null))
+		if (!parsed.success) return fail('Некорректный запрос', 400)
 		const id = await currentAccount(request)
 		if (!id) return fail(SIGN_IN, 401)
 		await removeResult(id, parsed.data)

@@ -118,7 +118,7 @@ test('кабинет: вход по коду из письма и выход', a
 			json: { rows: [local, phone].map(e => ({ ...e, summary: { title: 'Итог', value: '1 из 2', percent: 50 } })) }
 		})
 	})
-	await page.route('**/api/account/logout', route => route.fulfill({ json: { ok: true } }))
+	await page.route('**/api/account/logout', route => route.fulfill({ json: { saved: true } }))
 	await page.goto('/account')
 
 	await page.getByLabel('Почта').fill('anna@mail.ru')
@@ -160,7 +160,7 @@ test('кабинет: вышли, пока грузилась история', a
 		await signedOut
 		await route.fulfill({ json: { rows: [{ ...entry, summary: { title: 'Итог', value: '1 из 2', percent: 50 } }] } })
 	})
-	await page.route('**/api/account/logout', route => route.fulfill({ json: { ok: true } }))
+	await page.route('**/api/account/logout', route => route.fulfill({ json: { saved: true } }))
 	await page.goto('/account')
 	await press(info, page.getByRole('button', { name: 'Выйти' }))
 	const empty = page.getByRole('heading', { name: 'Здесь появятся ваши результаты' })
@@ -173,4 +173,44 @@ test('кабинет: вышли, пока грузилась история', a
 	// Опоздавший ответ не должен вернуть историю на устройство
 	await expect(empty).toBeVisible()
 	expect(await page.evaluate(() => [localStorage.getItem('sq:history'), localStorage.getItem('sq:account')])).toEqual(['[]', null])
+})
+
+test('кабинет: код уже пришёл, а страница перезагрузилась', async ({ page }, info) => {
+	await prepare(page)
+	await mockAccount(page, { login: true, signedIn: false })
+	let letters = 0
+	await page.route('**/api/account/code', route => {
+		letters++
+		return route.fulfill({ json: { ok: true } })
+	})
+	await page.route('**/api/account/login', route => route.fulfill({ json: { rows: [] } }))
+	await page.goto('/account')
+	const have = page.getByRole('button', { name: 'Код уже есть' })
+	await page.getByLabel('Почта').fill('anna@mail.ru')
+	await press(info, have)
+	await expect(page.getByText('Отметьте согласие')).toBeVisible()
+	await press(info, page.locator('label[for="account-agree"]').first())
+	await press(info, have)
+	await page.getByLabel('Код из письма').pressSequentially('123456')
+	await expect(page.getByRole('heading', { name: 'Вы вошли' })).toBeVisible()
+	expect(letters, 'новое письмо не запрашивали').toBe(0)
+})
+
+test('кабинет: сеанс кончился на другом устройстве', async ({ page }) => {
+	await prepare(page)
+	await mockAccount(page, { login: true, signedIn: false })
+	const now = Date.now()
+	await withHistory(
+		page,
+		[
+			{ quiz: 'stress-level', code: code(1), at: now },
+			{ quiz: 'stress-level', code: code(3), at: now - DAY, synced: true }
+		],
+		{ 'sq:account': 'a•••@mail.ru' }
+	)
+	await page.goto('/account')
+	await expect(page.getByLabel('Почта')).toBeVisible()
+	// Копия кабинета стёрта, остался только результат, которого в кабинете не было
+	const stored = await page.evaluate(() => [localStorage.getItem('sq:history'), localStorage.getItem('sq:account')])
+	expect(stored).toEqual([JSON.stringify([{ quiz: 'stress-level', code: code(1), at: now }]), null])
 })

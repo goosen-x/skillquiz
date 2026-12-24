@@ -23,19 +23,21 @@ export const entrySchema = z.object({
 export const entriesSchema = z.array(z.unknown()).max(MAX_ENTRIES).pipe(z.array(entrySchema))
 
 const FIRST_DAY = Date.UTC(2025, 0, 1)
+const DAY = 24 * 60 * 60_000
 
-/** Оставляет то, что можно сохранить: тест есть, код к нему подходит, дата похожа на правду */
+/**
+ * Оставляет то, что можно сохранить: тест есть, код похож на настоящий, дата похожа на правду.
+ * Если вопросы в тесте с тех пор изменились, запись остаётся без итога, а не пропадает при входе
+ */
 export function validEntries(items: HistoryEntry[]): HistoryEntry[] {
 	const now = Date.now()
 	return items
-		.filter(({ quiz, code }) => {
-			const q = getQuiz(quiz)
-			return q !== undefined && decodeAnswers(q, code) !== null
-		})
+		.filter(({ quiz, code }) => getQuiz(quiz) !== undefined && /^a[0-9a-z]+$/.test(code))
 		.map(({ quiz, code, at }) => ({
 			quiz,
 			code,
-			at: at === null || at < FIRST_DAY ? null : Math.min(at, now)
+			// Часы на устройстве могут спешить. Дату не поправляем: иначе повторная отправка станет второй попыткой
+			at: at === null || at < FIRST_DAY || at > now + DAY ? null : at
 		}))
 }
 
