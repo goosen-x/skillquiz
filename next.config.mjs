@@ -3,6 +3,8 @@ const nextConfig = {
 	output: 'standalone',
 	poweredByHeader: false,
 	agentRules: false,
+	// На GitHub типы проверяет соседнее задание, второй раз при сборке не нужно
+	typescript: { ignoreBuildErrors: process.env.SKIP_TYPE_CHECK === '1' },
 	async redirects() {
 		return [
 			// Адреса старого PsyTest, которые могли успеть попасть в закладки

@@ -146,11 +146,12 @@ export function BlogListing({
 					minColumnWidth='var(--feed-min)'
 					className={cn(styles.feed, 'mt-8')}
 				>
-					{results.map(post => (
+					{results.map((post, index) => (
 						<ArticleCard
 							key={post.slug}
 							{...post}
 							cover={post.coverImage}
+							first={index === 0}
 							category={categories.find(c => c.id === post.category)}
 							sizes='(min-width: 90rem) 27.5rem, (min-width: 64rem) calc((100vw - 7rem) / 3), (min-width: 40rem) calc(50vw - 2.25rem), calc(100vw - 2rem)'
 							coverClassName={styles.cover}

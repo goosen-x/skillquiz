@@ -49,7 +49,7 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: ${{ matrix.run }}
@@ -59,30 +59,43 @@ jobs:
   build:
     name: Сборка образа
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
       contents: read
       packages: write
     steps:
       - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Типы, тесты и статьи проверяют соседние задания, выкладка ждёт их все
+      - run: pnpm exec next build
+        env:
+          NEXT_PUBLIC_DEPLOY_ENV: ${{ env.DEPLOY_ENV }}
+          NEXT_TELEMETRY_DISABLED: 1
+          SKIP_TYPE_CHECK: 1
+      - run: docker build -t $IMAGE:$TAG .
+      - name: Образ запускается и отвечает
+        run: |
+          docker run -d --name app -p 3000:3000 $IMAGE:$TAG
+          for i in $(seq 40); do curl -sf -o /dev/null http://127.0.0.1:3000/about && break; sleep 0.25; done
+          cover=$(ls public/images/blog | head -1)
+          for path in / /tests /tests/stress-level /blog /account "/_next/image?url=%2Fimages%2Fblog%2F$cover&w=640&q=75"; do
+            curl -sf -o /dev/null -w "%{http_code} %{time_total} с, %{size_download} байт: $path\n" "http://127.0.0.1:3000$path" || { docker logs app; exit 1; }
+          done
+      - name: Образ в ghcr.io
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
-          build-args: |
-            DEPLOY_ENV=${{ env.DEPLOY_ENV }}
-          tags: |
-            ${{ env.IMAGE }}:${{ env.TAG }}
-            ${{ env.IMAGE }}:${{ env.DEPLOY_ENV == 'preview' && 'preview' || 'latest' }}
-          cache-from: type=gha,scope=skillquiz-${{ env.DEPLOY_ENV }}
-          cache-to: type=gha,mode=max,scope=skillquiz-${{ env.DEPLOY_ENV }}
+        env:
+          LATEST: ${{ env.DEPLOY_ENV == 'preview' && 'preview' || 'latest' }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push -q $IMAGE:$TAG
+          docker tag $IMAGE:$TAG $IMAGE:$LATEST
+          docker push -q $IMAGE:$LATEST
 
   deploy:
     name: Выкладка
@@ -111,8 +124,5 @@ jobs:
           port: 22
           envs: DEPLOY_ENV,IMAGE,TAG,GHCR_USER,GHCR_TOKEN
           script_path: scripts/deploy-container.sh
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 20
       - name: Проверка сайта снаружи
         run: node scripts/check-environment.mjs "$SITE_URL" "$DEPLOY_ENV" "$TAG"
