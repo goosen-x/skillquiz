@@ -56,8 +56,9 @@ export default defineTypologyQuiz({
 	related: ['love-language', 'conflict-style', 'self-esteem', 'anxiety-level'],
 	disclaimer: 'psychology',
 	published: '2026-11-21',
-	updated: '2026-12-22',
+	updated: '2026-12-24',
 	typeLabel: 'Ваш стиль привязанности',
+	typesTitle: 'Четыре типа привязанности',
 	tieOrder: ['secure', 'anxious', 'avoidant', 'disorganized'],
 	types: {
 		secure: {

@@ -7,6 +7,7 @@ import type { AnyQuiz } from '@/lib/quiz/types'
 
 import personalityType from './personality-type'
 import temperament from './temperament'
+import eysenck from './eysenck'
 import introvertExtrovert from './introvert-extrovert'
 import stressLevel from './stress-level'
 import anxietyLevel from './anxiety-level'
@@ -43,6 +44,7 @@ import financialCushion from './financial-cushion'
 export const QUIZZES: AnyQuiz[] = [
 	personalityType,
 	temperament,
+	eysenck,
 	introvertExtrovert,
 	stressLevel,
 	anxietyLevel,

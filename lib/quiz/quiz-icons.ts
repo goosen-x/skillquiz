@@ -1,4 +1,5 @@
 import {
+	Crosshair,
 	Anchor,
 	Award,
 	BatteryLow,
@@ -69,6 +70,7 @@ export const QUIZ_ICONS: Record<string, LucideIcon | undefined> = {
 	'social-intelligence': Eye,
 	'stress-level': Flame,
 	temperament: Thermometer,
+	eysenck: Crosshair,
 	'time-management': CalendarClock,
 	'work-life-balance': Scale,
 	'work-motivation': Target

@@ -58,12 +58,13 @@ export default defineTypologyQuiz({
 		'personality-type',
 		'introvert-extrovert',
 		'emotional-stability',
-		'communication-style'
+		'eysenck'
 	],
 	disclaimer: 'psychology',
 	published: '2026-11-21',
-	updated: '2026-12-22',
+	updated: '2026-12-24',
 	typeLabel: 'Ваш темперамент',
+	typesTitle: 'Четыре темперамента',
 	tieOrder: ['sanguine', 'choleric', 'melancholic', 'phlegmatic'],
 	types: {
 		sanguine: {

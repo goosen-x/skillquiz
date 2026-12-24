@@ -48,7 +48,7 @@ export default defineLevelQuiz({
 	related: [
 		'personality-type',
 		'temperament',
-		'communication-style',
+		'eysenck',
 		'social-intelligence'
 	],
 	disclaimer: 'psychology',

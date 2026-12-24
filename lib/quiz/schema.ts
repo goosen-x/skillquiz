@@ -190,6 +190,7 @@ const typologyQuiz = z
 		kind: z.literal('typology'),
 		disclaimer,
 		typeLabel: text,
+		typesTitle: text.optional(),
 		types: z.record(id, typeDef),
 		questions: z.array(pointsQuestion).min(5),
 		tieOrder: z.array(id).min(2),
