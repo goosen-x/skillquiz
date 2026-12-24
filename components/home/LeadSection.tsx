@@ -1,7 +1,5 @@
 import Image from 'next/image'
-import { TelegramIcon } from '@/components/ui/social-icons'
 import { BRAND_YELLOW } from '@/lib/quiz/category-ui'
-import { SITE } from '@/lib/site'
 import { LeadForm } from './LeadForm'
 
 /** Заявка на разработку теста или квиза под заказ */
@@ -20,15 +18,6 @@ export function LeadSection() {
 						SkillQuiz сделала студия GooseLabs. Соберём такой же тест для вашего сайта: с вопросами, подсчётом
 						результата и вашим оформлением
 					</p>
-					<a
-						href={SITE.telegram}
-						target='_blank'
-						rel='noopener noreferrer'
-						className='control-hover relative z-1 mt-6 inline-flex items-center gap-2 rounded-[var(--radius)] border border-neutral-950 bg-white px-5 py-2.5 font-semibold'
-					>
-						<TelegramIcon className='size-5' />
-						Написать в Telegram
-					</a>
 					<Image
 						src='/images/figures/bloom-still.webp'
 						alt=''

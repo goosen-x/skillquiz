@@ -41,6 +41,8 @@ export type PhoneInputProps = Omit<
   locale?: string
   /** Classes for the inner text input */
   inputClassName?: string
+  /** Classes for the error box. Give it a min-height to keep the layout still */
+  errorClassName?: string
   /** External error. Replaces the built-in one and paints the field red */
   error?: React.ReactNode
   /** Built-in check of the number. Pass `false` to turn it off. Default `true` */
@@ -248,6 +250,7 @@ function PhoneInput({
   name,
   className,
   inputClassName,
+  errorClassName,
   style,
   onKeyDown,
   onPaste,
@@ -842,9 +845,15 @@ function PhoneInput({
           />
         )}
       </div>
-      <div aria-live="polite">
+      <div aria-live="polite" className={errorClassName}>
         {message && (
-          <p id={errorId} className="mt-2 text-sm font-medium text-destructive">
+          <p
+            id={errorId}
+            className={cn(
+              "text-sm font-medium text-destructive",
+              !errorClassName && "mt-2",
+            )}
+          >
             {message}
           </p>
         )}
