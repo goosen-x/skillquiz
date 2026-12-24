@@ -37,6 +37,7 @@ function Bar({ percent, color }: { percent: number; color: string }) {
 function RemoveButton({ entry, title }: { entry: HistoryEntry; title: string }) {
 	const [busy, setBusy] = useState(false)
 	const remove = async () => {
+		if (busy) return
 		setBusy(true)
 		try {
 			await removeResult(entry)
@@ -51,8 +52,9 @@ function RemoveButton({ entry, title }: { entry: HistoryEntry; title: string }) 
 		<button
 			type='button'
 			onClick={remove}
-			disabled={busy}
-			className={cn(ICON_BUTTON, ICON_BUTTON_HOVER, 'size-11 disabled:opacity-50')}
+			// Не disabled: с ним кнопка теряет фокус, и с клавиатуры не повторить, если удалить не вышло
+			aria-disabled={busy}
+			className={cn(ICON_BUTTON, ICON_BUTTON_HOVER, 'size-11 aria-disabled:opacity-50')}
 		>
 			<Trash2 aria-hidden='true' />
 			{/* Не aria-label: ym-hide-content прячет от Вебвизора текст, а атрибуты нет */}

@@ -177,7 +177,7 @@ describe('история в браузере', () => {
 		const device = await open([copy], 'a•••@mail.ru')
 		const answers = slowCabinet()
 		const loading = device.loadRows()
-		const refused = expect(device.removeResult(copy)).rejects.toThrow('Вы вышли раньше')
+		const refused = expect(device.removeResult(copy)).rejects.toThrow('Кабинет закрылся раньше')
 		await settle()
 		await device.signOut()
 		answers[0]([copy])

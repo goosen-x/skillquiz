@@ -56,7 +56,7 @@ export function AccountCard({ account }: { account: string }) {
 					<Button
 						variant='outline'
 						disabled={busy}
-						onClick={() => run(leave, 'Вы вышли. Результаты остались в кабинете')}
+						onClick={() => run(leave, 'Вы вышли. История убрана из этого браузера')}
 						className='h-11 px-4 font-semibold'
 					>
 						<LogOut aria-hidden='true' />

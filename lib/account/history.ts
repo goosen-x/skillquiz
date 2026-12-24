@@ -178,8 +178,10 @@ export function addResult(quiz: string, code: string) {
 export function removeResult(entry: HistoryEntry) {
 	const started = session
 	return inTurn(async () => {
-		// Запись осталась в кабинете: сказать «удалён» было бы неправдой
-		if (session !== started) throw new Error('Вы вышли раньше, чем результат удалился. Войдите и удалите его ещё раз')
+		// Вышли, удалили кабинет или кончился сеанс. Запись могла остаться там: «удалён» было бы неправдой
+		if (session !== started) {
+			throw new Error('Кабинет закрылся раньше, чем результат удалился. Если он там остался, войдите и удалите его ещё раз')
+		}
 		if (snapshot().account !== null) await call('DELETE', '/api/account/results', plain(entry))
 		const current = snapshot()
 		write({ ...current, entries: current.entries.filter(e => entryKey(e) !== entryKey(entry)) })
