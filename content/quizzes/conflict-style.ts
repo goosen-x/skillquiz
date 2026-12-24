@@ -47,9 +47,9 @@ export default defineTypologyQuiz({
 	],
 	related: [
 		'communication-style',
+		'difficult-character',
 		'emotional-intelligence',
-		'social-intelligence',
-		'management-style'
+		'social-intelligence'
 	],
 	disclaimer: 'psychology',
 	published: '2026-11-21',

@@ -45,7 +45,7 @@ export interface ScaleChartData {
 		/** 0–100 */
 		percent: number
 		/** Подпись уровня по шкале: «Высокий» */
-		level: string
+		level?: string
 	}>
 }
 

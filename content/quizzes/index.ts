@@ -9,8 +9,10 @@ import personalityType from './personality-type'
 import temperament from './temperament'
 import eysenck from './eysenck'
 import introvertExtrovert from './introvert-extrovert'
+import difficultCharacter from './difficult-character'
 import stressLevel from './stress-level'
 import anxietyLevel from './anxiety-level'
+import burnout from './burnout'
 import emotionalIntelligence from './emotional-intelligence'
 import emotionalStability from './emotional-stability'
 import mentalResilience from './mental-resilience'
@@ -22,6 +24,7 @@ import loveLanguage from './love-language'
 import communicationStyle from './communication-style'
 import conflictStyle from './conflict-style'
 import socialIntelligence from './social-intelligence'
+import careerOrientation from './career-orientation'
 import workMotivation from './work-motivation'
 import managementStyle from './management-style'
 import salesPotential from './sales-potential'
@@ -47,8 +50,10 @@ export const QUIZZES: AnyQuiz[] = [
 	temperament,
 	eysenck,
 	introvertExtrovert,
+	difficultCharacter,
 	stressLevel,
 	anxietyLevel,
+	burnout,
 	emotionalIntelligence,
 	emotionalStability,
 	mentalResilience,
@@ -60,6 +65,7 @@ export const QUIZZES: AnyQuiz[] = [
 	communicationStyle,
 	conflictStyle,
 	socialIntelligence,
+	careerOrientation,
 	workMotivation,
 	managementStyle,
 	salesPotential,
