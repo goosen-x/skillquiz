@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { ICON_BUTTON, ICON_BUTTON_HOVER } from '@/components/ui/icon-button'
 import { cn } from '@/lib/utils'
@@ -15,6 +15,7 @@ export function ScrollToTop() {
 	// Плашка GooseLabs в футере стоит в том же правом нижнем углу. Если кнопка
 	// её задевает, она поднимается ровно настолько, чтобы не перекрывать.
 	const [lift, setLift] = useState(0)
+	const buttonRef = useRef<HTMLButtonElement>(null)
 
 	useEffect(() => {
 		const update = () => {
@@ -22,11 +23,15 @@ export function ScrollToTop() {
 
 			const vw = document.documentElement.clientWidth
 			const vh = window.innerHeight
+			// Отступы берём у самой кнопки: на iPhone к ним добавлен вырез
+			const css = buttonRef.current && getComputedStyle(buttonRef.current)
+			const edgeX = (css && parseFloat(css.right)) || EDGE
+			const edgeY = (css && parseFloat(css.bottom)) || EDGE
 			const btn = {
-				left: vw - EDGE - SIZE,
-				right: vw - EDGE,
-				top: vh - EDGE - SIZE,
-				bottom: vh - EDGE
+				left: vw - edgeX - SIZE,
+				right: vw - edgeX,
+				top: vh - edgeY - SIZE,
+				bottom: vh - edgeY
 			}
 			let need = 0
 			document.querySelectorAll('[data-gooselabs-credit]').forEach(el => {
@@ -58,12 +63,13 @@ export function ScrollToTop() {
 
 	return (
 		<button
+			ref={buttonRef}
 			data-scroll-top
 			onClick={scrollToTop}
 			className={cn(
 				ICON_BUTTON,
 				ICON_BUTTON_HOVER,
-				'fixed right-4 bottom-4 z-50 transition-[background-color,color,opacity,transform] duration-[200ms,200ms,300ms,300ms]',
+				'fixed right-[calc(1rem+var(--safe-r))] bottom-[calc(1rem+var(--safe-b))] z-50 transition-[background-color,color,opacity,transform] duration-[200ms,200ms,300ms,300ms]',
 				!isVisible && 'pointer-events-none'
 			)}
 			style={{
