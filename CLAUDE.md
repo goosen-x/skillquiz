@@ -14,9 +14,25 @@ Node и pnpm на Mac mini: `/opt/homebrew/bin` (добавить в PATH).
 - `components/quiz/` — экран теста (`QuizRunner`), результат (`result/`), каталог
 - `_posts/*.md` — статьи блога; абзац `/tests/<slug>` превращается в карточку теста
 - `app/tests/[slug]/result/[code]` — результат по ссылке, код = ответы (`lib/quiz/codec.ts`), noindex
+- `app/account`, `components/account/`, `lib/account/` — личный кабинет: история тестов и вход по почте
 
 Как добавить тест: `.claude/skills/new-quiz/SKILL.md`.
 Для выпуска статьи используй `.agents/skills/write-blog-post/SKILL.md`.
+
+## Личный кабинет
+
+История пройденных тестов лежит в браузере (`lib/account/history.ts`, ключ `sq:history`) и работает без входа.
+Хранится только тест, код ответов и дата, итоги считает сервер (`/api/history`, ничего не пишет).
+
+Вход по коду из письма переносит историю на сервер, чтобы видеть её на разных устройствах.
+Он включается сам, когда в env сервера заданы `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
+и `ACCOUNT_SECRET` (от 32 символов, `openssl rand -hex 32`). Без них кабинет остаётся в браузере, форма входа не видна.
+
+- Почту не храним, только HMAC с `ACCOUNT_SECRET`. Ключ не терять и не менять: старые кабинеты станет не открыть.
+- Таблицы `account*` в `lib/db/schema.sql`, срок сеанса 180 дней, кабинет без входа 3 года удаляется.
+- Поменялся смысл согласия `app/consent/account`: поднять `CONSENT_VERSION` в `lib/account/types.ts`.
+- `test/account/flow.test.ts` идёт на настоящей базе и запускается только с `TEST_DATABASE_URL`:
+  `TEST_DATABASE_URL=postgresql://postgres@localhost:5544/skillquiz_test pnpm vitest run test/account`
 
 ## Команды
 

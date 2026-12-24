@@ -8,4 +8,4 @@ export const OPERATOR = {
 	email: 'info@gooselabs.ru'
 } as const
 
-export const LEGAL_UPDATED = '23 декабря 2026'
+export const LEGAL_UPDATED = '24 декабря 2026'

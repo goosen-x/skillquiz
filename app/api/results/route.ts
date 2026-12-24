@@ -3,15 +3,14 @@ import { getQuiz } from '@/lib/quiz/catalog'
 import { decodeAnswers } from '@/lib/quiz/codec'
 import { computeMetrics } from '@/lib/quiz/engine'
 import { isDbUnavailableError, saveResult } from '@/lib/quiz/stats'
-import { allow } from '@/lib/rate-limit'
+import { allow, clientIp } from '@/lib/rate-limit'
 
 /**
  * Сохраняет анонимный результат. Клиент присылает только слаг, код ответов
  * и длительность; метрики сервер считает сам из кода, подделать их нельзя.
  */
 export async function POST(request: NextRequest) {
-	const ip = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'local'
-	if (!allow(`results:${ip}`, 20, 60_000)) {
+	if (!allow(`results:${clientIp(request)}`, 20, 60_000)) {
 		return NextResponse.json({ error: 'Слишком много запросов' }, { status: 429 })
 	}
 	let body: { quiz?: unknown; code?: unknown; durationSec?: unknown }
