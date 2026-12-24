@@ -3,6 +3,9 @@ import { mkdirSync } from 'fs'
 import { homedir } from 'os'
 import { join } from 'path'
 
+/** Адрес в canonical и ссылках. Для превью: E2E_SITE_URL=https://preview.skillquiz.ru */
+export const SITE_URL = process.env.E2E_SITE_URL ?? 'https://skillquiz.ru'
+
 export const SHOTS = process.env.SHOTS_DIR ?? join(homedir(), 'work/skillquiz-shots')
 mkdirSync(SHOTS, { recursive: true })
 

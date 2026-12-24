@@ -3,7 +3,7 @@ import { readFileSync } from 'fs'
 // @ts-ignore внутренний модуль без типов
 import pdfParse from 'pdf-parse/lib/pdf-parse.js'
 import { QUIZZES } from '../content/quizzes'
-import { expectNoBadText, expectNoHorizontalScroll, prepare, press, shot } from './helpers'
+import { expectNoBadText, expectNoHorizontalScroll, prepare, press, shot, SITE_URL } from './helpers'
 
 /**
  * Каждый тест проходится целиком на iPhone 15 и iPhone SE пальцем:
@@ -75,7 +75,7 @@ for (const quiz of QUIZZES) {
 
 		// Шаринг: ссылки на соцсети ведут на адрес результата, копирование работает
 		const url = page.url()
-		const shareUrl = encodeURIComponent(`https://skillquiz.ru${new URL(url).pathname}`)
+		const shareUrl = encodeURIComponent(`${SITE_URL}${new URL(url).pathname}`)
 		expect(await page.getByTestId('share-telegram').getAttribute('href')).toContain(shareUrl)
 		await expect(page.getByTestId('share-vk')).toHaveAttribute('href', /vk\.com\/share\.php/)
 		await expect(page.getByTestId('share-whatsapp')).toHaveAttribute('href', /wa\.me/)

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { readdirSync } from 'fs'
 import { CATEGORY_IDS } from '../lib/quiz/categories'
-import { expectNoBadText, expectNoHorizontalScroll, prepare, press, shot } from './helpers'
+import { expectNoBadText, expectNoHorizontalScroll, prepare, press, shot, SITE_URL } from './helpers'
 
 const posts = readdirSync('_posts').filter(f => f.endsWith('.md')).map(f => f.replace(/\.md$/, ''))
 
@@ -38,7 +38,7 @@ for (const [name, path] of PAGES) {
 		}
 		const title = await page.title()
 		expect(title.length).toBeGreaterThan(10)
-		expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toContain('https://skillquiz.ru')
+		expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toContain(SITE_URL)
 		// Картинка для соцсетей должна быть у каждой страницы: openGraph страницы легко затирает общую
 		await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', /opengraph-image/)
 		await expectNoBadText(page)
@@ -158,15 +158,15 @@ test('служебные файлы SEO', async ({ request }) => {
 	const sitemap = await request.get('/sitemap.xml')
 	expect(sitemap.status()).toBe(200)
 	const xml = await sitemap.text()
-	expect(xml).toContain('https://skillquiz.ru/tests/stress-level')
-	expect(xml).toContain('https://skillquiz.ru/blog/')
+	expect(xml).toContain(`${SITE_URL}/tests/stress-level`)
+	expect(xml).toContain(`${SITE_URL}/blog/`)
 	const robots = await (await request.get('/robots.txt')).text()
-	expect(robots).toContain('Sitemap: https://skillquiz.ru/sitemap.xml')
+	expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
 	const feed = await request.get('/rss.xml')
 	expect(feed.headers()['content-type']).toContain('rss')
 	const rss = await feed.text()
 	for (const slug of posts) {
-		const url = `https://skillquiz.ru/blog/${slug}`
+		const url = `${SITE_URL}/blog/${slug}`
 		expect(xml).toContain(`<loc>${url}</loc>`)
 		expect(rss).toContain(`<link>${url}</link>`)
 	}
