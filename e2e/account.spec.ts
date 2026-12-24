@@ -30,6 +30,8 @@ test('кабинет: пустой', async ({ page }, info) => {
 	await expect(page.locator('h1')).toHaveText('Личный кабинет')
 	await expect(page.getByRole('heading', { name: 'Здесь появятся ваши результаты' })).toBeVisible()
 	await expect(page.getByRole('heading', { name: 'С чего начать' })).toBeVisible()
+	// Вебвизор Метрики кабинет не записывает: так обещает политика
+	await expect(page.locator('.ym-hide-content').filter({ hasText: 'Здесь появятся ваши результаты' })).toHaveCount(1)
 	// Вход на сервере не настроен: формы нет
 	await expect(page.getByLabel('Почта')).toHaveCount(0)
 	await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/)
