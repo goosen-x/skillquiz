@@ -20,6 +20,10 @@ export function AccountCard({ account }: { account: string }) {
 		}
 	}
 
+	const leave = async () => {
+		if (!(await signOut())) throw new Error('Вы вышли, но последние результаты не попали в кабинет. Они остались в этом браузере')
+	}
+
 	return (
 		<>
 			<p className='mt-3 text-sm leading-relaxed'>
@@ -52,7 +56,7 @@ export function AccountCard({ account }: { account: string }) {
 					<Button
 						variant='outline'
 						disabled={busy}
-						onClick={() => run(signOut, 'Вы вышли. Результаты остались в кабинете')}
+						onClick={() => run(leave, 'Вы вышли. Результаты остались в кабинете')}
 						className='h-11 px-4 font-semibold'
 					>
 						<LogOut aria-hidden='true' />

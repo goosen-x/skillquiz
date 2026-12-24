@@ -37,7 +37,8 @@ export function AccountView({ cards, sections, related, starters }: Props) {
 	const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading')
 
 	const show = (rows: HistoryRow[]) => {
-		setSummaries(new Map(rows.map(row => [entryKey(row), row.summary])))
+		// Дополняем: ответ, который опоздал, не должен стереть итоги, пришедшие вместе со входом
+		setSummaries(old => new Map([...old, ...rows.map(row => [entryKey(row), row.summary] as const)]))
 		setStatus('ready')
 	}
 
@@ -45,7 +46,7 @@ export function AccountView({ cards, sections, related, starters }: Props) {
 		checkLogin()
 			.then(setLogin, () => undefined)
 			.then(loadRows)
-			.then(show, () => setStatus('failed'))
+			.then(show, () => setStatus(now => (now === 'ready' ? now : 'failed')))
 	}, [])
 
 	const bySlug = useMemo(() => new Map(cards.map(card => [card.slug, card])), [cards])
@@ -65,7 +66,7 @@ export function AccountView({ cards, sections, related, starters }: Props) {
 	).flatMap(slug => bySlug.get(slug) ?? [])
 
 	// На телефоне блоки идут подряд, на широком экране прогресс и вход стоят колонкой справа.
-	// ym-hide-content: Вебвизор Метрики не записывает почту и результаты
+	// ym-hide-content: в записи Вебвизора вместо почты и результатов случайные буквы. Атрибуты он не скрывает
 	return (
 		<div className='ym-hide-content grid items-start gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr]'>
 			<div className='space-y-10'>

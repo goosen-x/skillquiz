@@ -191,27 +191,31 @@ describe.skipIf(!url)('личный кабинет', async () => {
 			passed.push(statuses.filter(s => s === 400).length)
 		}
 		clock.mockRestore()
-		expect(passed, 'по часам').toEqual([30, 20, 0, 0])
+		expect(passed, 'по часам').toEqual([20, 0, 0, 0])
 	})
 
-	it('со всего сайта уходит не больше 200 писем в час и 250 в сутки', async () => {
-		// Свой счётчик: иначе занятые пределы достанутся следующим проверкам
+	it('со всего сайта уходит не больше 250 писем в сутки, и об этом есть строка в логе', async () => {
+		// Свой счётчик: иначе занятый предел достанется следующим проверкам
 		vi.resetModules()
 		const { POST } = await import('@/app/api/account/code/route')
+		const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
 		const passed: number[] = []
 		const clock = vi.spyOn(Date, 'now')
 		const start = Date.now()
-		for (let hour = 0; hour < 3; hour++) {
-			clock.mockReturnValue(start + hour * 61 * 60_000)
+		for (const hour of [0, 23, 25]) {
+			clock.mockReturnValue(start + hour * 60 * 60_000)
 			const answers = await Promise.all(
-				Array.from({ length: 210 }, (_, i) => POST(request('POST', { email: `all${hour}x${i}@example.com`, agree: true })))
+				Array.from({ length: 251 }, (_, i) => POST(request('POST', { email: `all${hour}x${i}@example.com`, agree: true })))
 			)
 			passed.push(answers.filter(a => a.status === 200).length)
 		}
 		clock.mockRestore()
 		await (await (await import('@/lib/db')).getDb()).end()
-		expect(passed, 'по часам').toEqual([200, 50, 0])
-		expect(mail.sent).toHaveLength(250)
+		const lines = log.mock.calls.map(call => call.join(' '))
+		log.mockRestore()
+		expect(passed, 'сразу, через 23 часа и через 25').toEqual([250, 0, 250])
+		expect(lines).toHaveLength(1 + 251 + 1)
+		expect(lines[0]).toBe('account: письма на сегодня кончились, код никому не уходит')
 	})
 
 	it('сбой базы и почты не съедает письма, которые человек так и не получил', async () => {

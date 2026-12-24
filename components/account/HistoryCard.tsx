@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Link from 'next/link'
 import { ChevronDown, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -34,22 +35,30 @@ function Bar({ percent, color }: { percent: number; color: string }) {
 }
 
 function RemoveButton({ entry, title }: { entry: HistoryEntry; title: string }) {
+	const [busy, setBusy] = useState(false)
 	const remove = async () => {
+		setBusy(true)
 		try {
 			await removeResult(entry)
 			toast('Результат удалён', { action: { label: 'Вернуть', onClick: () => restoreResult(entry) } })
 		} catch (error) {
 			toast.error((error as Error).message)
+		} finally {
+			setBusy(false)
 		}
 	}
 	return (
 		<button
 			type='button'
 			onClick={remove}
-			aria-label={`Удалить результат: ${title}, ${formatDay(entry.at)}`}
-			className={cn(ICON_BUTTON, ICON_BUTTON_HOVER, 'size-11')}
+			disabled={busy}
+			className={cn(ICON_BUTTON, ICON_BUTTON_HOVER, 'size-11 disabled:opacity-50')}
 		>
 			<Trash2 aria-hidden='true' />
+			{/* Не aria-label: ym-hide-content прячет от Вебвизора текст, а атрибуты нет */}
+			<span className='sr-only'>
+				Удалить результат: {title}, {formatDay(entry.at)}
+			</span>
 		</button>
 	)
 }
