@@ -5,9 +5,11 @@ export const PLANNED_SLUGS = [
 	'temperament',
 	'eysenck',
 	'introvert-extrovert',
+	'difficult-character',
 	// эмоции
 	'stress-level',
 	'anxiety-level',
+	'burnout',
 	'emotional-intelligence',
 	'emotional-stability',
 	'mental-resilience',
@@ -21,6 +23,7 @@ export const PLANNED_SLUGS = [
 	'conflict-style',
 	'social-intelligence',
 	// карьера
+	'career-orientation',
 	'work-motivation',
 	'management-style',
 	'sales-potential',

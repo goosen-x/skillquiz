@@ -6,6 +6,7 @@ import {
 	Brain,
 	Calculator,
 	CalendarClock,
+	Compass,
 	Crown,
 	Eye,
 	Fingerprint,
@@ -33,8 +34,10 @@ import {
 	Target,
 	Thermometer,
 	TrendingUp,
+	Unplug,
 	Users,
 	VenetianMask,
+	Weight,
 	type LucideIcon
 } from 'lucide-react'
 
@@ -42,12 +45,15 @@ import {
 export const QUIZ_ICONS: Record<string, LucideIcon | undefined> = {
 	'anxiety-level': HeartPulse,
 	'attachment-style': Link2,
+	burnout: Unplug,
+	'career-orientation': Compass,
 	chronotype: SunMoon,
 	'cognitive-biases': Glasses,
 	'communication-style': MessagesSquare,
 	'conflict-style': Swords,
 	creativity: Palette,
 	'decision-making': Split,
+	'difficult-character': Weight,
 	'digital-habits': Smartphone,
 	'dopamine-detox': BatteryLow,
 	'emotional-intelligence': Smile,

@@ -64,10 +64,10 @@ export default defineIndexQuiz({
 		}
 	],
 	related: [
+		'burnout',
 		'stress-level',
 		'time-management',
-		'work-motivation',
-		'mental-resilience'
+		'work-motivation'
 	],
 	disclaimer: 'psychology',
 	published: '2026-11-21',

@@ -55,7 +55,7 @@ export default defineProfileQuiz({
 	related: [
 		'temperament',
 		'introvert-extrovert',
-		'emotional-stability',
+		'difficult-character',
 		'communication-style'
 	],
 	disclaimer: 'psychology',

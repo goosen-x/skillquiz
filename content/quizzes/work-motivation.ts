@@ -46,10 +46,10 @@ export default defineTypologyQuiz({
 		}
 	],
 	related: [
+		'career-orientation',
 		'management-style',
 		'work-life-balance',
-		'entrepreneurship',
-		'sales-potential'
+		'entrepreneurship'
 	],
 	disclaimer: 'psychology',
 	published: '2026-11-21',
