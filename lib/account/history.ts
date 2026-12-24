@@ -106,7 +106,7 @@ export const entryKey = ({ quiz, code, at }: HistoryEntry) => `${quiz}:${code}:$
 const unsynced = () => snapshot().entries.filter(e => !e.synced)
 
 /** Копия истории кабинета. Тест, который закончили, пока шёл запрос, не теряем */
-function fromServer(rows: HistoryRow[], sent: HistoryEntry[], account: string | null): HistoryRow[] {
+function fromServer(rows: HistoryRow[], sent: HistoryEntry[], account: string): HistoryRow[] {
 	const known = new Set([...sent, ...rows].map(entryKey))
 	const added = unsynced().filter(e => !known.has(entryKey(e)))
 	const copy = rows.map(row => ({ ...plain(row), synced: true }))
@@ -118,7 +118,9 @@ function fromServer(rows: HistoryRow[], sent: HistoryEntry[], account: string | 
 async function sync(): Promise<HistoryRow[]> {
 	const sent = unsynced().map(plain)
 	const { rows } = await call<{ rows: HistoryRow[] }>('POST', '/api/account/results', { items: sent })
-	return fromServer(rows, sent, snapshot().account)
+	const { account } = snapshot()
+	// Пока шёл запрос, человек мог выйти: чужому глазу историю на устройстве не оставляем
+	return account === null ? [] : fromServer(rows, sent, account)
 }
 
 /** Работает ли на сайте вход. Заодно сверяет с сервером, вошёл ли человек */
