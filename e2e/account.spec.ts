@@ -148,3 +148,29 @@ test('кабинет: вход по коду из письма и выход', a
 	expect(await page.evaluate(() => localStorage.getItem('sq:account'))).toBeNull()
 	expect(errors.filter(e => !e.includes('400'))).toEqual([])
 })
+
+test('кабинет: вышли, пока грузилась история', async ({ page }, info) => {
+	await prepare(page)
+	await mockAccount(page, { login: true, signedIn: true })
+	const entry = { quiz: 'stress-level', code: code(1), at: Date.now() }
+	await withHistory(page, [{ ...entry, synced: true }], { 'sq:account': 'a•••@mail.ru' })
+	let answer = () => {}
+	const signedOut = new Promise<void>(resolve => (answer = resolve))
+	await page.route('**/api/account/results', async route => {
+		await signedOut
+		await route.fulfill({ json: { rows: [{ ...entry, summary: { title: 'Итог', value: '1 из 2', percent: 50 } }] } })
+	})
+	await page.route('**/api/account/logout', route => route.fulfill({ json: { ok: true } }))
+	await page.goto('/account')
+	await press(info, page.getByRole('button', { name: 'Выйти' }))
+	const empty = page.getByRole('heading', { name: 'Здесь появятся ваши результаты' })
+	await expect(empty).toBeVisible()
+
+	const late = page.waitForResponse('**/api/account/results')
+	answer()
+	await (await late).finished()
+	await page.waitForTimeout(300)
+	// Опоздавший ответ не должен вернуть историю на устройство
+	await expect(empty).toBeVisible()
+	expect(await page.evaluate(() => [localStorage.getItem('sq:history'), localStorage.getItem('sq:account')])).toEqual(['[]', null])
+})
