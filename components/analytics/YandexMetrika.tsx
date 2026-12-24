@@ -1,14 +1,14 @@
 'use client'
 
 import Script from 'next/script'
-import { YANDEX_METRIKA_ID } from '@/lib/site'
+import { IS_PREVIEW, YANDEX_METRIKA_ID } from '@/lib/site'
 
 const YandexMetrika = () => {
 	const metrikaId = YANDEX_METRIKA_ID
 	const isDevelopment = process.env.NODE_ENV === 'development'
 
-	// Don't load Yandex Metrika in development mode
-	if (isDevelopment) {
+	// Просмотры в разработке и на превью не должны попадать в статистику сайта
+	if (isDevelopment || IS_PREVIEW) {
 		return null
 	}
 

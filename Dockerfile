@@ -1,4 +1,4 @@
-# Сборка на сервере goosen (scripts/deploy.sh), запуск standalone-сервера Next.js
+# Сборка в GitHub Actions (.github/workflows/deploy.yml), запуск standalone-сервера Next.js
 FROM node:20-alpine AS deps
 RUN apk add --no-cache libc6-compat
 RUN corepack enable && corepack prepare pnpm@9.9.0 --activate
@@ -12,6 +12,9 @@ RUN corepack enable && corepack prepare pnpm@9.9.0 --activate
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# preview: сборка для preview.skillquiz.ru (lib/site.ts)
+ARG DEPLOY_ENV=production
+ENV NEXT_PUBLIC_DEPLOY_ENV=$DEPLOY_ENV
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_OPTIONS=--max-old-space-size=1536
 # Проверка всех тестов (validate:quizzes) идёт внутри pnpm build
