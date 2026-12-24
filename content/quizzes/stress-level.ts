@@ -45,7 +45,7 @@ export default defineLevelQuiz({
 			a: 'Да, и это полезно: пройдите его через три-четыре недели после того, как начнёте что-то менять, и сравните результаты.'
 		}
 	],
-	related: ['anxiety-level', 'emotional-stability', 'mental-resilience', 'work-life-balance'],
+	related: ['anxiety-level', 'burnout', 'emotional-stability', 'mental-resilience'],
 	disclaimer: 'psychology',
 	published: '2026-11-21',
 	updated: '2026-12-22',

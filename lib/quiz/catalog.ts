@@ -118,7 +118,7 @@ const STARTERS: Record<CategoryId, string> = {
 	personality: 'personality-type',
 	emotions: 'stress-level',
 	relationships: 'attachment-style',
-	career: 'work-life-balance',
+	career: 'career-orientation',
 	thinking: 'iq',
 	productivity: 'procrastination',
 	finance: 'financial-literacy'

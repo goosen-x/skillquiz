@@ -45,7 +45,7 @@ export default defineTypologyQuiz({
 			a: 'Так бывает часто, и это нормально. Большинство людей пользуются несколькими способами в зависимости от задачи: дорогу удобнее смотреть на карте, а язык учить на слух. Смешанный результат значит, что вы гибко подбираете формат под материал.'
 		}
 	],
-	related: ['memory-type', 'creativity', 'decision-making', 'time-management'],
+	related: ['memory-type', 'career-orientation', 'creativity', 'decision-making'],
 	disclaimer: 'psychology',
 	published: '2026-11-21',
 	updated: '2026-12-22',

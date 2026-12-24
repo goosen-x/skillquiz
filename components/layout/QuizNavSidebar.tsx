@@ -95,6 +95,7 @@ const MENU_TITLES: Record<string, string> = {
 	'emotional-stability': 'Эмоциональная устойчивость',
 	'self-esteem': 'Самооценка',
 	'conflict-style': 'Поведение в конфликте',
+	'career-orientation': 'Профориентация',
 	'work-motivation': 'Мотивация к работе',
 	'cognitive-biases': 'Когнитивные искажения',
 	procrastination: 'Прокрастинация',
