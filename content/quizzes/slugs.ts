@@ -27,6 +27,7 @@ export const PLANNED_SLUGS = [
 	'entrepreneurship',
 	'work-life-balance',
 	// мышление
+	'iq',
 	'learning-style',
 	'memory-type',
 	'decision-making',

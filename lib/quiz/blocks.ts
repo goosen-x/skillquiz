@@ -9,6 +9,7 @@
  * перечисляет блоки, а строитель каждого блока возвращает данные, не null.
  */
 
+import type { Figure } from './figures'
 import type { Tone, QuizKind } from './types'
 
 export interface HeroData {
@@ -102,6 +103,10 @@ export interface AnswerReviewData {
 		correctAnswer: string
 		correct: boolean
 		explanation: string
+		/** Рисунок задания и рисунки ответов, если задание с картинками */
+		figure?: Figure
+		yourFigure?: Figure
+		correctFigure?: Figure
 	}>
 }
 

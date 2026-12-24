@@ -252,6 +252,10 @@ export function buildResultPdf(result: QuizResult, opts: PdfOptions): jsPDF {
 				const d = block.data
 				const s = opts.stats
 				heading('Сравнение с другими')
+				if (d.kind === 'knowledge' && !s?.reliable) {
+					para('Сравнение появится на странице результата, когда тест пройдут хотя бы 30 человек.', 9, C.muted)
+					return
+				}
 				if (d.type) {
 					const share = s?.reliable && s.typeShare !== null ? `у ${s.typeShare}% прошедших` : `примерно в ${d.baselineTypeShare}% случаев (ориентир)`
 					para(`Тип «${d.type.title}» ${share}.`)
@@ -276,6 +280,7 @@ export function buildResultPdf(result: QuizResult, opts: PdfOptions): jsPDF {
 				for (const item of block.data.items) {
 					ensure(18)
 					para(`${item.n}. ${item.question}`, 10, C.text, 'semibold')
+					if (item.figure) para('Рисунок к заданию есть на странице результата', 9, C.muted)
 					para(`Ваш ответ: ${item.yourAnswer} (${item.correct ? 'верно' : 'неверно'})`, 9.5, item.correct ? TONE.good : TONE.alert)
 					if (!item.correct) para(`Верный ответ: ${item.correctAnswer}`, 9.5)
 					para(item.explanation, 9, C.muted)

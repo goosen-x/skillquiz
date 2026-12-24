@@ -27,6 +27,7 @@ import managementStyle from './management-style'
 import salesPotential from './sales-potential'
 import entrepreneurship from './entrepreneurship'
 import workLifeBalance from './work-life-balance'
+import iq from './iq'
 import learningStyle from './learning-style'
 import memoryType from './memory-type'
 import decisionMaking from './decision-making'
@@ -64,6 +65,7 @@ export const QUIZZES: AnyQuiz[] = [
 	salesPotential,
 	entrepreneurship,
 	workLifeBalance,
+	iq,
 	learningStyle,
 	memoryType,
 	decisionMaking,

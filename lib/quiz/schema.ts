@@ -198,6 +198,27 @@ const typologyQuiz = z
 	})
 	.strict()
 
+/** Вариант ответа: в рядах это бывает одна буква или цифра */
+const answer = z.string().trim().min(1)
+
+const figureShape = z
+	.object({
+		kind: z.enum(['circle', 'square', 'triangle', 'diamond', 'cross', 'arrow', 'line']),
+		fill: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+		size: z.number().positive(),
+		x: z.number(),
+		y: z.number(),
+		turn: z.number()
+	})
+	.strict()
+const coord = z.number().int()
+const figure = z.discriminatedUnion('type', [
+	z.object({ type: z.literal('cell'), shapes: z.array(figureShape).min(1) }).strict(),
+	z.object({ type: z.literal('matrix'), cells: z.array(z.array(figureShape).min(1)).length(8) }).strict(),
+	z.object({ type: z.literal('flat'), cells: z.array(z.tuple([coord, coord])).min(2), turn: z.number() }).strict(),
+	z.object({ type: z.literal('cubes'), cubes: z.array(z.tuple([coord, coord, coord])).min(2) }).strict()
+])
+
 const knowledgeQuiz = z
 	.object({
 		...meta,
@@ -208,10 +229,12 @@ const knowledgeQuiz = z
 				z
 					.object({
 						text,
-						options: z.array(text).min(2).max(6),
+						options: z.array(answer).min(2).max(6),
 						correct: z.number().int().min(0),
 						explanation: text,
-						topic: id
+						topic: id,
+						figure: figure.optional(),
+						optionFigures: z.array(figure).optional()
 					})
 					.strict()
 			)
@@ -329,10 +352,13 @@ const answerReviewData = z
 					.object({
 						n: z.number().int().min(1),
 						question: text,
-						yourAnswer: text,
-						correctAnswer: text,
+						yourAnswer: answer,
+						correctAnswer: answer,
 						correct: z.boolean(),
-						explanation: text
+						explanation: text,
+						figure: figure.optional(),
+						yourFigure: figure.optional(),
+						correctFigure: figure.optional()
 					})
 					.strict()
 			)
