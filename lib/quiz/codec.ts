@@ -5,7 +5,7 @@
  * базы данных, а страница и OG-картинка считаются на сервере.
  */
 
-import type { AnyQuiz, Answers } from './types'
+import type { Answers } from './types'
 
 const VERSION = 'a'
 
@@ -13,8 +13,11 @@ export function encodeAnswers(answers: Answers): string {
 	return VERSION + answers.map(a => a.toString(36)).join('')
 }
 
+/** Для проверки кода нужно только число вопросов и вариантов, поэтому подходит и тест целиком, и его вопросы в браузере */
+type QuizShape = { questions: ReadonlyArray<{ options: readonly unknown[] }> }
+
 /** null, если код битый или не подходит к тесту */
-export function decodeAnswers(quiz: AnyQuiz, code: string): Answers | null {
+export function decodeAnswers(quiz: QuizShape, code: string): Answers | null {
 	if (!code.startsWith(VERSION)) return null
 	const body = code.slice(VERSION.length)
 	if (body.length !== quiz.questions.length) return null

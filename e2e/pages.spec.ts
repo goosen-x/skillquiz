@@ -13,6 +13,7 @@ const PAGES: Array<[string, string]> = [
 	...posts.map(p => [`post-${p}`, `/blog/${p}`] as [string, string]),
 	['about', '/about'],
 	['contact', '/contact'],
+	['account', '/account'],
 	['sitemap', '/sitemap'],
 	['privacy', '/privacy'],
 	['terms', '/terms']

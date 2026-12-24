@@ -52,6 +52,7 @@ for (const quiz of QUIZZES) {
 		await page.waitForURL(new RegExp(`/tests/${quiz.slug}/result/a[0-9a-z]+$`), { timeout: 30_000 })
 		const hero = page.getByTestId('result-hero')
 		await expect(hero).toBeVisible()
+		await expect(page.getByTestId('result-saved')).toBeVisible()
 		await expect(page.getByTestId('result-blocks').locator('[data-block]')).not.toHaveCount(0)
 		if (quiz.kind !== 'knowledge') await expect(page.getByTestId('result-disclaimer')).toBeVisible()
 		if (!quiz.template?.omit?.includes('comparison')) {

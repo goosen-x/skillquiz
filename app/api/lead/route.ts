@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { submitLead } from '@/lib/leads/lead-message'
 import { telegramFetch } from '@/lib/leads/telegram-fetch'
-import { allow } from '@/lib/rate-limit'
+import { allow, clientIp } from '@/lib/rate-limit'
 import { SITE } from '@/lib/site'
 
 const schema = z.object({
@@ -22,8 +22,7 @@ const schema = z.object({
 
 /** Заявка на разработку теста: общая база и бот заявок GooseLabs */
 export async function POST(request: NextRequest) {
-	const ip = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'local'
-	if (!allow(`lead:${ip}`, 5, 10 * 60_000)) {
+	if (!allow(`lead:${clientIp(request)}`, 5, 10 * 60_000)) {
 		return NextResponse.json({ error: 'Слишком много заявок подряд. Попробуйте через десять минут' }, { status: 429 })
 	}
 	const parsed = schema.safeParse(await request.json().catch(() => null))

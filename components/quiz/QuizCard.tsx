@@ -3,6 +3,7 @@ import { ArrowRight, Clock, ListChecks } from 'lucide-react'
 import type { QuizCard as Card } from '@/lib/quiz/catalog'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
+import { PassedMark } from '@/components/account/PassedMark'
 import { HeroPattern } from '@/components/global/HeroPattern'
 import { CornerBadge } from '@/components/ui/corner-badge'
 import { questionsLabel } from '@/lib/utils/pluralize'
@@ -52,6 +53,7 @@ export function QuizCard({ quiz, className, layout = 'tile' }: Props) {
 						<ListChecks className='h-3.5 w-3.5' aria-hidden='true' />
 						{questionsLabel(quiz.questions)}
 					</span>
+					<PassedMark slug={quiz.slug} />
 				</span>
 				{!row && (
 					<span data-quiz-cta className='control-hover mt-5 inline-flex w-fit items-center gap-1.5 rounded-[var(--radius)] border bg-card px-4 py-2 text-sm font-medium dark:border-transparent dark:bg-foreground/10 dark:text-foreground'>

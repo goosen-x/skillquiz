@@ -7,7 +7,7 @@ import { Menu } from 'lucide-react'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { ICON_BUTTON, ICON_BUTTON_HOVER } from '@/components/ui/icon-button'
 import { cn } from '@/lib/utils'
-import { NAV_ITEMS } from './nav'
+import { ACCOUNT_ITEM, NAV_ITEMS } from './nav'
 
 interface Props {
 	categories: Array<{ id: string; title: string; emoji: string }>
@@ -32,7 +32,7 @@ export function MobileMenu({ categories }: Props) {
 			<SheetContent side='right' className='z-[100] flex w-[85vw] max-w-sm flex-col gap-1 overflow-y-auto pt-12 pr-[calc(0.75rem+var(--safe-r))] pb-[calc(1.5rem+var(--safe-b))] pl-3'>
 				<SheetTitle className='sr-only'>Меню</SheetTitle>
 				<nav aria-label='Мобильная навигация' className='flex flex-col gap-1'>
-					{NAV_ITEMS.map(({ href, label, match }) => (
+					{[...NAV_ITEMS, ACCOUNT_ITEM].map(({ href, label, match }) => (
 						<Link
 							key={href}
 							href={href}

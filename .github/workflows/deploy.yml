@@ -36,8 +36,12 @@ jobs:
             run: pnpm exec next typegen && pnpm typecheck
           - name: Линтер
             run: pnpm lint
+          # Личный кабинет проверяется на настоящей базе, Postgres уже стоит на машине GitHub
           - name: Юнит-тесты
-            run: pnpm test
+            run: |
+              sudo systemctl start postgresql.service
+              sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres'" -c "CREATE DATABASE skillquiz_test"
+              TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/skillquiz_test pnpm test
           - name: Тесты и статьи
             run: pnpm validate:quizzes && pnpm blog:check
     steps:
