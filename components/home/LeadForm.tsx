@@ -12,6 +12,7 @@ import { PhoneInput } from '@/components/gooseui/phone-input'
 import { Textarea } from '@/components/gooseui/textarea'
 import { reachGoal } from '@/lib/analytics/goals'
 import { getAttribution } from '@/lib/leads/attribution'
+import styles from './LeadForm.module.css'
 
 const FIELD = 'rounded-[var(--radius)] bg-white shadow-none dark:bg-white'
 const PHONE_LABELS = {
@@ -19,7 +20,7 @@ const PHONE_LABELS = {
 	search: 'Найти страну',
 	empty: 'Такой страны нет в списке',
 	incomplete: 'Не хватает цифр в номере',
-	required: 'Укажите телефон, чтобы мы могли ответить'
+	required: 'Укажите телефон'
 }
 const LINK = 'underline underline-offset-2'
 
@@ -73,23 +74,25 @@ export function LeadForm() {
 	return (
 		<Form
 			onSubmit={submit}
+			onChange={() => setError('')}
 			// Ошибки показывают сами поля, подсказка браузера закрыла бы их
 			onInvalidCapture={event => {
 				event.preventDefault()
 				const first = event.currentTarget.querySelector<HTMLElement>(':invalid')
 				if (first === event.target) first.focus()
 			}}
-			className='on-white gap-4'
+			className='on-white gap-0'
 		>
-			<div className='grid items-start gap-4 md:grid-cols-2 lg:grid-cols-1 min-[85rem]:grid-cols-2'>
-				<Field>
-					<FieldLabel htmlFor='lead-name' className='font-semibold'>
+			<div className='grid items-start gap-x-4 md:grid-cols-2 lg:grid-cols-1 min-[85rem]:grid-cols-2'>
+				<Field className='gap-0'>
+					<FieldLabel htmlFor='lead-name' className='mb-2 font-semibold'>
 						Имя
 					</FieldLabel>
 					<Input
 						id='lead-name'
 						name='name'
 						autoComplete='name'
+						placeholder='Анна'
 						required
 						maxLength={100}
 						pattern='.*\S.*'
@@ -97,7 +100,9 @@ export function LeadForm() {
 						aria-describedby='lead-name-error'
 						className={`h-12 px-4 ${FIELD}`}
 					/>
-					<FieldError id='lead-name-error'>Напишите, как к вам обращаться</FieldError>
+					<div className={styles.slot}>
+						<FieldError id='lead-name-error'>Напишите, как к вам обращаться</FieldError>
+					</div>
 				</Field>
 				<Field>
 					<FieldLabel htmlFor='lead-phone' className='font-semibold'>
@@ -111,10 +116,11 @@ export function LeadForm() {
 						locale='ru'
 						labels={PHONE_LABELS}
 						inputClassName={`h-12 pr-2 ${FIELD}`}
+						errorClassName={styles.slot}
 					/>
 				</Field>
 			</div>
-			<Field>
+			<Field className='mt-2'>
 				<FieldLabel htmlFor='lead-message' className='font-semibold'>
 					Какой тест нужен
 				</FieldLabel>
@@ -123,12 +129,12 @@ export function LeadForm() {
 					name='message'
 					rows={3}
 					maxLength={3000}
-					placeholder='Например, квиз на сайт клиники, 7 вопросов'
+					placeholder='Квиз на сайт клиники, 7 вопросов'
 					className={`min-h-24 resize-none px-4 py-3 ${FIELD}`}
 				/>
 			</Field>
 			<input name='company' tabIndex={-1} autoComplete='off' aria-hidden='true' className='hidden' />
-			<Field>
+			<Field className='mt-4 gap-0'>
 				<div className='flex items-start gap-3'>
 					<Checkbox
 						id='lead-agree'
@@ -151,17 +157,19 @@ export function LeadForm() {
 						</Link>
 					</FieldLabel>
 				</div>
-				<FieldError id='lead-agree-error'>Без согласия не сможем принять заявку</FieldError>
+				<div className={styles.slot}>
+					<FieldError id='lead-agree-error'>Отметьте согласие</FieldError>
+					{error && (
+						<p role='alert' className='text-sm font-medium text-destructive'>
+							{error}
+						</p>
+					)}
+				</div>
 			</Field>
-			{error && (
-				<p role='alert' className='text-sm font-medium text-destructive'>
-					{error}
-				</p>
-			)}
 			<Button
 				type='submit'
 				disabled={state === 'sending'}
-				className='h-13 border-neutral-950 bg-neutral-950 text-base font-semibold text-white shadow-none'
+				className='mt-1 h-13 border-neutral-950 bg-neutral-950 text-base font-semibold text-white shadow-none'
 			>
 				Оставить заявку
 				{state === 'sending' ? (

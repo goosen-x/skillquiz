@@ -6,6 +6,7 @@
 
 import { QUIZZES } from '@/content/quizzes'
 import { CATEGORIES, CATEGORY_IDS, type CategoryId } from './categories'
+import type { Figure } from './figures'
 import type { AnyQuiz, QuizKind } from './types'
 
 const categorySlugs = Object.fromEntries(
@@ -96,6 +97,7 @@ export function getRelatedCards(quiz: AnyQuiz, limit = 4): QuizCard[] {
 /** Популярные для главной: ручной порядок, остальное по дате */
 const FEATURED = [
 	'personality-type',
+	'iq',
 	'temperament',
 	'stress-level',
 	'attachment-style',
@@ -117,7 +119,7 @@ const STARTERS: Record<CategoryId, string> = {
 	emotions: 'stress-level',
 	relationships: 'attachment-style',
 	career: 'work-life-balance',
-	thinking: 'creativity',
+	thinking: 'iq',
 	productivity: 'procrastination',
 	finance: 'financial-literacy'
 }
@@ -137,7 +139,7 @@ export interface RunnerQuiz {
 	learn: string[]
 	category: CategoryId
 	kind: QuizKind
-	questions: Array<{ text: string; options: string[] }>
+	questions: Array<{ text: string; options: string[]; figure?: Figure; optionFigures?: Figure[] }>
 }
 
 export function toRunner(q: AnyQuiz): RunnerQuiz {
@@ -151,7 +153,9 @@ export function toRunner(q: AnyQuiz): RunnerQuiz {
 		kind: q.kind,
 		questions: q.questions.map(question => ({
 			text: question.text,
-			options: question.options.map(o => (typeof o === 'string' ? o : o.text))
+			options: question.options.map(o => (typeof o === 'string' ? o : o.text)),
+			...('figure' in question && { figure: question.figure }),
+			...('optionFigures' in question && { optionFigures: question.optionFigures })
 		}))
 	}
 }

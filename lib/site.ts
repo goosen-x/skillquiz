@@ -1,7 +1,10 @@
+/** Сборка ветки dev для preview.skillquiz.ru: свои адреса в canonical и ссылках, без Метрики */
+export const IS_PREVIEW = process.env.NEXT_PUBLIC_DEPLOY_ENV === 'preview'
+
 /** Общие константы сайта. Всё, что зависит от домена и бренда, берётся отсюда. */
 export const SITE = {
 	name: 'SkillQuiz',
-	url: 'https://skillquiz.ru',
+	url: IS_PREVIEW ? 'https://preview.skillquiz.ru' : 'https://skillquiz.ru',
 	domain: 'skillquiz.ru',
 	locale: 'ru_RU',
 	language: 'ru',

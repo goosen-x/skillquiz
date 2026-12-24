@@ -5,6 +5,7 @@ import { CatalogText, faqJsonLd } from '@/components/quiz/CatalogText'
 import { Catalog } from '@/components/quiz/Catalog'
 import { getCardsByCategory, getCategoriesWithCounts } from '@/lib/quiz/catalog'
 import { CATEGORIES, isCategoryId } from '@/lib/quiz/categories'
+import { CATEGORY_TEXTS } from '@/lib/quiz/category-texts'
 import { SITE } from '@/lib/site'
 
 type Props = { params: Promise<{ category: string }> }
@@ -66,7 +67,7 @@ export default async function CategoryPage({ params }: Props) {
 			<div className='mt-8'>
 				<Catalog cards={cards} />
 			</div>
-			<CatalogText heading='С какого теста начать' paragraphs={c.about} faq={c.faq} slugs={cards.map(q => q.slug)} />
+			<CatalogText {...CATEGORY_TEXTS[category]} faq={c.faq} slugs={cards.map(q => q.slug)} />
 		</>
 	)
 }

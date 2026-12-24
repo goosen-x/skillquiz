@@ -1,3 +1,5 @@
+import { FigureView } from '@/components/quiz/FigureView'
+import type { Figure } from '@/lib/quiz/figures'
 import { AlertTriangle, CheckCircle2, CircleX, Info, Sparkles, Sprout, Target } from 'lucide-react'
 import type { BlockOf, ResultBlock } from '@/lib/quiz/blocks'
 import type { CategoryId } from '@/lib/quiz/categories'
@@ -88,6 +90,10 @@ function Strengths({ data }: { data: BlockOf<'strengths'>['data'] }) {
 	)
 }
 
+const AnswerFigure = ({ figure, label }: { figure: Figure; label: string }) => (
+	<FigureView figure={figure} label={label} className='mt-1.5 w-20 rounded-lg border bg-white' />
+)
+
 function AnswerReview({ data }: { data: BlockOf<'answerReview'>['data'] }) {
 	return (
 		<Section title={`Разбор ответов: ${data.correctCount} из ${data.total} верно`}>
@@ -97,6 +103,13 @@ function AnswerReview({ data }: { data: BlockOf<'answerReview'>['data'] }) {
 						<p className='font-semibold leading-snug'>
 							{item.n}. {item.question}
 						</p>
+						{item.figure && (
+							<FigureView
+								figure={item.figure}
+								label='Рисунок к заданию'
+								className={cn('mt-3 rounded-xl bg-white', item.figure.type === 'matrix' ? 'w-44 p-1' : 'w-28 border')}
+							/>
+						)}
 						<p className='mt-2 flex gap-2 text-sm'>
 							{item.correct ? (
 								<CheckCircle2 className='h-4 w-4 shrink-0 text-success' aria-hidden='true' />
@@ -105,11 +118,13 @@ function AnswerReview({ data }: { data: BlockOf<'answerReview'>['data'] }) {
 							)}
 							<span>
 								Ваш ответ: <span className='font-medium'>{item.yourAnswer}</span>
+								{item.yourFigure && <AnswerFigure figure={item.yourFigure} label={item.yourAnswer} />}
 							</span>
 						</p>
 						{!item.correct && (
-							<p className='mt-1 pl-6 text-sm'>
+							<p className='mt-2 pl-6 text-sm'>
 								Верно: <span className='font-medium'>{item.correctAnswer}</span>
+								{item.correctFigure && <AnswerFigure figure={item.correctFigure} label={item.correctAnswer} />}
 							</p>
 						)}
 						<p className='mt-2 pl-6 text-sm leading-relaxed text-muted-foreground'>{item.explanation}</p>

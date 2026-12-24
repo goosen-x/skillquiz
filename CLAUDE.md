@@ -40,9 +40,10 @@ E2E_BASE_URL=https://skillquiz.ru pnpm test:e2e   # e2e по проду (рез�
 `ssh goosen` (root@91.197.99.37). Другие сайты и контейнеры не трогать.
 
 - `skillquiz` — приложение, `127.0.0.1:3020 → 3000`, сеть `skillquiz-net`
+- `skillquiz-preview` — превью ветки `dev`, `127.0.0.1:3022 → 3000`, та же сеть
 - `skillquiz-db` — Postgres 16, сеть `skillquiz-net`, порт наружу не опубликован, том `skillquiz-db-data`
 - `/opt/skillquiz/.env.production` — пароль БД и DATABASE_URL, только на сервере, в git нет
-- `/opt/skillquiz/releases/<тег>` — исходники релизов, `/opt/skillquiz/current` — текущий
+- `/opt/skillquiz/.env.preview` — то же для превью: своя база, без ключей заявок и Telegram
 - nginx: `/etc/nginx/sites-available/skillquiz.conf` (копия в `deploy/nginx-skillquiz.conf`), SSL certbot, www → 301 на без www
 
 ```bash
@@ -53,13 +54,25 @@ curl -s http://127.0.0.1:3020/api/health
 
 ## Деплой
 
-`scripts/deploy.sh [тег]` с Mac mini: локальные проверки → rsync в релиз →
-`docker build` на сервере → кандидат `skillquiz-candidate` на :3021 →
-`/api/health` и ключевые страницы → только потом замена `skillquiz` на :3020.
-Если кандидат не здоров, старый контейнер работает дальше.
+Выкладывает только GitHub Actions (`.github/workflows/deploy.yml`), руками на сервер не деплоим.
 
-Откат: `ssh goosen` → `docker images skillquiz` → перезапустить `skillquiz` со
-старым тегом (команда `run` в `scripts/deploy.sh`).
+| Ветка | Адрес | Контейнер | Env на сервере | База |
+|---|---|---|---|---|
+| `dev` | https://preview.skillquiz.ru | `skillquiz-preview`, 3022 | `/opt/skillquiz/.env.preview` | `skillquiz_preview` |
+| `main` | https://skillquiz.ru | `skillquiz`, 3020 | `/opt/skillquiz/.env.production` | `skillquiz` |
+
+1. Работа идёт в ветке от `dev`, PR в `dev`. После слияния она на превью.
+2. Релиз: проверить превью, затем PR `dev` → `main` и слить. Отдельного согласия владельца не нужно (решение от 24.12.2026).
+
+Порядок в обоих случаях: типы, линтер, юнит-тесты, проверка тестов → образ в ghcr.io →
+`scripts/deploy-container.sh` поднимает рядом кандидата и переключает сайт, если тот здоров →
+`scripts/check-environment.mjs` проверяет сайт снаружи. Не поднялась новая версия: возвращается старая.
+
+Превью закрыто от поиска (заголовок и robots.txt в `deploy/nginx-skillquiz-preview.conf`), Метрики на нём нет.
+Заявки с превью ложатся в его базу и в Telegram не уходят.
+
+Откат: вернуть коммит через `git revert` и слить. На сервере лежат 5 последних образов каждого окружения.
+`scripts/deploy.sh` остался от прежней схемы, им не пользуемся.
 
 ## Аналитика
 

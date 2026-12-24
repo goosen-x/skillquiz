@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Check, Clock, ListChecks, Loader2, RotateCcw } f
 import { Button } from '@/components/gooseui/button'
 import { Progress as QuizProgress } from '@/components/gooseui/progress'
 import { CornerBadge } from '@/components/ui/corner-badge'
+import { FigureView } from './FigureView'
 import type { RunnerQuiz } from '@/lib/quiz/catalog'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
@@ -306,7 +307,21 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 				<h2 className='mt-6 text-xl leading-snug sm:text-2xl' data-testid='quiz-question-text'>
 					{q.text}
 				</h2>
-				<div className='mt-6 flex flex-col gap-3' role='radiogroup' aria-label='Варианты ответа'>
+				{q.figure && (
+					<FigureView
+						figure={q.figure}
+						label={q.figure.type === 'matrix' ? 'Таблица 3 на 3, последняя клетка пустая' : 'Фигура-образец'}
+						className={cn(
+							'mx-auto mt-5 block rounded-2xl bg-white',
+							q.figure.type === 'matrix' ? 'w-full max-w-60 p-1 sm:max-w-80' : 'w-40 border sm:w-52'
+						)}
+					/>
+				)}
+				<div
+					className={q.optionFigures ? 'mx-auto mt-6 grid max-w-xl grid-cols-3 gap-3' : 'mt-6 flex flex-col gap-3'}
+					role='radiogroup'
+					aria-label='Варианты ответа'
+				>
 					{q.options.map((option, i) => {
 						const isSelected = selected === i
 						return (
@@ -318,7 +333,8 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 								onClick={() => choose(i)}
 								data-testid='quiz-option'
 								className={cn(
-									'group control-hover flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-[var(--radius)] border-2 px-4 py-3 text-left text-base leading-snug sm:px-5',
+									'group control-hover flex min-h-14 w-full cursor-pointer items-center rounded-[var(--radius)] border-2 text-left text-base leading-snug',
+									q.optionFigures ? 'flex-col gap-2 p-2 sm:p-3' : 'gap-3 px-4 py-3 sm:px-5',
 									isSelected
 										? 'border-border bg-primary/25 font-medium'
 										: 'border-border'
@@ -335,7 +351,15 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 								>
 									{isSelected ? <Check className='h-4 w-4' /> : i + 1}
 								</span>
-								<span className='min-w-0 flex-1 break-words'>{option}</span>
+								{q.optionFigures ? (
+									<FigureView
+										figure={q.optionFigures[i]}
+										label={option}
+										className='-order-1 w-full rounded-lg bg-white'
+									/>
+								) : (
+									<span className='min-w-0 flex-1 break-words'>{option}</span>
+								)}
 							</button>
 						)
 					})}
