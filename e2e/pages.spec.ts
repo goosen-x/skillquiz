@@ -13,6 +13,7 @@ const PAGES: Array<[string, string]> = [
 	...posts.map(p => [`post-${p}`, `/blog/${p}`] as [string, string]),
 	['about', '/about'],
 	['contact', '/contact'],
+	['account', '/account'],
 	['sitemap', '/sitemap'],
 	['privacy', '/privacy'],
 	['terms', '/terms']
@@ -161,7 +162,9 @@ test('служебные файлы SEO', async ({ request }) => {
 	expect(xml).toContain(`${SITE_URL}/tests/stress-level`)
 	expect(xml).toContain(`${SITE_URL}/blog/`)
 	const robots = await (await request.get('/robots.txt')).text()
-	expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
+	// Превью закрыто от поисковиков в nginx: иначе в поиске появится вторая копия сайта
+	if (SITE_URL.includes('//preview.')) expect(robots.trim()).toBe('User-agent: *\nDisallow: /')
+	else expect(robots).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`)
 	const feed = await request.get('/rss.xml')
 	expect(feed.headers()['content-type']).toContain('rss')
 	const rss = await feed.text()

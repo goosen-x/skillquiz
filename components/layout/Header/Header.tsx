@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { AccountLink } from '@/components/account/AccountLink'
 import { Logo, Wordmark } from '@/components/global/Logo'
 import ThemeToggle from '@/components/global/ThemeToggle'
 import { Navigation } from './Navigation'
@@ -29,6 +30,7 @@ export default function Header() {
 				<Navigation />
 				<div className='flex items-center justify-self-end gap-2'>
 					<ThemeToggle />
+					<AccountLink />
 					<MobileMenu categories={categories} />
 				</div>
 			</div>

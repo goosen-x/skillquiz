@@ -11,38 +11,17 @@ import { FigureView } from './FigureView'
 import type { RunnerQuiz } from '@/lib/quiz/catalog'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import { QUIZ_ICONS } from '@/lib/quiz/quiz-icons'
-import { encodeAnswers } from '@/lib/quiz/codec'
+import { addResult, useHistory } from '@/lib/account/history'
+import { decodeAnswers, encodeAnswers } from '@/lib/quiz/codec'
+import { progressKey, readProgress, type Progress } from '@/lib/quiz/progress'
 import { reachGoal } from '@/lib/analytics/goals'
 import { questionsLabel, minutesLabel } from '@/lib/utils/pluralize'
 import { cn } from '@/lib/utils'
 
 type Phase = 'start' | 'question' | 'finishing'
 
-interface Progress {
-	v: 1
-	answers: Array<number | null>
-	index: number
-	startedAt: number
-}
-
-const progressKey = (slug: string) => `sq:progress:${slug}`
-export const lastResultKey = (slug: string) => `sq:last:${slug}`
-
 /** Пауза перед автопереходом: успеть увидеть, что ответ выбран */
 const ADVANCE_DELAY = 260
-
-function readProgress(slug: string, total: number): Progress | null {
-	try {
-		const raw = localStorage.getItem(progressKey(slug))
-		if (!raw) return null
-		const p = JSON.parse(raw) as Progress
-		if (p.v !== 1 || !Array.isArray(p.answers) || p.answers.length !== total) return null
-		if (!p.answers.some(a => a !== null)) return null
-		return { ...p, index: Math.min(Math.max(0, p.index), total - 1) }
-	} catch {
-		return null
-	}
-}
 
 export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 	const router = useRouter()
@@ -52,8 +31,8 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 	const [index, setIndex] = useState(0)
 	const [direction, setDirection] = useState<'fwd' | 'back'>('fwd')
 	const [resumed, setResumed] = useState(false)
-	const [lastCode, setLastCode] = useState<string | null>(null)
 	const [pending, setPending] = useState<number | null>(null)
+	const { entries } = useHistory()
 	const startedAt = useRef<number>(Date.now())
 	const rootRef = useRef<HTMLDivElement>(null)
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -74,7 +53,6 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 			setPhase('question')
 			setResumed(true)
 		}
-		setLastCode(localStorage.getItem(lastResultKey(quiz.slug)))
 	}, [quiz.slug, total])
 
 	// Пока идёт тест, справочный текст под ним прячем (см. globals.css)
@@ -139,10 +117,10 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 			reachGoal('test_complete', { quiz: quiz.slug })
 			try {
 				localStorage.removeItem(progressKey(quiz.slug))
-				localStorage.setItem(lastResultKey(quiz.slug), code)
 			} catch {
 				// без сохранения
 			}
+			addResult(quiz.slug, code)
 			router.push(`/tests/${quiz.slug}/result/${code}`)
 		},
 		[quiz.slug, router]
@@ -216,6 +194,8 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 
 	if (phase === 'start') {
 		const ui = CATEGORY_UI[quiz.category]
+		// Вопросы могли измениться, старый код тогда уже не открыть
+		const last = entries.find(e => e.quiz === quiz.slug && decodeAnswers(quiz, e.code))
 		return (
 			<div
 				ref={rootRef}
@@ -254,9 +234,9 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 						Начать тест
 						<ArrowRight className='size-5' aria-hidden='true' />
 					</Button>
-					{lastCode && (
+					{last && (
 						<Button asChild size='lg' variant='secondary' className='h-14 w-full border bg-primary/20 text-base font-semibold text-ink sm:w-auto'>
-							<Link href={`/tests/${quiz.slug}/result/${lastCode}`}>Мой прошлый результат</Link>
+							<Link href={`/tests/${quiz.slug}/result/${last.code}`}>Мой прошлый результат</Link>
 						</Button>
 					)}
 				</div>

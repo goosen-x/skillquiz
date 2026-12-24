@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
+import { SavedNote } from '@/components/account/SavedNote'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { QuizCard } from '@/components/quiz/QuizCard'
 import { ResultBlocks } from '@/components/quiz/result/ResultBlocks'
@@ -86,6 +87,8 @@ export default async function ResultPage({ params }: Props) {
 				<div className='mt-6'>
 					<ResultBlocks blocks={result.blocks} code={code} category={quiz.category} slug={quiz.slug} />
 				</div>
+
+				<SavedNote quiz={quiz.slug} code={code} />
 
 				<div className='mt-5'>
 					<ResultActions

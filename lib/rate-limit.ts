@@ -1,3 +1,8 @@
+/** Адрес посетителя: его передаёт nginx */
+export function clientIp(request: Request): string {
+	return request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'local'
+}
+
 /** Простое ограничение частоты в памяти процесса (один контейнер) */
 const hits = new Map<string, number[]>()
 
