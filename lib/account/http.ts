@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { isDbUnavailableError } from '@/lib/db'
 import { findAccount, SESSION_DAYS } from './store'
 
-const SESSION_COOKIE = 'sq_session'
+/** С префиксом __Host- cookie не подменит ни поддомен, ни страница по http. Без https он не работает */
+const SESSION_COOKIE = process.env.NODE_ENV === 'production' ? '__Host-sq_session' : 'sq_session'
 
 /** Вход работает, только когда на сервере заданы почта и ключ. Без них кабинет живёт в браузере */
 export function loginEnabled(): boolean {
@@ -15,9 +16,8 @@ export function fail(error: string, status: number) {
 
 export const sessionToken = (request: NextRequest) => request.cookies.get(SESSION_COOKIE)?.value
 
-export async function currentAccount(request: NextRequest): Promise<string | null> {
-	return loginEnabled() ? findAccount(sessionToken(request)) : null
-}
+/** Чей кабинет открыт. Если вход потом выключили, вошедшие по-прежнему видят свою историю и могут её удалить */
+export const currentAccount = (request: NextRequest): Promise<string | null> => findAccount(sessionToken(request))
 
 /** token = null: выход, cookie удаляется */
 export function setSession(response: NextResponse, token: string | null) {
@@ -31,8 +31,18 @@ export function setSession(response: NextResponse, token: string | null) {
 	return response
 }
 
-/** База недоступна или запрос упал: человек видит понятный ответ, подробности остаются в логе */
-export async function guarded(run: () => Promise<NextResponse>): Promise<NextResponse> {
+/** Форма на чужом сайте могла бы войти за человека в чужой кабинет: SameSite=Lax ставить cookie не мешает */
+function fromOtherSite(request: NextRequest): boolean {
+	const origin = request.headers.get('origin')
+	return origin !== null && origin.replace(/^https?:\/\//, '') !== request.headers.get('host')
+}
+
+/**
+ * Обёртка всех запросов кабинета. Чужому сайту отказывает. База недоступна или запрос упал:
+ * человек видит понятный ответ, подробности остаются в логе
+ */
+export async function guarded(request: NextRequest, run: () => Promise<NextResponse>): Promise<NextResponse> {
+	if (fromOtherSite(request)) return fail('Откройте кабинет на нашем сайте и попробуйте ещё раз', 403)
 	try {
 		return await run()
 	} catch (error) {

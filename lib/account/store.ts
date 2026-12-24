@@ -1,11 +1,9 @@
 import { getDb } from '@/lib/db'
 import { hashCode, hashToken, newToken, same } from './crypto'
-import type { HistoryEntry } from './types'
+import { MAX_ENTRIES, type HistoryEntry } from './types'
 
 const CODE_ATTEMPTS = 5
 const CODES_PER_HOUR = 5
-/** Больше стольких прохождений в одном кабинете не храним */
-const MAX_RESULTS = 1000
 
 export const SESSION_DAYS = 180
 
@@ -13,12 +11,15 @@ export const SESSION_DAYS = 180
 /* Код входа                                                            */
 /* ------------------------------------------------------------------ */
 
-/** Записывает новый код. false: письмо на этот адрес уходило только что или их было много */
+/**
+ * Записывает новый код. Подойдёт он только после activateCode, иначе код из неушедшего письма
+ * можно подбирать. false: письмо на этот адрес уходило только что или их было много
+ */
 export async function saveCode(emailHash: string, code: string): Promise<boolean> {
 	const db = await getDb()
 	const { rowCount } = await db.query(
 		`INSERT INTO account_codes AS c (email_hash, code_hash, expires_at)
-		 VALUES ($1, $2, now() + interval '10 minutes')
+		 VALUES ($1, $2, now())
 		 ON CONFLICT (email_hash) DO UPDATE SET
 			code_hash = EXCLUDED.code_hash,
 			expires_at = EXCLUDED.expires_at,
@@ -33,10 +34,19 @@ export async function saveCode(emailHash: string, code: string): Promise<boolean
 	return rowCount === 1
 }
 
-/** Письмо не ушло: код убираем, чтобы человек мог сразу попросить новый */
-export async function dropCode(emailHash: string): Promise<void> {
+/** Письмо ушло: с этой минуты код действует */
+export async function activateCode(emailHash: string, code: string): Promise<void> {
 	const db = await getDb()
-	await db.query('DELETE FROM account_codes WHERE email_hash = $1', [emailHash])
+	await db.query(
+		`UPDATE account_codes SET expires_at = now() + interval '10 minutes' WHERE email_hash = $1 AND code_hash = $2`,
+		[emailHash, hashCode(emailHash, code)]
+	)
+}
+
+/** Письмо не ушло: код убираем, чтобы человек мог сразу попросить новый */
+export async function dropCode(emailHash: string, code: string): Promise<void> {
+	const db = await getDb()
+	await db.query('DELETE FROM account_codes WHERE email_hash = $1 AND code_hash = $2', [emailHash, hashCode(emailHash, code)])
 }
 
 /** Проверяет код. Попытка списывается до сравнения, верный код срабатывает один раз */
@@ -121,7 +131,10 @@ export async function deleteAccount(accountId: string): Promise<void> {
 
 const toDate = (at: number | null) => (at === null ? null : new Date(at))
 
-/** Добавляет прохождения. Повторы не удваиваются, поэтому одно и то же можно прислать дважды */
+/**
+ * Добавляет прохождения. Повторы не удваиваются, поэтому одно и то же можно прислать дважды.
+ * Храним столько же, сколько браузер: новые вытесняют самые старые
+ */
 export async function addResults(accountId: string, items: HistoryEntry[]): Promise<void> {
 	if (!items.length) return
 	const db = await getDb()
@@ -129,9 +142,15 @@ export async function addResults(accountId: string, items: HistoryEntry[]): Prom
 		`INSERT INTO account_results (account_id, quiz, code, taken_at)
 		 SELECT $1, x.quiz, x.code, x.taken_at
 		 FROM unnest($2::text[], $3::text[], $4::timestamptz[]) AS x (quiz, code, taken_at)
-		 WHERE (SELECT count(*) FROM account_results WHERE account_id = $1) < $5
 		 ON CONFLICT DO NOTHING`,
-		[accountId, items.map(i => i.quiz), items.map(i => i.code), items.map(i => toDate(i.at)), MAX_RESULTS]
+		[accountId, items.map(i => i.quiz), items.map(i => i.code), items.map(i => toDate(i.at))]
+	)
+	await db.query(
+		`DELETE FROM account_results WHERE id IN (
+			SELECT id FROM account_results WHERE account_id = $1
+			ORDER BY taken_at DESC NULLS LAST, id DESC OFFSET $2
+		)`,
+		[accountId, MAX_ENTRIES]
 	)
 }
 

@@ -50,7 +50,12 @@ export function LoginForm({ onSignIn }: { onSignIn: (rows: HistoryRow[]) => void
 		event.preventDefault()
 		if (busy) return
 		if (step === 'email') {
-			requestCode()
+			// Письмо открывали в другом приложении, и браузер успел перезагрузить страницу
+			const { submitter } = event.nativeEvent as SubmitEvent
+			if (submitter?.hasAttribute('data-have-code')) {
+				setError('')
+				setStep('code')
+			} else requestCode()
 			return
 		}
 		const code = String(new FormData(event.currentTarget).get('code')).replace(/\D/g, '')
@@ -173,6 +178,9 @@ export function LoginForm({ onSignIn }: { onSignIn: (rows: HistoryRow[]) => void
 				Получить код
 				{icon}
 			</Button>
+			<button type='submit' data-have-code disabled={busy} className={`mt-3 py-2 text-sm ${LINK}`}>
+				Код уже есть
+			</button>
 		</form>
 	)
 }

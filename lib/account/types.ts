@@ -20,7 +20,7 @@ export interface HistoryRow extends HistoryEntry {
 	summary: ResultSummary | null
 }
 
-/** Сколько прохождений принимаем за один запрос и храним в браузере */
+/** Сколько прохождений храним в браузере и в кабинете и принимаем за один запрос */
 export const MAX_ENTRIES = 300
 
 /** Редакция согласия из app/consent/account. Меняется вместе с текстом */

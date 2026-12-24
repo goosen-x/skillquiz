@@ -64,9 +64,10 @@ export function AccountView({ cards, sections, related, starters }: Props) {
 		starters
 	).flatMap(slug => bySlug.get(slug) ?? [])
 
-	// На телефоне блоки идут подряд, на широком экране прогресс и вход стоят колонкой справа
+	// На телефоне блоки идут подряд, на широком экране прогресс и вход стоят колонкой справа.
+	// ym-hide-content: Вебвизор Метрики не записывает почту и результаты
 	return (
-		<div className='grid items-start gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr]'>
+		<div className='ym-hide-content grid items-start gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr]'>
 			<div className='space-y-10'>
 				{!ready && <div className='h-56 animate-pulse rounded-3xl bg-muted motion-reduce:animate-none' aria-hidden='true' />}
 

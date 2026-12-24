@@ -37,6 +37,8 @@ export const metadata: Metadata = {
 		template: '%s | SkillQuiz'
 	},
 	description: SITE.description,
+	// В адресе результата закодированы ответы: другим сайтам по ссылке уходит только домен
+	referrer: 'strict-origin-when-cross-origin',
 	applicationName: SITE.name,
 	creator: SITE.author,
 	publisher: SITE.name,
