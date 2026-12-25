@@ -26,6 +26,13 @@ export function HeroSection() {
 						media='(prefers-reduced-motion: reduce)'
 						srcSet='/images/spiral-still.webp'
 					/>
+					{/* AVIF легче в 8–14 раз. WebP остаётся браузерам, которые его не знают */}
+					<source
+						type='image/avif'
+						media='(max-width: 79.999rem)'
+						srcSet='/images/spiral-384.avif'
+					/>
+					<source type='image/avif' srcSet='/images/spiral-540.avif' />
 					<source
 						media='(max-width: 79.999rem)'
 						srcSet='/images/spiral-216.webp'
@@ -37,6 +44,7 @@ export function HeroSection() {
 						height={640}
 						unoptimized
 						loading='eager'
+						fetchPriority='low'
 						className='h-auto w-full'
 					/>
 				</picture>

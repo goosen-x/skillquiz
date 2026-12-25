@@ -16,6 +16,8 @@ type Props = {
 	/** Уровень заголовка: на главной карточки стоят под h2 */
 	as?: 'h2' | 'h3'
 	sizes?: string
+	/** Первая карточка на странице блога: обложка видна сразу */
+	first?: boolean
 	coverClassName?: string
 	excerptClassName?: string
 }
@@ -31,6 +33,7 @@ export function ArticleCard({
 	minutes,
 	as: Heading = 'h2',
 	sizes,
+	first,
 	coverClassName,
 	excerptClassName
 }: Props) {
@@ -48,6 +51,7 @@ export function ArticleCard({
 				date={date}
 				category={category}
 				sizes={sizes}
+				first={first}
 				className={cn(styles.cover, coverClassName)}
 			/>
 			<div className={cn(styles.body, 'relative z-1 min-w-0 flex-1 border-t bg-card p-5 xl:p-6')}>

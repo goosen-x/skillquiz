@@ -26,9 +26,14 @@ export function CategoryTile({ href, label, figure, color }: Props) {
 		if (!active || sprite) return
 		const image = new window.Image()
 		image.onload = () => setSprite(image)
-		image.src = `/images/figures/${figure}-spring.webp`
+		// Браузеру, который не знает AVIF, отдаём WebP
+		image.onerror = () => {
+			image.onerror = null
+			image.src = `/images/figures/${figure}-spring.webp`
+		}
+		image.src = `/images/figures/${figure}-spring.avif`
 		return () => {
-			image.onload = null
+			image.onload = image.onerror = null
 		}
 	}, [active, figure, sprite])
 

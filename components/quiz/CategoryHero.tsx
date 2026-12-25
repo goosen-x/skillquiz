@@ -65,6 +65,18 @@ export function CategoryHero({ sections }: { sections: Section[] }) {
 									media='(prefers-reduced-motion: reduce)'
 									srcSet={`${figure}-still.webp`}
 								/>
+								{/* AVIF легче в 6–14 раз. WebP остаётся браузерам, которые его не знают */}
+								{!ui && (
+									<source
+										type='image/avif'
+										media='(max-width: 63.999rem)'
+										srcSet={`${figure}-384.avif`}
+									/>
+								)}
+								<source
+									type='image/avif'
+									srcSet={`${figure}${ui ? '' : '-540'}.avif`}
+								/>
 								<source
 									media='(max-width: 63.999rem)'
 									srcSet={`${figure}-${ui ? 180 : 216}.webp`}

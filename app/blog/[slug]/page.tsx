@@ -106,6 +106,7 @@ export default async function PostPage({ params }: Props) {
 			<article className='container pb-10'>
 				<PostCover
 					src={post.coverImage}
+					first
 					sizes='(min-width: 90rem) 86rem, 100vw'
 					className='rounded-3xl border sm:aspect-[2/1] lg:aspect-[5/2]'
 				/>
