@@ -67,7 +67,7 @@ export default defineIndexQuiz({
 			a: 'Если партнёр запрещает вам видеться с друзьями, требует пароли, следит, угрожает или вам просто страшно, это контроль, и тест тут не поможет. Расскажите тому, кому доверяете, обратитесь к психологу или в кризисный центр, а при угрозе звоните 112. Если ничего такого нет, предложите партнёру пройти тест и обсудите диаграммы вместе.'
 		}
 	],
-	related: ['attachment-style', 'love-language', 'conflict-style', 'self-esteem'],
+	related: ['attachment-style', 'love-language', 'ability-to-love', 'self-esteem'],
 	disclaimer: 'psychology',
 	published: '2026-12-25',
 	indexLabel: 'Уровень ревности',

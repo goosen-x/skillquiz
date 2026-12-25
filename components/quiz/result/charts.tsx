@@ -72,7 +72,7 @@ export function Bars({ items }: { items: ScaleChartData['items'] }) {
 }
 
 /** Подпись вершины радара: длинные названия переносим на две строки */
-function splitLabel(label: string): string[] {
+export function splitLabel(label: string): string[] {
 	if (label.length <= 12) return [label]
 	if (!label.includes(' ')) {
 		// Одно длинное слово: перенос после гласной ближе к середине
@@ -81,6 +81,8 @@ function splitLabel(label: string): string[] {
 		for (let i = 3; i < label.length - 3; i++) {
 			if (/[аеёиоуыэюяaeiou]/i.test(label[i - 1]) && (cut < 0 || Math.abs(i - mid) < Math.abs(cut - mid))) cut = i
 		}
+		// Й, Л, М, Н, Р перед другой согласной оставляем на первой строке: «благодар-ность», а не «благода-рность»
+		if (cut > 0) cut += label.slice(cut, -3).match(/^[йлмнр][ьъ]?(?=[бвгджзйклмнпрстфхцчшщ])/i)?.[0].length ?? 0
 		return cut > 0 ? [`${label.slice(0, cut)}-`, label.slice(cut)] : [label]
 	}
 	const words = label.split(' ')

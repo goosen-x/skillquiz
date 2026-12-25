@@ -20,9 +20,11 @@ import mentalResilience from './mental-resilience'
 import selfEsteem from './self-esteem'
 import impostorSyndrome from './impostor-syndrome'
 import perfectionism from './perfectionism'
+import aggression from './aggression'
 import attachmentStyle from './attachment-style'
 import loveLanguage from './love-language'
 import jealousy from './jealousy'
+import abilityToLove from './ability-to-love'
 import communicationStyle from './communication-style'
 import conflictStyle from './conflict-style'
 import socialIntelligence from './social-intelligence'
@@ -63,9 +65,11 @@ export const QUIZZES: AnyQuiz[] = [
 	selfEsteem,
 	impostorSyndrome,
 	perfectionism,
+	aggression,
 	attachmentStyle,
 	loveLanguage,
 	jealousy,
+	abilityToLove,
 	communicationStyle,
 	conflictStyle,
 	socialIntelligence,

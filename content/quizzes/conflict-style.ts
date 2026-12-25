@@ -48,7 +48,7 @@ export default defineTypologyQuiz({
 	related: [
 		'communication-style',
 		'difficult-character',
-		'emotional-intelligence',
+		'aggression',
 		'jealousy'
 	],
 	disclaimer: 'psychology',
