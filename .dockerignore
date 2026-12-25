@@ -1,11 +1,6 @@
-node_modules
-.next
-.cache
-.git
-coverage
-test-results
-playwright-report
-.env*
-e2e
-docs
-*.tmp.mjs
+*
+!.next/standalone
+!.next/static
+!public
+!_posts
+!lib/db/schema.sql

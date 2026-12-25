@@ -7,6 +7,8 @@ type Props = {
 	src?: string
 	className?: string
 	sizes?: string
+	/** Обложка на первом экране: грузится сразу и раньше остальных картинок */
+	first?: boolean
 	date?: string
 	category?: { label: string; color: string }
 }
@@ -16,6 +18,7 @@ export function PostCover({
 	className,
 	date,
 	category,
+	first = false,
 	sizes = '(min-width: 80rem) 28rem, (min-width: 48rem) 45vw, 100vw'
 }: Props) {
 	return (
@@ -26,7 +29,14 @@ export function PostCover({
 			)}
 		>
 			{src ? (
-				<Image src={src} alt='' fill sizes={sizes} className='object-cover' />
+				<Image
+					src={src}
+					alt=''
+					fill
+					sizes={sizes}
+					className='object-cover'
+					{...(first && { loading: 'eager', fetchPriority: 'high' })}
+				/>
 			) : (
 				<BookOpen
 					aria-hidden='true'

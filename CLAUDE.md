@@ -29,8 +29,13 @@ Node и pnpm на Mac mini: `/opt/homebrew/bin` (добавить в PATH).
 и `ACCOUNT_SECRET` (от 32 символов, `openssl rand -hex 32`). Без них кабинет остаётся в браузере, форма входа не видна.
 
 - Почту не храним, только HMAC с `ACCOUNT_SECRET`. Ключ не терять и не менять: старые кабинеты станет не открыть.
+- За сутки уходит не больше `MAILS_PER_DAY` писем (`app/api/account/code/route.ts`). Число держать ниже суточного
+  предела ящика, иначе почтовый сервис заблокирует отправку.
 - Таблицы `account*` в `lib/db/schema.sql`, срок сеанса 180 дней, кабинет без входа 3 года удаляется.
 - Поменялся смысл согласия `app/consent/account`: поднять `CONSENT_VERSION` в `lib/account/types.ts`.
+- Просят удалить кабинет письмом: письмо должно прийти с того же адреса. По адресу найти хеш, потом
+  `DELETE FROM accounts WHERE email_hash = '…'`, результаты и сеансы уйдут вместе с кабинетом:
+  `docker exec -e E='anna@mail.ru' skillquiz node -e 'console.log(require("crypto").createHmac("sha256",process.env.ACCOUNT_SECRET).update("email:"+process.env.E.trim().toLowerCase()).digest("hex"))'`
 - `test/account/flow.test.ts` идёт на настоящей базе и запускается только с `TEST_DATABASE_URL`:
   `TEST_DATABASE_URL=postgresql://postgres@localhost:5544/skillquiz_test pnpm vitest run test/account`
 

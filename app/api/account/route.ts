@@ -6,14 +6,14 @@ export const dynamic = 'force-dynamic'
 
 /** Работает ли здесь вход и вошёл ли человек */
 export async function GET(request: NextRequest) {
-	return guarded(async () =>
+	return guarded(request, async () =>
 		NextResponse.json({ login: loginEnabled(), signedIn: (await currentAccount(request)) !== null })
 	)
 }
 
 /** Удалить кабинет вместе со всеми результатами */
 export async function DELETE(request: NextRequest) {
-	return guarded(async () => {
+	return guarded(request, async () => {
 		const id = await currentAccount(request)
 		if (!id) return fail('Войдите в кабинет ещё раз', 401)
 		await deleteAccount(id)

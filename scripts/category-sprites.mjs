@@ -28,7 +28,7 @@ for (const figure of [
 			data.copy(sheet, dest * 4, start, start + size * 4)
 		}
 	}
-	await sharp(sheet, { raw: { width, height: width, channels: 4 } })
-		.webp({ quality: 88 })
-		.toFile(path + '-spring.webp')
+	const image = sharp(sheet, { raw: { width, height: width, channels: 4 } })
+	await image.clone().webp({ quality: 88 }).toFile(path + '-spring.webp')
+	await image.clone().avif({ quality: 60 }).toFile(path + '-spring.avif')
 }
