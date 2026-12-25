@@ -5,6 +5,7 @@ import { testsLabel } from '@/lib/utils/pluralize'
 import { cn } from '@/lib/utils'
 import { TextMorph } from '@/components/gooseui/text-morph'
 import Image from 'next/image'
+import { AnimatedSources } from '@/components/global/AnimatedSources'
 import { HeroPattern } from '@/components/global/HeroPattern'
 import { Button } from '@/components/gooseui/button'
 import { RandomQuizButton } from './RandomQuizButton'
@@ -22,20 +23,17 @@ export function HeroSection() {
 					aria-hidden='true'
 					className='pointer-events-none absolute top-0 right-[4%] aspect-[27/32] w-[min(34vw,8rem)] md:w-44 lg:w-52 xl:h-full xl:w-auto'
 				>
-					<source
-						media='(prefers-reduced-motion: reduce)'
-						srcSet='/images/spiral-still.webp'
-					/>
-					{/* AVIF легче в 8–14 раз. WebP остаётся браузерам, которые его не знают */}
-					<source
-						type='image/avif'
-						media='(max-width: 79.999rem)'
-						srcSet='/images/spiral-384.avif'
-					/>
-					<source type='image/avif' srcSet='/images/spiral-540.avif' />
-					<source
-						media='(max-width: 79.999rem)'
-						srcSet='/images/spiral-216.webp'
+					<AnimatedSources
+						small='(max-width: 79.999rem)'
+						still='/images/spiral-still.webp'
+						webp={{
+							small: '/images/spiral-216.webp',
+							large: '/images/spiral-540.webp'
+						}}
+						avif={{
+							small: '/images/spiral-384.avif',
+							large: '/images/spiral-540.avif'
+						}}
 					/>
 					<Image
 						src='/images/spiral-540.webp'
