@@ -94,6 +94,7 @@ const MENU_TITLES: Record<string, string> = {
 	'introvert-extrovert': 'Интроверт или экстраверт',
 	'emotional-stability': 'Эмоциональная устойчивость',
 	'self-esteem': 'Самооценка',
+	'seven-deadly-sins': '7 смертных грехов',
 	'conflict-style': 'Поведение в конфликте',
 	'career-orientation': 'Профориентация',
 	'work-motivation': 'Мотивация к работе',

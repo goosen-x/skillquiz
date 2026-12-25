@@ -6,6 +6,7 @@ export const PLANNED_SLUGS = [
 	'eysenck',
 	'introvert-extrovert',
 	'difficult-character',
+	'seven-deadly-sins',
 	// эмоции
 	'stress-level',
 	'anxiety-level',
@@ -19,6 +20,7 @@ export const PLANNED_SLUGS = [
 	// отношения
 	'attachment-style',
 	'love-language',
+	'jealousy',
 	'communication-style',
 	'conflict-style',
 	'social-intelligence',

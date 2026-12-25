@@ -56,7 +56,7 @@ export default defineProfileQuiz({
 		'temperament',
 		'introvert-extrovert',
 		'difficult-character',
-		'communication-style'
+		'seven-deadly-sins'
 	],
 	disclaimer: 'psychology',
 	published: '2026-11-21',
