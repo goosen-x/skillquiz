@@ -283,66 +283,75 @@ export function QuizRunner({ quiz }: { quiz: RunnerQuiz }) {
 				</p>
 			)}
 
-			<div key={index} className={direction === 'fwd' ? 'q-in-right' : 'q-in-left'}>
+			<div key={index} className={cn('@container', direction === 'fwd' ? 'q-in-right' : 'q-in-left')}>
 				<h2 className='mt-6 text-xl leading-snug sm:text-2xl' data-testid='quiz-question-text'>
 					{q.text}
 				</h2>
-				{q.figure && (
-					<FigureView
-						figure={q.figure}
-						label={q.figure.type === 'matrix' ? 'Таблица 3 на 3, последняя клетка пустая' : 'Фигура-образец'}
-						className={cn(
-							'mx-auto mt-5 block rounded-2xl bg-white',
-							q.figure.type === 'matrix' ? 'w-full max-w-60 p-1 sm:max-w-80' : 'w-40 border sm:w-52'
-						)}
-					/>
-				)}
-				<div
-					className={q.optionFigures ? 'mx-auto mt-6 grid max-w-xl grid-cols-3 gap-3' : 'mt-6 flex flex-col gap-3'}
-					role='radiogroup'
-					aria-label='Варианты ответа'
-				>
-					{q.options.map((option, i) => {
-						const isSelected = selected === i
-						return (
-							<button
-								key={option}
-								type='button'
-								role='radio'
-								aria-checked={isSelected}
-								onClick={() => choose(i)}
-								data-testid='quiz-option'
-								className={cn(
-									'group control-hover flex min-h-14 w-full cursor-pointer items-center rounded-[var(--radius)] border-2 text-left text-base leading-snug',
-									q.optionFigures ? 'flex-col gap-2 p-2 sm:p-3' : 'gap-3 px-4 py-3 sm:px-5',
-									isSelected
-										? 'border-border bg-primary/25 font-medium'
-										: 'border-border'
-								)}
-							>
-								<span
-									aria-hidden='true'
+				{/* Задание с рисунками: на широком экране ответы справа, чтобы всё было видно без прокрутки */}
+				<div className={cn(q.optionFigures && '@2xl:mt-3 @2xl:flex @2xl:items-center @2xl:justify-center @2xl:gap-6 @3xl:gap-10')}>
+					{q.figure && (
+						<FigureView
+							figure={q.figure}
+							label={q.figure.type === 'matrix' ? 'Таблица 3 на 3, последняя клетка пустая' : 'Фигура-образец'}
+							className={cn(
+								'mx-auto mt-5 block shrink-0 rounded-2xl bg-white @2xl:mx-0',
+								q.figure.type === 'matrix' ? 'w-full max-w-60 p-1 sm:max-w-80' : 'w-40 border sm:w-52'
+							)}
+						/>
+					)}
+					<div
+						className={q.optionFigures ? 'mx-auto mt-6 grid w-full max-w-md grid-cols-3 gap-2 sm:gap-3 @2xl:mx-0 @2xl:mt-5' : 'mt-6 flex flex-col gap-3'}
+						role='radiogroup'
+						aria-label='Варианты ответа'
+					>
+						{q.options.map((option, i) => {
+							const isSelected = selected === i
+							return (
+								<button
+									key={option}
+									type='button'
+									role='radio'
+									aria-checked={isSelected}
+									onClick={() => choose(i)}
+									data-testid='quiz-option'
 									className={cn(
-										'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors',
+										'group control-hover flex min-h-14 w-full cursor-pointer items-center rounded-[var(--radius)] border-2 text-left text-base leading-snug',
+										q.optionFigures ? 'relative flex-col gap-2 p-2 sm:p-3' : 'gap-3 px-4 py-3 sm:px-5',
 										isSelected
-											? 'border-border bg-primary text-primary-foreground'
-											: 'border-border text-muted-foreground'
+											? 'border-border bg-primary/25 font-medium'
+											: 'border-border'
 									)}
 								>
-									{isSelected ? <Check className='h-4 w-4' /> : i + 1}
-								</span>
-								{q.optionFigures ? (
-									<FigureView
-										figure={q.optionFigures[i]}
-										label={option}
-										className='-order-1 w-full rounded-lg bg-white'
-									/>
-								) : (
-									<span className='min-w-0 flex-1 break-words'>{option}</span>
-								)}
-							</button>
-						)
-					})}
+									<span
+										aria-hidden='true'
+										className={cn(
+											'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors',
+											// На телефоне цифры не нужны: там только галочка в углу, ряды ответов ниже
+											q.optionFigures && (isSelected ? 'max-sm:absolute max-sm:top-1 max-sm:left-1' : 'max-sm:hidden'),
+											isSelected
+												? 'border-border bg-primary text-primary-foreground'
+												: 'border-border text-muted-foreground'
+										)}
+									>
+										{isSelected ? <Check className='h-4 w-4' /> : i + 1}
+									</span>
+									{q.optionFigures ? (
+										<FigureView
+											figure={q.optionFigures[i]}
+											label={option}
+											className={cn(
+												'-order-1 w-full rounded-lg bg-white',
+												// Матрица: ответ того же размера, что и её клетка
+												q.figure?.type === 'matrix' ? 'max-w-18 sm:max-w-24' : 'max-w-28'
+											)}
+										/>
+									) : (
+										<span className='min-w-0 flex-1 break-words'>{option}</span>
+									)}
+								</button>
+							)
+						})}
+					</div>
 				</div>
 			</div>
 
