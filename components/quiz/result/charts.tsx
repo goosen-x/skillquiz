@@ -101,10 +101,19 @@ function splitLabel(label: string): string[] {
 /** Радар для 5+ шкал. Подписи снаружи, проценты под подписью */
 export function Radar({ items }: { items: ScaleChartData['items'] }) {
 	const r = 92
-	const padX = 100
 	const padY = 52
-	const c = { x: r + padX, y: r + padY }
 	const n = items.length
+	// Поле сбоку по самой длинной подписи: иначе «Чревоугодие» обрезается краем картинки.
+	// Буква полужирного шрифта 14px занимает не больше 9.5 единиц
+	const padX = Math.max(
+		100,
+		...items.map((it, i) => {
+			const side = Math.abs(Math.cos((Math.PI * 2 * i) / n - Math.PI / 2)) * r * 1.14
+			if (side < 8) return 0
+			return Math.ceil(side + Math.max(...splitLabel(it.label).map(l => l.length)) * 9.5 - r)
+		})
+	)
+	const c = { x: r + padX, y: r + padY }
 	const point = (i: number, v: number) => {
 		const a = (Math.PI * 2 * i) / n - Math.PI / 2
 		return [c.x + Math.cos(a) * r * v, c.y + Math.sin(a) * r * v] as const

@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { QuizRunner } from '@/components/quiz/QuizRunner'
 import { QuizCard } from '@/components/quiz/QuizCard'
+import { TypesCompareTable } from '@/components/quiz/TypesCompareTable'
 import { FaqAccordion } from '@/components/ui/faq-accordion'
 import { AdSection } from '@/components/ads'
 import { QuizShell } from '@/components/layout/QuizShell'
@@ -153,6 +154,7 @@ export default async function QuizPage({ params }: Props) {
 									</div>
 								))}
 							</div>
+							{quiz.typesCompare && <TypesCompareTable quiz={quiz} />}
 						</section>
 					)}
 

@@ -49,7 +49,7 @@ export default defineTypologyQuiz({
 		'attachment-style',
 		'communication-style',
 		'conflict-style',
-		'emotional-intelligence'
+		'jealousy'
 	],
 	disclaimer: 'psychology',
 	published: '2026-11-21',

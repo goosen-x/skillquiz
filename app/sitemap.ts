@@ -10,7 +10,7 @@ import { SITE } from '@/lib/site'
  */
 const STATIC_UPDATED = '2026-11-21'
 /** Правка текстов главной, каталога и разделов */
-const CATALOG_UPDATED = '2026-12-24'
+const CATALOG_UPDATED = '2026-12-25'
 
 const quizDate = (q: { published: string; updated?: string }) => q.updated ?? q.published
 

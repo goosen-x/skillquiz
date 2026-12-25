@@ -338,6 +338,8 @@ export interface TypologyQuiz<T extends string = string> extends QuizMeta {
 	typeLabel: string
 	/** Заголовок раздела со всеми типами на странице теста: «Четыре темперамента» */
 	typesTitle?: string
+	/** Таблица сравнения типов на странице теста: признак и значение у каждого типа */
+	typesCompare?: { title: string; rows: { label: string; values: Record<T, string> }[] }
 	types: Record<T, TypeDef>
 	questions: PointsQuestion<T>[]
 	/**
