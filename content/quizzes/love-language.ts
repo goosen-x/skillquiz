@@ -47,7 +47,7 @@ export default defineTypologyQuiz({
 	],
 	related: [
 		'attachment-style',
-		'communication-style',
+		'ability-to-love',
 		'conflict-style',
 		'jealousy'
 	],

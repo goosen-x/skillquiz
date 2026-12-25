@@ -79,7 +79,7 @@ export default defineIndexQuiz({
 		'personality-type',
 		'conflict-style',
 		'seven-deadly-sins',
-		'temperament'
+		'aggression'
 	],
 	disclaimer: 'psychology',
 	published: '2026-12-24',

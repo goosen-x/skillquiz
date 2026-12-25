@@ -76,6 +76,7 @@ export const CATEGORY_TEXTS: Record<CategoryId, CategoryText> = {
 				{ when: 'Прокручиваю в голове худшие сценарии', slug: 'anxiety-level' },
 				{ when: 'Работа опустошает, и отпуск не помогает', slug: 'burnout' },
 				{ when: 'Настроение скачет, критика выбивает надолго', slug: 'emotional-stability' },
+				{ when: 'Срываюсь на близких или коплю злость внутри', slug: 'aggression' },
 				{ when: 'Хочу понять, на что опираюсь в трудные времена', slug: 'mental-resilience' },
 				{ when: 'Не всегда понимаю, что чувствую я и что чувствуют другие', slug: 'emotional-intelligence' },
 				{ when: 'Часто кажется, что я хуже других', slug: 'self-esteem' },
@@ -121,6 +122,7 @@ export const CATEGORY_TEXTS: Record<CategoryId, CategoryText> = {
 			items: [
 				{ when: 'То боюсь, что бросят, то сам отдаляюсь', slug: 'attachment-style' },
 				{ when: 'Ревную и не знаю, много это или мало', slug: 'jealousy' },
+				{ when: 'Мне трудно подпускать людей близко', slug: 'ability-to-love' },
 				{ when: 'Стараюсь для партнёра, а он не замечает', slug: 'love-language' },
 				{ when: 'Ссоримся по кругу и ни до чего не договариваемся', slug: 'conflict-style' },
 				{ when: 'Не умею отказывать или говорю резче, чем хотел', slug: 'communication-style' },
