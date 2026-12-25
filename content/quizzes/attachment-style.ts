@@ -53,7 +53,7 @@ export default defineTypologyQuiz({
 			a: 'Ничего срочного. Начните с наблюдения: в каких ситуациях у вас включается тревога или желание отстраниться. Расскажите о результате партнёру, так вам будет проще понимать реакции друг друга. Если стиль мешает строить отношения, с этим хорошо работают психологи.'
 		}
 	],
-	related: ['jealousy', 'love-language', 'conflict-style', 'self-esteem'],
+	related: ['jealousy', 'love-language', 'conflict-style', 'ability-to-love'],
 	disclaimer: 'psychology',
 	published: '2026-11-21',
 	updated: '2026-12-24',

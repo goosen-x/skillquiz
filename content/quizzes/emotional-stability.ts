@@ -59,7 +59,7 @@ export default defineIndexQuiz({
 			a: 'Посмотрите, какая шкала проседает сильнее всего, и начните с советов по ней. Если низкий уровень держится давно, мешает работе и отношениям или сопровождается подавленностью, обратитесь к психологу.'
 		}
 	],
-	related: ['stress-level', 'anxiety-level', 'mental-resilience', 'emotional-intelligence'],
+	related: ['stress-level', 'anxiety-level', 'mental-resilience', 'aggression'],
 	disclaimer: 'psychology',
 	published: '2026-11-21',
 	indexLabel: 'Эмоциональная устойчивость',

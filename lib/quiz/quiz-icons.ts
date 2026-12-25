@@ -1,6 +1,7 @@
 import {
 	Crosshair,
 	Anchor,
+	Angry,
 	Award,
 	BatteryLow,
 	Brain,
@@ -17,6 +18,7 @@ import {
 	Handshake,
 	Heart,
 	HeartCrack,
+	HeartHandshake,
 	HeartPulse,
 	Hourglass,
 	Link2,
@@ -45,6 +47,8 @@ import {
 
 /** Своя иконка у каждого теста. Нового теста здесь нет: берётся иконка раздела */
 export const QUIZ_ICONS: Record<string, LucideIcon | undefined> = {
+	'ability-to-love': HeartHandshake,
+	aggression: Angry,
 	'anxiety-level': HeartPulse,
 	'attachment-style': Link2,
 	burnout: Unplug,

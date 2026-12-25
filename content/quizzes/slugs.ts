@@ -17,10 +17,12 @@ export const PLANNED_SLUGS = [
 	'self-esteem',
 	'impostor-syndrome',
 	'perfectionism',
+	'aggression',
 	// отношения
 	'attachment-style',
 	'love-language',
 	'jealousy',
+	'ability-to-love',
 	'communication-style',
 	'conflict-style',
 	'social-intelligence',
