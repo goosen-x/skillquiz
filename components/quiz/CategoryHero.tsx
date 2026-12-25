@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { AnimatedSources } from '@/components/global/AnimatedSources'
 import { HeroPattern } from '@/components/global/HeroPattern'
 import { CATEGORY_UI } from '@/lib/quiz/category-ui'
 import type { CategoryId } from '@/lib/quiz/categories'
@@ -61,25 +62,17 @@ export function CategoryHero({ sections }: { sections: Section[] }) {
 										: '-mt-8 self-start sm:-mt-14 lg:top-0 lg:mt-0 lg:h-full'
 								)}
 							>
-								<source
-									media='(prefers-reduced-motion: reduce)'
-									srcSet={`${figure}-still.webp`}
-								/>
-								{/* AVIF легче в 6–14 раз. WebP остаётся браузерам, которые его не знают */}
-								{!ui && (
-									<source
-										type='image/avif'
-										media='(max-width: 63.999rem)'
-										srcSet={`${figure}-384.avif`}
-									/>
-								)}
-								<source
-									type='image/avif'
-									srcSet={`${figure}${ui ? '' : '-540'}.avif`}
-								/>
-								<source
-									media='(max-width: 63.999rem)'
-									srcSet={`${figure}-${ui ? 180 : 216}.webp`}
+								<AnimatedSources
+									small='(max-width: 63.999rem)'
+									still={`${figure}-still.webp`}
+									webp={{
+										small: `${figure}-${ui ? 180 : 216}.webp`,
+										large: `${figure}${ui ? '' : '-540'}.webp`
+									}}
+									avif={{
+										small: ui ? undefined : `${figure}-384.avif`,
+										large: `${figure}${ui ? '' : '-540'}.avif`
+									}}
 								/>
 								<CategoryImage figure={figure} spiral={!ui} />
 							</picture>
