@@ -10,6 +10,7 @@ import temperament from './temperament'
 import eysenck from './eysenck'
 import introvertExtrovert from './introvert-extrovert'
 import difficultCharacter from './difficult-character'
+import sevenDeadlySins from './seven-deadly-sins'
 import stressLevel from './stress-level'
 import anxietyLevel from './anxiety-level'
 import burnout from './burnout'
@@ -21,6 +22,7 @@ import impostorSyndrome from './impostor-syndrome'
 import perfectionism from './perfectionism'
 import attachmentStyle from './attachment-style'
 import loveLanguage from './love-language'
+import jealousy from './jealousy'
 import communicationStyle from './communication-style'
 import conflictStyle from './conflict-style'
 import socialIntelligence from './social-intelligence'
@@ -51,6 +53,7 @@ export const QUIZZES: AnyQuiz[] = [
 	eysenck,
 	introvertExtrovert,
 	difficultCharacter,
+	sevenDeadlySins,
 	stressLevel,
 	anxietyLevel,
 	burnout,
@@ -62,6 +65,7 @@ export const QUIZZES: AnyQuiz[] = [
 	perfectionism,
 	attachmentStyle,
 	loveLanguage,
+	jealousy,
 	communicationStyle,
 	conflictStyle,
 	socialIntelligence,

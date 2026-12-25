@@ -191,6 +191,12 @@ const typologyQuiz = z
 		disclaimer,
 		typeLabel: text,
 		typesTitle: text.optional(),
+		typesCompare: z
+			.strictObject({
+				title: text,
+				rows: z.array(z.strictObject({ label: text, values: z.record(z.string(), text) })).min(3)
+			})
+			.optional(),
 		types: z.record(id, typeDef),
 		questions: z.array(pointsQuestion).min(5),
 		tieOrder: z.array(id).min(2),

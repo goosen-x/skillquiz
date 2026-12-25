@@ -78,7 +78,7 @@ export default defineIndexQuiz({
 	related: [
 		'personality-type',
 		'conflict-style',
-		'emotional-intelligence',
+		'seven-deadly-sins',
 		'temperament'
 	],
 	disclaimer: 'psychology',

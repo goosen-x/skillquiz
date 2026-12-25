@@ -32,7 +32,8 @@ export const CATEGORY_TEXTS: Record<CategoryId, CategoryText> = {
 				{ when: 'Интересно, холерик я или флегматик', slug: 'temperament' },
 				{ when: 'Нужна классика с ответами «да» и «нет»', slug: 'eysenck' },
 				{ when: 'Устаю от людей и хочу понять почему', slug: 'introvert-extrovert' },
-				{ when: 'Говорят, что со мной трудно', slug: 'difficult-character' }
+				{ when: 'Говорят, что со мной трудно', slug: 'difficult-character' },
+				{ when: 'Хочу узнать свой главный грех и сравнить с друзьями', slug: 'seven-deadly-sins' }
 			]
 		},
 		sections: [
@@ -118,7 +119,8 @@ export const CATEGORY_TEXTS: Record<CategoryId, CategoryText> = {
 		choose: {
 			heading: 'О чём хотите узнать',
 			items: [
-				{ when: 'Ревную или, наоборот, отдаляюсь, когда становится близко', slug: 'attachment-style' },
+				{ when: 'То боюсь, что бросят, то сам отдаляюсь', slug: 'attachment-style' },
+				{ when: 'Ревную и не знаю, много это или мало', slug: 'jealousy' },
 				{ when: 'Стараюсь для партнёра, а он не замечает', slug: 'love-language' },
 				{ when: 'Ссоримся по кругу и ни до чего не договариваемся', slug: 'conflict-style' },
 				{ when: 'Не умею отказывать или говорю резче, чем хотел', slug: 'communication-style' },
@@ -143,7 +145,7 @@ export const CATEGORY_TEXTS: Record<CategoryId, CategoryText> = {
 		next: [
 			{
 				category: 'emotions',
-				text: 'Ревность и страх, что вас бросят, часто идут рука об руку с общей [тревожностью](/tests/anxiety-level).'
+				text: '[Ревность](/tests/jealousy) и страх, что вас бросят, часто идут рука об руку с общей [тревожностью](/tests/anxiety-level).'
 			},
 			{
 				category: 'personality',
